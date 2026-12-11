@@ -34,6 +34,71 @@
   transition: transform 0.3s ease;
   }
 
+  /* GALLERY: sits above the fixed video */
+  #gallery {
+    position: relative;
+    z-index: 1;
+  }
+
+  .gallery-nav {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px 10px;
+    background: rgba(20, 20, 24, 0.72);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .gallery-nav a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+  }
+  .gallery-nav a:hover,
+  .gallery-nav a:focus-visible {
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  .gallery-group { scroll-margin-top: 48px; }
+  .gallery-group-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 18px 12px 6px;
+    color: #fff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+  }
+  .gallery-group-header h2 { margin: 0; font-size: 22px; }
+  .gallery-count { font-size: 13px; opacity: 0.85; }
+
+  .gallery-error {
+    margin: 40px auto;
+    max-width: 560px;
+    padding: 16px;
+    background: #fff;
+    border-radius: 8px;
+  }
+
+  /* The back is one shared image per group (--back is set on the group's grid,
+     and on the odd card that has a different back). */
+  .card .card-back {
+    background: var(--back) center / cover no-repeat;
+    background-color: #e9e1d6;
+  }
+  .gallery-sentinel { height: 1px; }
+
+  /* placeholder tint while a front is being fetched */
+  .card .card-front { background: #d9d4c7; }
+  .card.front-loading .card-front { animation: gallery-pulse 1s ease-in-out infinite alternate; }
+  .card.front-error .card-front { background: #8a3b3b; }
+  @keyframes gallery-pulse { from { opacity: 0.75; } to { opacity: 1; } }
+  .card:focus-visible { outline: 3px solid #7ab8ff; outline-offset: 2px; border-radius: 20px; }
   </style>
 
 </head>
@@ -46,10 +111,9 @@
   </video>
 </div>
 
-  <div class="card-container" id="standardCards"></div>
-  <div class="map-card-container" id="mapCards"></div>
+  <main id="gallery"><p style="color:#fff;padding:16px">Loading cards…</p></main>
 
-  <script src="script.js"></script>
+  <script src="gallery.js"></script>
 
 </body>
 
