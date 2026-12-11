@@ -50,7 +50,7 @@
   };
 
   const imageURL = (path) =>
-  `url("${new URL(path, document.baseURI).href}")`;
+  `url("${new URL('/' + path.replace(/^\/+/, ''), location.origin).href}")`;
 
   function filename(path) {
     return path.split('/').pop();
@@ -159,7 +159,8 @@
       decoding: 'async',
     });
 
-    frontImg.dataset.src = entry.front;
+    frontImg.dataset.src =
+     new URL('/' + entry.front.replace(/^\/+/, ''), location.origin).href;
 
     const card = el('div', {
       className: group.landscape
