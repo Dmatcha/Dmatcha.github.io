@@ -1,0 +1,22 @@
+name: Stamp last-updated dates
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['last-updated.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  stamp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 tools/stamp_last_updated.py
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add last-updated.json
+          git diff --cached --quiet || (git commit -m "Update last-updated dates [skip ci]" && git push)
