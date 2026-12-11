@@ -11,8 +11,8 @@ const check = (label, ok, extra = '') => {
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${label} ${extra}`);
 };
 
-check('416 cards', data.cards.length === 416, data.cards.length);
-check('ids unique', new Set(data.cards.map((c) => c.id)).size === 416);
+check('417 cards (416 + 2nd blank buddy)', data.cards.length === 417, data.cards.length);
+check('ids unique', new Set(data.cards.map((c) => c.id)).size === 417);
 check('front paths follow cards/<FOLDER>/fronts/XX.webp', data.cards.every((c) => /^cards\/[A-Z]+\/fronts\/\d{2,3}\.webp$/.test(c.image)));
 
 const top = (q, o) => { const b = db.best(q, o); return b && b.card.id; };

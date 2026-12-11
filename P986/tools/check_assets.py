@@ -34,5 +34,10 @@ for g in m["groups"]:
         check(f"{g['key']} special back", rel)
     for c in g["cards"]:
         check(f"{g['key']} {c['name']}", c["front"])
+for g in m["groups"]:
+    listed = {Path(c["front"]).name for c in g["cards"]}
+    for p in sorted((P986 / "cards" / g["folder"] / "fronts").glob("*.webp")):
+        if p.name not in listed:
+            print(f"UNUSED   {g['key']}: cards/{g['folder']}/fronts/{p.name} is not in the manifest (no workbook row)"); bad += 1
 print(f"\n{bad} problem(s)" if bad else "\nall referenced images exist")
 sys.exit(1 if bad else 0)

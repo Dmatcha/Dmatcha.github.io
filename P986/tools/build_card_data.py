@@ -149,6 +149,7 @@ def read_records(wb, sheet, key):
             )
         if not re.search(r"[A-Za-z0-9]", name):          # '-' = unfinished placeholder card
             card["placeholder"] = True
+            card["_copies"] = max(1, int(float(d.get("Copies"))))   # blank cards players fill in: one entry per copy
         cards.append(card)
     return cards
 
@@ -192,7 +193,27 @@ def main():
         #   cards/<FOLDER>/fronts/XX.webp   XX = position in the group, 00, 01, ...
         #   cards/<FOLDER>/backs/00_back.webp  default back of the group
         #   cards/<FOLDER>/backs/XX_back.webp  only for cards whose back differs
+        # Blank placeholder cards (e.g. the buddy players draw themselves) are
+        # kept once per printed copy; every other card stays one-of-a-kind.
+        exp_ids, exp_recs = [], []
+        for i, rec in zip(ids, records):
+            for _ in range(rec.pop("_copies", 1)):
+                exp_ids.append(i)
+                exp_recs.append(OrderedDict(rec))
+        ids, records = exp_ids, exp_recs
         width = max(2, len(str(len(records) - 1)))
+        fronts_dir = CARDS / folder / "fronts"
+        if fronts_dir.is_dir():
+            have = sorted(int(p.stem) for p in fronts_dir.glob("*.webp") if p.stem.isdigit())
+            if have != list(range(len(records))):
+                extra = [f"{n:02d}" for n in have if n >= len(records)]
+                gaps = [f"{n:02d}" for n in range(len(records)) if n not in have]
+                problems.append(
+                    f"{key}: workbook has {len(records)} cards but {fronts_dir} holds {len(have)} numbered fronts"
+                    + (f"; no workbook row for: {', '.join(extra)}" if extra else "")
+                    + (f"; missing files: {', '.join(gaps)}" if gaps else ""))
+                continue
+
         backs_dir = CARDS / folder / "backs"
         default_back = f"cards/{folder}/backs/back.webp"
 
