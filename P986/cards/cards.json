@@ -365,7 +365,7 @@
    "rules": "Soulgem scientist; maniac.\n{flag} Cannot negotiate.\n{flag} Cannot befriend.\n{flag} Cannot use soulgems; gain infamy for each soulgem in possession.",
    "flavor": "\"I am the architect. Every step I take brings us closer to godhood.\"",
    "image": "cards/FOE/fronts/00.webp",
-   "export": "020"
+   "export": "000"
   },
   {
    "id": "foe-byron-vey-byornn",
@@ -379,7 +379,7 @@
    "rules": "Commander of mageknight legion.\nDelusions of grandeur. Paranoid.\n{flag} Knights inflict dread, gain favour.\n{flag} Lose {w} for each night phase.",
    "flavor": "\"We will have peace, order, justice in my lifetime. I'll raise that sun myself.\"",
    "image": "cards/FOE/fronts/01.webp",
-   "export": "021"
+   "export": "001"
   },
   {
    "id": "foe-ceng-zhangyi",
@@ -393,7 +393,7 @@
    "rules": "Martial arts. Jade Empire supremacist.\n{flag} Actions cost {u}{u}{u} out of combat.\n{flag} Gain {B} for each equipment when entering the night.",
    "flavor": "\"Technology is our salvation. The answers, the truth of it all.\"",
    "image": "cards/FOE/fronts/02.webp",
-   "export": "022"
+   "export": "002"
   },
   {
    "id": "foe-daisuke-daioh",
@@ -407,7 +407,7 @@
    "rules": "Seasoned veteran of anti-rebellion battles; protects the status quo.\n{flag} Bounty on all players.\n{flag} In combat, slow players per any non-legendary item.",
    "flavor": "\"Find something that makes you powerful and stick to it.\"",
    "image": "cards/FOE/fronts/03.webp",
-   "export": "023"
+   "export": "003"
   },
   {
    "id": "foe-elizabeth-einsborough",
@@ -421,7 +421,7 @@
    "rules": "Financier of academies; trafficker.\n{flag} Players cannot negotiate nor trade.\n{flag} Spells can miss.\n{flag} Revealing events increases infamy; increase prices by infamy.",
    "flavor": "\"Ha! My time is worth more than yours, I guarantee it; pay up or get out.\"",
    "image": "cards/FOE/fronts/04.webp",
-   "export": "024"
+   "export": "004"
   },
   {
    "id": "foe-fal",
@@ -435,7 +435,7 @@
    "rules": "Alchemist. Hedonist. Mysterious.\nMay use moon, blood, mist magicks.\n{flag} Affect dreams and nightmares.\n{flag} Change consumables at camps.\n{flag} Reroll once during the night.",
    "flavor": "\"I'll carve you, make you mine forever. Stop squirming, little doll.\"",
    "image": "cards/FOE/fronts/05.webp",
-   "export": "025"
+   "export": "005"
   },
   {
    "id": "foe-gary-gigantes",
@@ -449,7 +449,7 @@
    "rules": "Drug baron. Ruthless, cunning.\n{flag} Resolve when consuming items.\n{flag} Negotiations increase infamy.\n{flag} Revealing any adventure or discovery triggers a trap.",
    "flavor": "\"I've got an empire of my own to keep afloat. You understand, don't you?\"",
    "image": "cards/FOE/fronts/06.webp",
-   "export": "026"
+   "export": "006"
   },
   {
    "id": "foe-hyunjin-halvela",
@@ -463,7 +463,7 @@
    "rules": "Expert improviser; legendary killer.\n{flag} Can evade any attack.\n{flag} May ambush once per day.\n{flag} Effects with {dur} twice as deadly.",
    "flavor": "\"Nothing personal. Hush.\"",
    "image": "cards/FOE/fronts/07.webp",
-   "export": "027"
+   "export": "007"
   },
   {
    "id": "foe-isaac-ivanson",
@@ -477,7 +477,7 @@
    "rules": "Longest surviving worm host. Insane.\n{flag} At dusk, summons random Kyth.\n{flag} Must enter the night.\n{flag} Cannot gain loot during the night.",
    "flavor": "\"We cry and bleed when we could ascend! Look what I've become, and beg for them to devour your pitiful mind.\"",
    "image": "cards/FOE/fronts/08.webp",
-   "export": "028"
+   "export": "008"
   },
   {
    "id": "foe-jj-the-beast",
@@ -491,7 +491,7 @@
    "rules": "Power increases as health decreases.\nEach hit triggers strike, pierce, crush.\n{flag} Lose empower after combat.\n{flag} If revealed card is not a story, fight, or quest: lose coins and {u}.",
    "flavor": "\"Bizarre? Golden.\"",
    "image": "cards/FOE/fronts/09.webp",
-   "export": "029"
+   "export": "009"
   },
   {
    "id": "foe-kleo",
@@ -505,7 +505,7 @@
    "rules": "Master manipulator.\nNegate damage based on relationship hearts.\n{flag} Occasionally influence negotiations.\n{flag} Once per day, deal true damage based on relationship hearts.",
    "flavor": "\"I play their games so they fall into mine.\"",
    "image": "cards/FOE/fronts/10.webp",
-   "export": "030"
+   "export": "010"
   },
   {
    "id": "foe-li",
@@ -519,7 +519,7 @@
    "rules": "Fanatic to the Crimson Cause.\nExpert in devilarms; firearms.\n{flag} When acting, must resolve.\n{flag} Gain dread when using light spells.",
    "flavor": "\"By my hand, it shall be done;\nthe Crimson King wills it so.\"",
    "image": "cards/FOE/fronts/11.webp",
-   "export": "031"
+   "export": "011"
   },
   {
    "id": "foe-maelle",
@@ -533,7 +533,7 @@
    "rules": "Commander of a Crimson Faction.\nExpert in devilarms; firearms. Draconic.\n{flag} Double infamy every dawn.\n{flag} At dawn, suffer damage equal to Light spells or {B}.",
    "flavor": "\"We rise, we go, we paint the world anew. That is the Crimson Cause\"",
    "image": "cards/FOE/fronts/12.webp",
-   "export": "032"
+   "export": "012"
   },
   {
    "id": "foe-neville-schwarz",
@@ -547,7 +547,7 @@
    "rules": "Usurper for the Crimson Cause.\n{flag} Occasionally inflict toxic.\n{flag} Buddies always have fear.\n{flag} Hallucinate illusory copies for each status effect or curse.",
    "flavor": "\"We must snuff out the blinding light, before it is too late.\"",
    "image": "cards/FOE/fronts/13.webp",
-   "export": "033"
+   "export": "013"
   },
   {
    "id": "foe-olum-farhoud",
@@ -561,7 +561,7 @@
    "rules": "Wanders the lands, aligning sub-religions to one religion.\nAdept in lightning and fire magicks.\n{flag} At the end of a cycle, lose {g} for each different card subtype revealed.",
    "flavor": "\"Extend. Consume. Extinguish.\"",
    "image": "cards/FOE/fronts/14.webp",
-   "export": "034"
+   "export": "014"
   },
   {
    "id": "foe-paarth-lomedi",
@@ -575,7 +575,7 @@
    "rules": "Politician for the Crimson Cause.\n{flag} Once per day, deal true damage per blessing or curse; renew ability whenever anything is sacrificed.",
    "flavor": "\"The people and places marching with us? Dried grasses ready to ignite.\"",
    "image": "cards/FOE/fronts/15.webp",
-   "export": "035"
+   "export": "015"
   },
   {
    "id": "foe-qing",
@@ -589,7 +589,7 @@
    "rules": "Extremespeed; apex momentum.\nPrepared in any environment.\n{flag} Once per day, deal 1 true damage then inflict status ailments according to hearts.\n{flag} If afflicted by only one ailment, set {dur} to 1 and inflict all at once when {dur} ends instead.",
    "flavor": "\"Information is the deadliest! Knives and poison are second at best...\"",
    "image": "cards/FOE/fronts/16.webp",
-   "export": "036"
+   "export": "016"
   },
   {
    "id": "foe-reeve-basilisk",
@@ -603,7 +603,7 @@
    "rules": "Seasoned veteran of the old war.\n{flag} During combat, stun once.\n{flag} During combat, blind once.\n{flag} Negate damage once per combat.",
    "flavor": "\"Order, and prosperity. I will hammer you down, your corpses build our future.\"",
    "image": "cards/FOE/fronts/17.webp",
-   "export": "037"
+   "export": "017"
   },
   {
    "id": "foe-vincent",
@@ -617,7 +617,7 @@
    "rules": "Summons and empowers Kyth.\n{flag} Increased risk of infection in day and night.\n{flag} Wormridden things inflict terror.\n{flag} Whenever you don't complete the night, sustain {B} damage.",
    "flavor": "\"As you see, we think quite differently.\"",
    "image": "cards/FOE/fronts/18.webp",
-   "export": "038"
+   "export": "018"
   },
   {
    "id": "foe-taeonora",
@@ -631,7 +631,7 @@
    "rules": "Hails from beyond the ocean.\nIntentions unknown. Overwhelmingly powerful aura; resolve all actions near Taeonora.\n{flag} Whenever you reveal, increase infamy.\n{flag} Lose half infamy and all hearts on death.",
    "flavor": "\"One who knows nothing can understand nothing.\"",
    "image": "cards/FOE/fronts/19.webp",
-   "export": "039"
+   "export": "019"
   },
   {
    "id": "eyes-steady-sky-blue",
@@ -645,7 +645,7 @@
    "rules": "When affected by any real or artificial light, regain one {w} and gain favour after casting.",
    "flavor": "I am the sea and sky. Ever present, never still. Endless is my will.",
    "image": "cards/EYE/fronts/00.webp",
-   "export": "040"
+   "export": "000"
   },
   {
    "id": "eyes-bravely-bold-gold",
@@ -659,7 +659,7 @@
    "rules": "Resist dread, panic, terror.\nIn a pinch, act until a resource pool is completely empty.\nOccasionally, gain more fame.",
    "flavor": "First I hear that thunder.\nThen I see the flash.",
    "image": "cards/EYE/fronts/01.webp",
-   "export": "043"
+   "export": "001"
   },
   {
    "id": "eyes-radiant-emerald-green",
@@ -673,7 +673,7 @@
    "rules": "Occasionally, freely {t} or {q}.\nYou may pay {c} instead of {g}.",
    "flavor": "I wonder about so many things...\nI wonder will I always wonder?",
    "image": "cards/EYE/fronts/02.webp",
-   "export": "046"
+   "export": "002"
   },
   {
    "id": "eyes-softly-strange-violet",
@@ -687,7 +687,7 @@
    "rules": "Double your spell limit.\nIf blessed, +1 to interest.\nIf cursed, +1 to patience.",
    "flavor": "I love what I understand, and yearn for whatever I do not.",
    "image": "cards/EYE/fronts/03.webp",
-   "export": "049"
+   "export": "003"
   },
   {
    "id": "eyes-feverspin-crimson",
@@ -701,7 +701,7 @@
    "rules": "You may pay {r} instead of {slow}.\nOccasionally, your first {r} spell cast gains quick.",
    "flavor": "Be unnatural and refuse the chains of nature. I am what I dream to be.",
    "image": "cards/EYE/fronts/04.webp",
-   "export": "052"
+   "export": "004"
   },
   {
    "id": "eyes-amberbright-hazel",
@@ -715,7 +715,7 @@
    "rules": "Resist moon and {worm} effects.\n{t}: Act as if touched by dawn.\n{q}: Trigger a madness effect.",
    "flavor": "I can feel the warmth on my skin, granted by the gift of my own eyes.",
    "image": "cards/EYE/fronts/05.webp",
-   "export": "055"
+   "export": "005"
   },
   {
    "id": "eyes-honeydark-smoulder",
@@ -729,7 +729,7 @@
    "rules": "After performing a physical action, the next spell gains favour.\nAfter performing any spell, the next physical action gains favour.",
    "flavor": "Balance, in all things.",
    "image": "cards/EYE/fronts/06.webp",
-   "export": "058"
+   "export": "006"
   },
   {
    "id": "eyes-silver-slivers",
@@ -743,7 +743,7 @@
    "rules": "Stop time:\nGain quick, and act, then {t}.\nAt dawn, forfeit mana or power and then {q}.",
    "flavor": "One moment please!",
    "image": "cards/EYE/fronts/07.webp",
-   "export": "061"
+   "export": "007"
   },
   {
    "id": "eyes-otherworldly-odd",
@@ -757,7 +757,7 @@
    "rules": "At the start of your turn, you must forget one spell, then gain another. You can only possess five spells of any kind.",
    "flavor": "Impossible colours visit your vision.",
    "image": "cards/EYE/fronts/08.webp",
-   "export": "064"
+   "export": "008"
   },
   {
    "id": "eyes-absolute-cloying-dark",
@@ -771,7 +771,7 @@
    "rules": "If you have any madness spell, succeed madness resolves.\nIf you have the highest madness, ignore night effects.",
    "flavor": "None can see the unfathomable.",
    "image": "cards/EYE/fronts/09.webp",
-   "export": "067"
+   "export": "009"
   },
   {
    "id": "ex-blessing-of-swiftwalk",
@@ -785,7 +785,7 @@
    "rules": "If you would move through rough terrain or your movement would be impeded in any way, move normally. Skate along rails and similar things, building momentum.",
    "flavor": "Children learned to use the Railways like this, useful when some trains were beyond repair.",
    "image": "cards/EX/fronts/00.webp",
-   "export": "070"
+   "export": "000"
   },
   {
    "id": "ex-blessing-of-komorebi",
@@ -799,7 +799,7 @@
    "rules": "If you would cast any spell, you may sacrifice this blessing instead of paying the cost. If you lose this blessing in any way, restore life and stamina to full.",
    "flavor": "Playful cascading of shadows and light through the leaves and canopies... Ahh.",
    "image": "cards/EX/fronts/01.webp",
-   "export": "071"
+   "export": "001"
   },
   {
    "id": "ex-blessing-of-rain",
@@ -813,7 +813,7 @@
    "rules": "When affected by rainfall, you may sense and influence anything else affected by rainfall. Sacrifice this blessing: instantly move yourself and nearby allies to anywhere else also affected by rainfall.",
    "flavor": "Sometimes getting wet isn't so bad, eh?",
    "image": "cards/EX/fronts/02.webp",
-   "export": "072"
+   "export": "002"
   },
   {
    "id": "ex-blessing-of-letters",
@@ -827,7 +827,7 @@
    "rules": "After being afflicted by a status ailment, receive a letter or package.\nSacrifice this blessing: Distract target or escape any scenario by receiving a letter or package.",
    "flavor": "The messenger is a sacred occupation across the world.",
    "image": "cards/EX/fronts/03.webp",
-   "export": "073"
+   "export": "003"
   },
   {
    "id": "ex-blessing-of-paws",
@@ -841,7 +841,7 @@
    "rules": "Leave footprints, fingerprints, and any other physical evidence as if that of a cat.\nSneak perfectly when unseen.",
    "flavor": "Cat gods grant the strangest blessings...",
    "image": "cards/EX/fronts/04.webp",
-   "export": "074"
+   "export": "004"
   },
   {
    "id": "ex-blessing-of-purity",
@@ -855,7 +855,7 @@
    "rules": "Remove all curses.\nThe next time you would become cursed, you may negate the curse immediately, then lose this blessing. Double patience as negotiator.",
    "flavor": "Be touched and once again untouched.",
    "image": "cards/EX/fronts/05.webp",
-   "export": "075"
+   "export": "005"
   },
   {
    "id": "ex-blessing-of-vita",
@@ -869,7 +869,7 @@
    "rules": "If you would be poisoned, gain bleed, or any other persistent negative status effect, dismiss it immediately, then lose this blessing.",
    "flavor": "Be thy second chance.",
    "image": "cards/EX/fronts/06.webp",
-   "export": "076"
+   "export": "006"
   },
   {
    "id": "ex-blessing-of-sips",
@@ -883,7 +883,7 @@
    "rules": "Consuming teas, coffees, and other beverages are always pleasant and apply benefits.\nAbate a {B} effect after drinking.",
    "flavor": "Wine into water.",
    "image": "cards/EX/fronts/07.webp",
-   "export": "077"
+   "export": "007"
   },
   {
    "id": "ex-blessing-of-solid-mind",
@@ -897,7 +897,7 @@
    "rules": "If you would become haunted or be affected by a ghost or other apparition, retain sanity and ignore negative effects.",
    "flavor": "No harm can come to those in or around the stations.",
    "image": "cards/EX/fronts/08.webp",
-   "export": "078"
+   "export": "008"
   },
   {
    "id": "ex-blessing-of-the-untarnished",
@@ -911,7 +911,7 @@
    "rules": "You can gain this blessing only if you have never sustained a curse.\nWhen resolving:\nYou may reroll any dice once.",
    "flavor": "Go forward and realize this wish.",
    "image": "cards/EX/fronts/09.webp",
-   "export": "079"
+   "export": "009"
   },
   {
    "id": "ex-blessing-of-a-nightmare-slayer",
@@ -925,7 +925,7 @@
    "rules": "If the enemy intends to attack physically, you gain quick.\nSacrifice this blessing:\nSlay Horror or Wormridden.",
    "flavor": "The first slayers were sent to make the world more habitable.",
    "image": "cards/EX/fronts/10.webp",
-   "export": "080"
+   "export": "010"
   },
   {
    "id": "ex-blessing-of-oseyeris",
@@ -939,7 +939,7 @@
    "rules": "Gain heterochromia:\nChoose one more iris.\nYour eyes emit a faint glow.",
    "flavor": "The god or gods responsible for splitting light.",
    "image": "cards/EX/fronts/11.webp",
-   "export": "081"
+   "export": "011"
   },
   {
    "id": "ex-blessing-of-nyx",
@@ -953,7 +953,7 @@
    "rules": "At night, hold your breath to make no noise when moving or acting. You catch fish easily. Interest cannot fall below patience.",
    "flavor": "Overcome your fears. The night isn't so bad.",
    "image": "cards/EX/fronts/12.webp",
-   "export": "082"
+   "export": "012"
   },
   {
    "id": "ex-blessing-of-rememory",
@@ -967,7 +967,7 @@
    "rules": "When you obtain a spell, you may instead replace it with a different spell. Do this only once whenever you get a new spell.",
    "flavor": "Lining up the pieces...\nYours, and mine.",
    "image": "cards/EX/fronts/13.webp",
-   "export": "083"
+   "export": "013"
   },
   {
    "id": "ex-blessing-of-whelm",
@@ -981,7 +981,7 @@
    "rules": "You can have more than 1 blessing. If you sustain a killing blow, lose this card then revive with one new blessing.",
    "flavor": "Homes ruined in the name of unification, or conquest?",
    "image": "cards/EX/fronts/14.webp",
-   "export": "084"
+   "export": "014"
   },
   {
    "id": "ex-blessing-of-musicbox-memories",
@@ -995,7 +995,7 @@
    "rules": "Whenever you reveal, add 1 counter.\nAt dawn, you may remove all counters. For every 3 removed, add treasure to the night. Sacrifice this blessing and succeed any negotiation.",
    "flavor": "Dearly beloved.\nI will come back, I promise.",
    "image": "cards/EX/fronts/15.webp",
-   "export": "085"
+   "export": "015"
   },
   {
    "id": "ex-blessing-of-the-paper-tiger",
@@ -1009,7 +1009,7 @@
    "rules": "If you reveal a Camp, you may create wards to fend off spirits or monsters.\nOccasionally, add 1 to your resolves at night. Instead of failing any negotiation, sacrifice this blessing.",
    "flavor": "An ancient phrase originally intended as a warning.",
    "image": "cards/EX/fronts/16.webp",
-   "export": "086"
+   "export": "016"
   },
   {
    "id": "ex-blessing-of-blackrose",
@@ -1023,7 +1023,7 @@
    "rules": "At the start of your turn, you may remove 1 {dur} from yourself or an ally.\nIf you become wormridden, negate infection and recover all life, then lose this blessing.",
    "flavor": "Lest we forget. All that remains of the species are paper imitations.",
    "image": "cards/EX/fronts/17.webp",
-   "export": "087"
+   "export": "017"
   },
   {
    "id": "ex-blessing-of-hollowpeak",
@@ -1037,7 +1037,7 @@
    "rules": "You are haunted by visions of a familiar place. Guided by hushed voices, you are compelled to gain soulgems. Occasionally, you may activate arcane items and ruins.",
    "flavor": "The science came from inspirations. What inspirations?",
    "image": "cards/EX/fronts/18.webp",
-   "export": "088"
+   "export": "018"
   },
   {
    "id": "ex-blessing-of-the-red-thread",
@@ -1051,7 +1051,7 @@
    "rules": "If you reveal a Story, you may resolve to your whim. You are prone to fateful encounters. Occasionally succeed as negotiator.",
    "flavor": "An ancient superstition. Why do we believe our eyes?",
    "image": "cards/EX/fronts/19.webp",
-   "export": "089"
+   "export": "019"
   },
   {
    "id": "ex-curse-of-the-feeble-one",
@@ -1065,7 +1065,7 @@
    "rules": "If you would resolve anything, fail or take 1 damage. If this damage would kill you, instead lose this curse and gain another.",
    "flavor": "A cut from that strange Jade metal leaves a neverending ouch.",
    "image": "cards/EX/fronts/20.webp",
-   "export": "090"
+   "export": "020"
   },
   {
    "id": "ex-curse-of-oops",
@@ -1079,7 +1079,7 @@
    "rules": "If you would resolve anything, reduce the result by 1; if you would sustain three or more status ailments, remove this curse.",
    "flavor": "Accidents started happening, and they didn't stop happening.",
    "image": "cards/EX/fronts/21.webp",
-   "export": "091"
+   "export": "021"
   },
   {
    "id": "ex-curse-of-despisement",
@@ -1093,7 +1093,7 @@
    "rules": "Living, intelligent humanoid creatures dislike you immediately on-sight. Lose all patience instead of one.",
    "flavor": "Darn it to pieces!",
    "image": "cards/EX/fronts/22.webp",
-   "export": "092"
+   "export": "022"
   },
   {
    "id": "ex-curse-of-hauntedness",
@@ -1107,7 +1107,7 @@
    "rules": "At any possible moment, you are haunted. If you would be exorcised by any ritual, sacred land, or religious authority, remove this curse and set life to 1 until dawn.",
    "flavor": "What even is silence anymore? When last did I sleep soundly...",
    "image": "cards/EX/fronts/23.webp",
-   "export": "093"
+   "export": "023"
   },
   {
    "id": "ex-curse-of-nyx",
@@ -1121,7 +1121,7 @@
    "rules": "You awaken groggy and irritable. You can never be fully rested, ignore dawn. Reduce elixir durations {dur} to 1.",
    "flavor": "Ugh, I hate mornings.",
    "image": "cards/EX/fronts/24.webp",
-   "export": "094"
+   "export": "024"
   },
   {
    "id": "ex-curse-of-anx",
@@ -1135,7 +1135,7 @@
    "rules": "You have negative thoughts, and are easily overwhelmed at night. Any negotiation begins with 0 interest.",
    "flavor": "All I have are negative thoughts. We are making a mistake.",
    "image": "cards/EX/fronts/25.webp",
-   "export": "095"
+   "export": "025"
   },
   {
    "id": "ex-curse-of-hypertension",
@@ -1149,7 +1149,7 @@
    "rules": "If you would suffer any long-term effect (poison, bleed, toxic, etc.), double the duration {dur} of the effect.",
    "flavor": "Misery of the unhealthy. Designers were prone to this ailment.",
    "image": "cards/EX/fronts/26.webp",
-   "export": "096"
+   "export": "026"
   },
   {
    "id": "ex-curse-of-howling",
@@ -1163,7 +1163,7 @@
    "rules": "Your sneezes become howls.\nYour sense of smell is extremely sensitive. Certain beasts avoid you at night.",
    "flavor": "Sometimes the first sign of infection.",
    "image": "cards/EX/fronts/27.webp",
-   "export": "097"
+   "export": "027"
   },
   {
    "id": "ex-curse-of-adahada",
@@ -1177,7 +1177,7 @@
    "rules": "Occasionally, when you intend to take an action, {d} resolve: if you fail, take a different action.",
    "flavor": "An unquiet mind unwinds kindness.",
    "image": "cards/EX/fronts/28.webp",
-   "export": "098"
+   "export": "028"
   },
   {
    "id": "ex-curse-of-addiction",
@@ -1191,7 +1191,7 @@
    "rules": "Every morning, take damage equal to the number of counters on this card.\nConsuming substances removes 1 counter.\nIf you have not consumed a substance recently, place 1 counter on this card.",
    "flavor": "Trivial for those coping with trauma, ever since that day.",
    "image": "cards/EX/fronts/29.webp",
-   "export": "099"
+   "export": "029"
   },
   {
    "id": "ex-curse-of-bones",
@@ -1205,7 +1205,7 @@
    "rules": "After any physical task, suffer proportional to combined strength and endurance. Occasionally sleep past dawn.",
    "flavor": "Upon retirement, many paid the price for evils they did not know.",
    "image": "cards/EX/fronts/30.webp",
-   "export": "100"
+   "export": "030"
   },
   {
    "id": "ex-curse-of-undeath",
@@ -1219,7 +1219,7 @@
    "rules": "You cannot die.\nIf life would be reduced to zero, it remains at zero; gain undead type.\n(Undead: you cannot regain life)",
    "flavor": "Some of the builders re-appeared. They continued their labour.",
    "image": "cards/EX/fronts/31.webp",
-   "export": "101"
+   "export": "031"
   },
   {
    "id": "ex-curse-of-syph",
@@ -1233,7 +1233,7 @@
    "rules": "Occasionally, your skin mutates painfully after using light and arcane magicks. You cannot improve relationships.",
    "flavor": "Through rejection, loneliness, and ignorance, the disease kills you eventually.",
    "image": "cards/EX/fronts/32.webp",
-   "export": "102"
+   "export": "032"
   },
   {
    "id": "ex-curse-of-zan",
@@ -1247,7 +1247,7 @@
    "rules": "You can gain more than one curse.\nIf you would lose a curse, you can choose to retain it instead.\nIncrease resolves by your curses.",
    "flavor": "Inherit the nightmare.",
    "image": "cards/EX/fronts/33.webp",
-   "export": "103"
+   "export": "033"
   },
   {
    "id": "ex-curse-of-the-slayer",
@@ -1261,7 +1261,7 @@
    "rules": "Gain {B} whenever you do not execute enemy targets.\nSlay: You may remove one {B}.",
    "flavor": "I am the storm that is approaching.",
    "image": "cards/EX/fronts/34.webp",
-   "export": "104"
+   "export": "034"
   },
   {
    "id": "ex-curse-of-vermillion-tears",
@@ -1275,7 +1275,7 @@
    "rules": "You are prone to sobbing, you are more susceptible to dread.\nIf {B} is over 10, any negotiations cannot gain interest.",
    "flavor": "Some prefer to hire those afflicted. Streamlines business.",
    "image": "cards/EX/fronts/35.webp",
-   "export": "105"
+   "export": "035"
   },
   {
    "id": "ex-curse-of-the-deadeye",
@@ -1289,7 +1289,7 @@
    "rules": "When using any type of ranged ability, spell, or attack: resolve {B}.\nIf you fail, gain {B} and miss; if you succeed, critically hit. You may lose this curse if you score a critical hit.",
    "flavor": "The reluctant were either very good or very bad at hitting targets.",
    "image": "cards/EX/fronts/36.webp",
-   "export": "106"
+   "export": "036"
   },
   {
    "id": "ex-curse-of-amor",
@@ -1303,7 +1303,7 @@
    "rules": "Living things become infatuated with you, and infantilize you. Reduce resolves per relationship heart.",
    "flavor": "Demeaning and infuriating.",
    "image": "cards/EX/fronts/37.webp",
-   "export": "107"
+   "export": "037"
   },
   {
    "id": "ex-curse-of-scaleskin",
@@ -1317,7 +1317,7 @@
    "rules": "Immune to bleed and poison. Friendly animals, beasts, and other creatures are afraid of you on-sight.",
    "flavor": "Some things are only monstrous on the outside.",
    "image": "cards/EX/fronts/38.webp",
-   "export": "108"
+   "export": "038"
   },
   {
    "id": "ex-curse-of-entropy",
@@ -1331,7 +1331,7 @@
    "rules": "Whenever casting a spell or when using a special action, lose 1 life. Panic at night.",
    "flavor": "All things come to an end. I'm sorry.",
    "image": "cards/EX/fronts/39.webp",
-   "export": "109"
+   "export": "039"
   },
   {
    "id": "souls-the-darkflame",
@@ -1345,7 +1345,7 @@
    "rules": "Scales with arcane or tinge.\nImmune to high temperatures, burns, inflammation, and fever.\nGrants fire and smoke magic & skills.\nSacrifice things to flame to gain {crys}.",
    "flavor": "The flame dances toward you, hungry.",
    "image": "cards/SOUL/fronts/00.webp",
-   "export": "110"
+   "export": "000"
   },
   {
    "id": "souls-the-wintergrace",
@@ -1359,7 +1359,7 @@
    "rules": "Scales with arcane or tinge.\nImmune to cold temperatures, frostbite, and hypothermia.\nGrants ice and frost magic & skills.\nRecharges {crys} in moonlight.",
    "flavor": "The metal hangs quietly, watching.",
    "image": "cards/SOUL/fronts/01.webp",
-   "export": "111"
+   "export": "001"
   },
   {
    "id": "souls-the-bronze-ring-of-smiles",
@@ -1373,7 +1373,7 @@
    "rules": "Grants charisma, illusion,\ndeception, intimidation.\nGrants aura magic & skills.\nRegain {crys} from relationships.",
    "flavor": "Hello, old friend.",
    "image": "cards/SOUL/fronts/02.webp",
-   "export": "112"
+   "export": "002"
   },
   {
    "id": "souls-the-wand",
@@ -1387,7 +1387,7 @@
    "rules": "{crys}: Choose one spell: It can only be used by the wand, you may pay {crys} instead. This spell is always ready. When resolving tinge, add arcane.\nIf you learn a spell, regain {crys}.",
    "flavor": "The wand desires you,\nand so you covet the wand.",
    "image": "cards/SOUL/fronts/03.webp",
-   "export": "113"
+   "export": "003"
   },
   {
    "id": "souls-the-pair-and-a-half",
@@ -1401,7 +1401,7 @@
    "rules": "Scales with skill {skl}.\nAdd one to skill when resolving.\nThe cloth is immune and impervious.\nMutes sounds made by the bearer.\nGrants the Pair and Half skills.",
    "flavor": "Strange. Comfy. Fits perfectly. Nice.",
    "image": "cards/SOUL/fronts/04.webp",
-   "export": "114"
+   "export": "004"
   },
   {
    "id": "souls-the-trickblade",
@@ -1415,7 +1415,7 @@
    "rules": "Scales with strength {str}.\nAdd one strength when resolving.\nTruestrike when thrust or thrown.\nGrants blade skills. At night, regain {crys} when any quest is revealed.",
    "flavor": "Rubbery to friends, sharp to foes. Good.",
    "image": "cards/SOUL/fronts/05.webp",
-   "export": "115"
+   "export": "005"
   },
   {
    "id": "souls-the-fisherman-s-flask",
@@ -1429,7 +1429,7 @@
    "rules": "When resolving: add two arcane.\nProduces any substance as poured into the maw. Grants bizarre magic.\nWhen consuming potions, elixirs, and drinks, regain {crys}.",
    "flavor": "When empty, ocean air wafts out of it.",
    "image": "cards/SOUL/fronts/06.webp",
-   "export": "116"
+   "export": "006"
   },
   {
    "id": "souls-scathe-s-memo-book",
@@ -1443,7 +1443,7 @@
    "rules": "Questions, predictions, and histories can be written on the page; spells cast this way ignore requirements. Once locked, pages appear anew. Grants fathom magic.\nAt night, regain {crys} from any story.",
    "flavor": "A strange name, an even stranger book.",
    "image": "cards/SOUL/fronts/07.webp",
-   "export": "117"
+   "export": "007"
   },
   {
    "id": "souls-the-prismatic-glasses",
@@ -1457,7 +1457,7 @@
    "rules": "When resolving: add two tinge.\nCan detect attunement and prowess, and sense the unreadable.\nGrants glance magic. At night, regain {crys} from any library.",
    "flavor": "The chromatic aberration around the lens appears in a repeating pattern.",
    "image": "cards/SOUL/fronts/08.webp",
-   "export": "118"
+   "export": "008"
   },
   {
    "id": "souls-the-coin",
@@ -1471,7 +1471,7 @@
    "rules": "Gain luck. When resolving situations, add luck. Anyone else holding the coin is also lucky. When given as tender; regain {crys}.\nGrants mundane magic & skills.",
    "flavor": "Abnormally clean.",
    "image": "cards/SOUL/fronts/09.webp",
-   "export": "119"
+   "export": "009"
   },
   {
    "id": "items-basic-buckler",
@@ -1485,7 +1485,7 @@
    "rules": "Equip: Strength {str} 2.\nGain armour {armour} 1.\n(reduce incoming damage by one)",
    "flavor": "Small and light, little remains to indicate its former usefulness.",
    "image": "cards/ITEM/fronts/00.webp",
-   "export": "120"
+   "export": "000"
   },
   {
    "id": "items-basic-shortsword",
@@ -1499,7 +1499,7 @@
    "rules": "Equip: Strength {str} 1.\nWhen melee attacking using {str}, add 1 to resolves or damage.",
    "flavor": "Unable to be repaired, machine scraps were repurposed to more primitive tools.",
    "image": "cards/ITEM/fronts/01.webp",
-   "export": "121"
+   "export": "001"
   },
   {
    "id": "items-crested-shield",
@@ -1513,7 +1513,7 @@
    "rules": "Equip: Strength {str} 3.\nPay {u}: Gain shield {mshield} 2.\n(absorb two damage)\nSkill {skl} 3:\nPay {u}: Parry incoming strike or slash.",
    "flavor": "Made to absorb sonic speeds, it basks in the glory of the many masters it defended.",
    "image": "cards/ITEM/fronts/02.webp",
-   "export": "122"
+   "export": "002"
   },
   {
    "id": "items-simple-shortbow",
@@ -1527,7 +1527,7 @@
    "rules": "Equip: Skill {skl} 1.\nPay {u}: Deal 1 pierce damage.\nSkill {skl} 3: You can shoot three times.",
    "flavor": "Hewn from a bygone era.\nShows signs of minimal use.",
    "image": "cards/ITEM/fronts/03.webp",
-   "export": "123"
+   "export": "003"
   },
   {
    "id": "items-legionnaire-crossbow",
@@ -1541,7 +1541,7 @@
    "rules": "Equip: Skill {skl} 2.\nPay {u}&{slow}: Deal 2 pierce damage.\nStrength {str} 5:\nDouble damage and range.",
    "flavor": "Used by many, mastered by few.",
    "image": "cards/ITEM/fronts/04.webp",
-   "export": "124"
+   "export": "004"
   },
   {
    "id": "items-crysk-knife",
@@ -1555,7 +1555,7 @@
    "rules": "Equip: Skill {skl} 1.\nPay {u}: After successful attack, prevent target from casting a spell.\nSkill {skl} 3:\nAlso add 3 pierce damage.",
    "flavor": "A piece of a blade once used to cut energized plates and dangerous metals.",
    "image": "cards/ITEM/fronts/05.webp",
-   "export": "125"
+   "export": "005"
   },
   {
    "id": "items-whispering-shield",
@@ -1569,7 +1569,7 @@
    "rules": "Equip: Strength {str} 3.\nPay {u}: Gain shield {mshield} 3.\n(absorb three damage)\nSkill {skl} 3:\nPay {u}: Parry incoming magic.",
    "flavor": "Thrums quietly, adept at dampening shocks and impacts.",
    "image": "cards/ITEM/fronts/06.webp",
-   "export": "126"
+   "export": "006"
   },
   {
    "id": "items-twisted-metal-arm",
@@ -1583,7 +1583,7 @@
    "rules": "Equip: Skill {skl} 3.\nWhen resolving strength {str}, add 1.\nPay {u}: Griplock an object.",
    "flavor": "Temperature resistant. Its role was lost to time, perhaps you can find a new use.",
    "image": "cards/ITEM/fronts/07.webp",
-   "export": "127"
+   "export": "007"
   },
   {
    "id": "items-intricate-metal-arm",
@@ -1597,7 +1597,7 @@
    "rules": "Equip: Skill {skl} 3.\nPay {r}: Electrify and magnetize arm.\nPay {u}: Shock and paralyze attacker.\nResist burn and freeze.",
    "flavor": "Beautiful and grotesque. What was it made for? Soft black hairs line the inside.",
    "image": "cards/ITEM/fronts/08.webp",
-   "export": "128"
+   "export": "008"
   },
   {
    "id": "items-arcanite-mining-gauntlet",
@@ -1611,7 +1611,7 @@
    "rules": "Equip: Strength {str} 4.\nPay {u}: Deal {str} damage and stun, striking with devastating force.\n{mast} 3: Socket a soulgem.",
    "flavor": "Unwieldy. Crafted for use in intense labour. Its sister is missing, how lonely...",
    "image": "cards/ITEM/fronts/09.webp",
-   "export": "129"
+   "export": "009"
   },
   {
    "id": "items-arcanite-slingshot",
@@ -1625,7 +1625,7 @@
    "rules": "Pay {c}: Shoot a pebble of arcane energy. Activate arcane objects.\n{mast} 3: Deal 1 true damage.",
    "flavor": "A tool for children, a toy for adults.",
    "image": "cards/ITEM/fronts/10.webp",
-   "export": "130"
+   "export": "010"
   },
   {
    "id": "items-arcane-gemsetting-tool",
@@ -1639,7 +1639,7 @@
    "rules": "Pay {u}{u}{c}{c}{1}:\n{mast} 2: Install a soulgem.\n{mast} 5: Remove a soulgem.\nArcane 20: Carve a soulgem socket.",
    "flavor": "When pressed upon inorganic matter, the needle vibrates at unfathomable speed.",
    "image": "cards/ITEM/fronts/11.webp",
-   "export": "131"
+   "export": "011"
   },
   {
    "id": "items-arcanite-battery-pack",
@@ -1653,7 +1653,7 @@
    "rules": "When socketed with a soulgem:\nProvide required electricity to power devices, tools, and other equipment.\n{c}: Activate socketed or unsocketed effects of soulgem.",
    "flavor": "The many pins and needles pinching the gem remind you of an unsettling torture.",
    "image": "cards/ITEM/fronts/12.webp",
-   "export": "132"
+   "export": "012"
   },
   {
    "id": "items-arcanite-firearm",
@@ -1667,7 +1667,7 @@
    "rules": "{c}{c}{c}: Shoot a bolt of arcane energy. Activate arcane objects, or deal damage equal to your arcane.\nRequires Skill {skl} to aim accurately.",
    "flavor": "The flash and bang renders stealth useless.",
    "image": "cards/ITEM/fronts/13.webp",
-   "export": "133"
+   "export": "013"
   },
   {
    "id": "items-arcanite-revolver",
@@ -1681,7 +1681,7 @@
    "rules": "{c}: Deal damage equal to your mastery {mast}; then resolve {d} d6:\nShoot again for each unique result, otherwise {t}. Pay {ICONS/6.png} to reload {q}.\nRequires Strength {str} for the recoil.",
    "flavor": "Six shots?\nMore than enough to kill anything.",
    "image": "cards/ITEM/fronts/14.webp",
-   "export": "134"
+   "export": "014"
   },
   {
    "id": "items-moontooth",
@@ -1695,7 +1695,7 @@
    "rules": "{mast} 4: Swings blast seawater.\nStrength {str} 6: All strikes push targets away.",
    "flavor": "Each swing crashes with waves of force as if driven by the ocean itself.",
    "image": "cards/ITEM/fronts/15.webp",
-   "export": "135"
+   "export": "015"
   },
   {
    "id": "items-saphir",
@@ -1709,7 +1709,7 @@
    "rules": "{mast} 2: Strikes gain quick and pierce.\nSkill {skl} 5:\nPay {u}{u}: Parry any strike, slash, or thrust.",
    "flavor": "Sings softly when whipped or thrust in the air, in the manner of a quiet violin.",
    "image": "cards/ITEM/fronts/16.webp",
-   "export": "136"
+   "export": "016"
   },
   {
    "id": "items-caladlo",
@@ -1723,7 +1723,7 @@
    "rules": "If target has armour {armour}, gain swift and doublestrike.\nStrength {str} & Skill {skl} 4: Remove and prevent target's shields {mshield}.",
    "flavor": "A joy to wield, especially when swung toward the hardest of targets.",
    "image": "cards/ITEM/fronts/17.webp",
-   "export": "137"
+   "export": "017"
   },
   {
    "id": "items-matsubazue",
@@ -1737,7 +1737,7 @@
    "rules": "Channel {slow}: Inflict concussive force or break bones instead of inflicting damage.\nSkill {skl} 6: You may counter-attack any melee attack.",
    "flavor": "Lighter than it looks... and more painful.",
    "image": "cards/ITEM/fronts/18.webp",
-   "export": "138"
+   "export": "018"
   },
   {
    "id": "items-woven-wreath",
@@ -1751,7 +1751,7 @@
    "rules": "You feel confident, pretty.\nAnyone nearby winces with pain or starts crying when thinking of you negatively.",
    "flavor": "Can be worn on the head, in the hair, or on the wrist. Such an intricate, versatile design was surely made with love.",
    "image": "cards/ITEM/fronts/19.webp",
-   "export": "139"
+   "export": "019"
   },
   {
    "id": "items-cozy-scarf",
@@ -1765,7 +1765,7 @@
    "rules": "Seems to fold infinitely.\nStretches unnaturally long. Can conceal items within, but the weight cannot be ignored.",
    "flavor": "Sudden movements cause trinkets and knick-knacks to unceremoniously fall from its folds.",
    "image": "cards/ITEM/fronts/20.webp",
-   "export": "140"
+   "export": "020"
   },
   {
    "id": "items-clamping-ankle-bracers",
@@ -1779,7 +1779,7 @@
    "rules": "Allows movement, unimpeded.\nEasily jump higher and farther.\nContains one empty soulgem socket.",
    "flavor": "Some blood is caked into the metal grooves, indicating the killer of its former user must have been incredibly fast.",
    "image": "cards/ITEM/fronts/21.webp",
-   "export": "141"
+   "export": "021"
   },
   {
    "id": "items-strand-type-carry-device",
@@ -1793,7 +1793,7 @@
    "rules": "Pay {u}{c}: Allocate items to the device. Do not lose stamina {u} when moving, carrying, or running.\nItems gain indestructible.",
    "flavor": "Feels as if floating, lifted by some unknown force. A welcome relief.",
    "image": "cards/ITEM/fronts/22.webp",
-   "export": "142"
+   "export": "022"
   },
   {
    "id": "items-strand-type-cuff-device",
@@ -1807,7 +1807,7 @@
    "rules": "Pay {c}{c}{c}: Switch places with another bearer, you both gain {mshield} 3.\n{mast} 2: Socket a soulgem.",
    "flavor": "We are bound by the ethereal ropes of destiny. Might as well put them to good use.",
    "image": "cards/ITEM/fronts/23.webp",
-   "export": "143"
+   "export": "023"
   },
   {
    "id": "items-strand-type-choker-device",
@@ -1821,7 +1821,7 @@
    "rules": "Pay {c}: Gain favour momentarily.\n{mast} 3: Socket a soulgem.",
    "flavor": "Look closely... Handcrafted. Exactly how far back were soulgems discovered?",
    "image": "cards/ITEM/fronts/24.webp",
-   "export": "145"
+   "export": "024"
   },
   {
    "id": "items-catscratch-medallion",
@@ -1835,7 +1835,7 @@
    "rules": "You are more susceptible to dread, panic, horrify, and the ethereal.\nDetect charms, traps, and understand hexes and curses.",
    "flavor": "Was it locked away for its own protection,\nor to protect us?",
    "image": "cards/ITEM/fronts/25.webp",
-   "export": "146"
+   "export": "025"
   },
   {
    "id": "items-pegasus-soulgem-medallion",
@@ -1849,7 +1849,7 @@
    "rules": "When held, provides boosts to any movement action. Holding your breath while falling slows descent.",
    "flavor": "You feel as if one deep breath would let you run faster than the wind.",
    "image": "cards/ITEM/fronts/26.webp",
-   "export": "147"
+   "export": "026"
   },
   {
    "id": "items-mercurial-opal",
@@ -1863,7 +1863,7 @@
    "rules": "For each resource pool at maximum, gain +1. When socketed into a tool, gear, device, or machine, energizes indefinitely.",
    "flavor": "The light scatters across its surface, dancing playfully under your eyes.",
    "image": "cards/ITEM/fronts/27.webp",
-   "export": "148"
+   "export": "027"
   },
   {
    "id": "items-cascading-crystal",
@@ -1877,7 +1877,7 @@
    "rules": "After receiving any force of physical impact, user can unleash equal force from the gem. When socketed into a weapon or tool, object becomes extremely bouncy.",
    "flavor": "On the precipice of dusting.",
    "image": "cards/ITEM/fronts/28.webp",
-   "export": "149"
+   "export": "028"
   },
   {
    "id": "items-spiderflame-diamond",
@@ -1891,7 +1891,7 @@
    "rules": "Remaining still, eyes closed, the user can detect movement further and further away. When socketed, object becomes magnetic at-will.",
    "flavor": "Touching light cast from its surface feels sticky, entangling you... Something waits quietly, patiently, ready to feast upon your eyes.",
    "image": "cards/ITEM/fronts/29.webp",
-   "export": "150"
+   "export": "029"
   },
   {
    "id": "items-abyssal-onyx",
@@ -1905,7 +1905,7 @@
    "rules": "Emits a light visible only to its user. Can devour artificial light in local area. When socketed, repels liquids, dust, and other small particles.",
    "flavor": "Deep within, the image of somewhere dark and familiar is split across mirrored edges. Something is staring back at you, too.",
    "image": "cards/ITEM/fronts/30.webp",
-   "export": "151"
+   "export": "030"
   },
   {
    "id": "items-sharp-garnet",
@@ -1919,7 +1919,7 @@
    "rules": "All types of force exerted gain sharp and pierce. When socketed into a tool, gear, or wearable equipment, contacting a critical weakpoint causes target to shatter into dust.",
    "flavor": "Shimmering, scattering, crackling, the dull glow rises and swirls toward the summit.",
    "image": "cards/ITEM/fronts/31.webp",
-   "export": "152"
+   "export": "031"
   },
   {
    "id": "items-sakura-ruby",
@@ -1933,7 +1933,7 @@
    "rules": "Repeated actions gain +1.\nWhen socketed, energizes tools and weapons to resonate at extreme speeds. Occasionally, intercept automatically.",
    "flavor": "Light within unfolds slowly, endlessly. Enrapturing, like the changing of seasons.",
    "image": "cards/ITEM/fronts/32.webp",
-   "export": "153"
+   "export": "032"
   },
   {
    "id": "items-cosmic-pearl",
@@ -1947,7 +1947,7 @@
    "rules": "If a spell or action would cost more than you have, use it then empty that resource pool. When socketed, energizes other nearby things.",
    "flavor": "Precious beyond compare. Visions of the sublime threaten to overwhelm, daring you to close your eyes.",
    "image": "cards/ITEM/fronts/33.webp",
-   "export": "154"
+   "export": "033"
   },
   {
    "id": "items-redsky-pearl",
@@ -1961,7 +1961,7 @@
    "rules": "When in darkness, untouched by any light, gain empower if you have none. When socketed, object cannot freeze nor become wet; object maintains temperature.",
    "flavor": "The image of a sky ablaze. Romantic.",
    "image": "cards/ITEM/fronts/34.webp",
-   "export": "155"
+   "export": "034"
   },
   {
    "id": "items-coiling-amethyst",
@@ -1975,7 +1975,7 @@
    "rules": "Onlookers may become anxious. Gain favour when near a deep body of water or when resting. When socketed, object cannot fall apart.",
    "flavor": "Something is coming to claim this gem.\nJealousy and envy, spiraling together.",
    "image": "cards/ITEM/fronts/35.webp",
-   "export": "156"
+   "export": "035"
   },
   {
    "id": "items-folded-moss",
@@ -1989,7 +1989,7 @@
    "rules": "Eating spiced food can bestow or remove curses and blessings. When socketed, object becomes squishy, rubbery, and impervious.",
    "flavor": "The cracks inside re-arrange upon inspection. Is something moving within?",
    "image": "cards/ITEM/fronts/36.webp",
-   "export": "157"
+   "export": "036"
   },
   {
    "id": "items-sharp-sapphire",
@@ -2003,7 +2003,7 @@
    "rules": "When physically attacking, you may resolve again. When socketed, if object is a weapon, inflict terror on targets if you miss.",
    "flavor": "Edges seemingly cut without hesitation.\nTake heed when handling.",
    "image": "cards/ITEM/fronts/37.webp",
-   "export": "158"
+   "export": "037"
   },
   {
    "id": "items-emanating-garnet",
@@ -2017,7 +2017,7 @@
    "rules": "When physically attacking, add endurance or potency. When socketed, if object is a weapon, deal crush and strike damage instead.",
    "flavor": "A feeling threatens to break you.\nOr break them.",
    "image": "cards/ITEM/fronts/38.webp",
-   "export": "159"
+   "export": "038"
   },
   {
    "id": "items-sunsmoke-jade",
@@ -2031,7 +2031,7 @@
    "rules": "Unlock true power when socketed.",
    "flavor": "Once integral to the Jade Empire, it still burns proudly with unwavering glory.",
    "image": "cards/ITEM/fronts/39.webp",
-   "export": "160"
+   "export": "039"
   },
   {
    "id": "items-ball-ruby",
@@ -2045,7 +2045,7 @@
    "rules": "When resting, you may reduce madness instead of recovering life and stamina. When socketed, object feels almost weightless.",
    "flavor": "Sleeps at the bottom of streams and rivers, arises to those who call out for it...\nAs if seeking a master.",
    "image": "cards/ITEM/fronts/40.webp",
-   "export": "161"
+   "export": "040"
   },
   {
    "id": "items-mesmer-diamond",
@@ -2059,7 +2059,7 @@
    "rules": "Wondrous tendrils of ivory are hewn beneath the skin.\nIf you would lose {B}, you may instead gain 1 of any resource.\nWhen socketed, puppet object freely.",
    "flavor": "The effect is witnessed under the skin.",
    "image": "cards/ITEM/fronts/41.webp",
-   "export": "162"
+   "export": "041"
   },
   {
    "id": "items-hollow-prism",
@@ -2073,7 +2073,7 @@
    "rules": "{t}: Store an amount of {w} or {c}.\n{q}: Release {w} or {c}, then gain {B}.\nWhen socketed, you may command object to return to you.",
    "flavor": "Light passing through is transformed to unfathomable colours.",
    "image": "cards/ITEM/fronts/42.webp",
-   "export": "163"
+   "export": "042"
   },
   {
    "id": "items-blooming-seaglass",
@@ -2087,7 +2087,7 @@
    "rules": "During any encounter, opponent gains slow and cannot gain favour. Attracts beasts, mellowing their demeanor.\nWhen socketed into a non-weapon, fascinates beasts, plants, and insects.",
    "flavor": "Found nestled in certain flowers. How?",
    "image": "cards/ITEM/fronts/43.webp",
-   "export": "164"
+   "export": "043"
   },
   {
    "id": "items-starstone",
@@ -2101,7 +2101,7 @@
    "rules": "Resist dread, panic, terror. Repels wormridden things. Kills nearby airborne infectious materials.\nSocketed objects become suspended mid-air when released.",
    "flavor": "Feels creamy, smells nice.\nUnlike other gems, these fall from the sky!",
    "image": "cards/ITEM/fronts/44.webp",
-   "export": "165"
+   "export": "044"
   },
   {
    "id": "items-starglass",
@@ -2115,7 +2115,7 @@
    "rules": "Repeat any spell cast by another if the cost is less than your {mast}.\nWhen socketed, object whispers warnings and rumours.",
    "flavor": "Quietly whispers otherworldly words.",
    "image": "cards/ITEM/fronts/45.webp",
-   "export": "166"
+   "export": "045"
   },
   {
    "id": "items-bicoded-twist",
@@ -2129,7 +2129,7 @@
    "rules": "{t}: Whenever you pay exactly two different costs, add 2 to values.\nWhenever you gain or lose {B}, you may {q}. Cannot be socketed.",
    "flavor": "Each found is unique.\nWhat causes such a curious composition?",
    "image": "cards/ITEM/fronts/46.webp",
-   "export": "167"
+   "export": "046"
   },
   {
    "id": "items-wet-deeprock",
@@ -2143,7 +2143,7 @@
    "rules": "Adheres to surfaces effortlessly. When imbued with {w} or {c}, becomes proportionally heavy. Effect dissipates over time. Socketed object becomes cold and salty.",
    "flavor": "Heavy. Salty. Wet.",
    "image": "cards/ITEM/fronts/47.webp",
-   "export": "168"
+   "export": "047"
   },
   {
    "id": "items-polar-crystal",
@@ -2157,7 +2157,7 @@
    "rules": "Can store and release electricity.\nWhen socketed, remove requirements, costs, {t} effects and {q} effects from object.",
    "flavor": "Has been used extensively in machinations.",
    "image": "cards/ITEM/fronts/48.webp",
-   "export": "169"
+   "export": "048"
   },
   {
    "id": "items-potion-of-healing",
@@ -2171,7 +2171,7 @@
    "rules": "Regain {g}{g}{g}.\nYou cannot gain beyond maximum.",
    "flavor": "Bestows a feeling as if fed by loving elders, although it is physically a liquid.",
    "image": "cards/ITEM/fronts/49.webp",
-   "export": "170"
+   "export": "049"
   },
   {
    "id": "items-potion-of-refreshment",
@@ -2185,7 +2185,7 @@
    "rules": "Regain {u}{u}.\nYou cannot gain beyond maximum.",
    "flavor": "Quenches your bones. Cools your teeth.\nThirst remains.",
    "image": "cards/ITEM/fronts/50.webp",
-   "export": "174"
+   "export": "050"
   },
   {
    "id": "items-potion-of-potency",
@@ -2199,7 +2199,7 @@
    "rules": "Regain {r}.\nFragile.\nFlammable.",
    "flavor": "Spicy like cinnamon, but bitter.",
    "image": "cards/ITEM/fronts/51.webp",
-   "export": "178"
+   "export": "051"
   },
   {
    "id": "items-potion-of-sunshine",
@@ -2213,7 +2213,7 @@
    "rules": "Regain {w}. Fragile.\nTinge 5: Regain one more {w}.\nTinge 8: Tastes pleasant, abating any madness {B} effect.",
    "flavor": "Unpleasant. Awful.\nMakes some shiver, but many others gag.",
    "image": "cards/ITEM/fronts/52.webp",
-   "export": "182"
+   "export": "052"
   },
   {
    "id": "items-potion-of-sparkling-water",
@@ -2227,7 +2227,7 @@
    "rules": "Fragile.\nGain Arcane Touch, duration {dur} is equal to your tinge or endurance.\nArcane 3: Regain {c}{c}{c}.",
    "flavor": "An acquired taste.",
    "image": "cards/ITEM/fronts/53.webp",
-   "export": "186"
+   "export": "053"
   },
   {
    "id": "items-potion-of-dreaming",
@@ -2241,7 +2241,7 @@
    "rules": "Fragile. Choose one:\nSleep briefly, then awaken; or\nCalm your nerves, remove {B}{B}{B}.",
    "flavor": "Tastes of sweet licorice. Fleeting.",
    "image": "cards/ITEM/fronts/54.webp",
-   "export": "190"
+   "export": "054"
   },
   {
    "id": "items-murky-elixir",
@@ -2255,7 +2255,7 @@
    "rules": "Double any healing effect.\nIf you become poisoned or a similar status effect, reduce that {dur} to 1.\nYou are more easily surprised, startled, or intimidated.",
    "flavor": "Acidity seeps into your body, as you feel an eerie tingling creep up your spine.",
    "image": "cards/ITEM/fronts/55.webp",
-   "export": "193"
+   "export": "055"
   },
   {
    "id": "items-beastblood-elixir",
@@ -2269,7 +2269,7 @@
    "rules": "Improves chances of befriending or intimidating some beasts.\nAvid drinkers claim further effects.\nYou smell like wet dog, or vanilla?",
    "flavor": "A mouthful of hair and grass would be more palatable.",
    "image": "cards/ITEM/fronts/56.webp",
-   "export": "196"
+   "export": "056"
   },
   {
    "id": "items-humblood-elixir",
@@ -2283,7 +2283,7 @@
    "rules": "An inky, fizzy cola. Smells of copper with a hint of bacon. Caffeinates when hot; inebriates when cold.",
    "flavor": "Conceptually revolting,\nemotionally thrilling. More!",
    "image": "cards/ITEM/fronts/57.webp",
-   "export": "198"
+   "export": "057"
   },
   {
    "id": "items-vial-of-lunacy",
@@ -2297,7 +2297,7 @@
    "rules": "Duration {dur} is equal to your {B}.\nCombine {str} and {skl}. Cruel energies empower your demeanor.\nActivate one {B} effect.",
    "flavor": "Distilled in the depths of darkness,\nbrewed by malice, enjoyed by all.",
    "image": "cards/ITEM/fronts/58.webp",
-   "export": "201"
+   "export": "058"
   },
   {
    "id": "items-vial-of-volpe",
@@ -2311,7 +2311,7 @@
    "rules": "A wonderful flavour tickles your tongue. Resolve {d} d20: From 1~10, you may regain that much {g} or {u} or one {r}; if you roll 11~20, gain {B}.",
    "flavor": "The Volpe family's secret blend.\nImbibery begets imbibery.\nCommercial-grade addictive.",
    "image": "cards/ITEM/fronts/59.webp",
-   "export": "204"
+   "export": "059"
   },
   {
    "id": "items-heady-elixir",
@@ -2325,7 +2325,7 @@
    "rules": "Bestows a heady feeling for a time.\nThe imbiber experiences a sense of euphoria, becoming immune to negative moods and intimidation, but susceptible to seduction.",
    "flavor": "Tastes dank, but feels so good.",
    "image": "cards/ITEM/fronts/60.webp",
-   "export": "207"
+   "export": "060"
   },
   {
    "id": "items-sparkwine",
@@ -2339,7 +2339,7 @@
    "rules": "Applying to the skin, protects and remedies sunburns. When imbibed, causes a heady excitatory buzzing.\nConsecutive drinks increase the effect but reduce {dur} duration...",
    "flavor": "Oily, tangy. Smells of geosmin.",
    "image": "cards/ITEM/fronts/61.webp",
-   "export": "210"
+   "export": "061"
   },
   {
    "id": "items-woebane-elixir",
@@ -2353,7 +2353,7 @@
    "rules": "Cherry smoke replaces your breath: React calmly to the world around you, act as if your soul has just awoken from a catnap.\nDuration {dur} equals your current {B}.",
    "flavor": "Addictive to those prone to fret and worry.",
    "image": "cards/ITEM/fronts/62.webp",
-   "export": "213"
+   "export": "062"
   },
   {
    "id": "items-swirling-cream",
@@ -2367,7 +2367,7 @@
    "rules": "Minty sweetness coats your mouth, lips, and tongue: Soothe your nerves.\nAbate an allergic reaction or become ridiculously intoxicated.",
    "flavor": "WARNING: SHAKE VIGOROUSLY.",
    "image": "cards/ITEM/fronts/63.webp",
-   "export": "216"
+   "export": "063"
   },
   {
    "id": "items-sunset-sap",
@@ -2381,7 +2381,7 @@
    "rules": "Chewy, jellylike substance popular among children and their parents.\nInnocuous. Pernicious. Wonderful.",
    "flavor": "After harvesting thousands, you learn what changes the colour and flavour.",
    "image": "cards/ITEM/fronts/64.webp",
-   "export": "219"
+   "export": "064"
   },
   {
    "id": "items-lilypad-rime",
@@ -2395,7 +2395,7 @@
    "rules": "Prized by brewers and mixers.\nSome report a chilling effect.\nInebriates for a prolonged time, usually as a matter of one's {B}.",
    "flavor": "WARNING: SERVE COLD WITH ICE.",
    "image": "cards/ITEM/fronts/65.webp",
-   "export": "222"
+   "export": "065"
   },
   {
    "id": "items-honeyseed-soma",
@@ -2409,7 +2409,7 @@
    "rules": "Often taken as a remedy for nausea, headaches, stomach aches, pain, and dizziness. Results in a bouncy and delightfully comfortable mood.",
    "flavor": "Viscous and oily, like a medicinal liquid-marshmallow concoction.",
    "image": "cards/ITEM/fronts/66.webp",
-   "export": "225"
+   "export": "066"
   },
   {
    "id": "items-mixology",
@@ -2423,7 +2423,7 @@
    "rules": "For coin, the master mixologist can make you a personalized beverage!\nOr just something to enjoy the moment. Whatever you wish.",
    "flavor": "Watching the master mix is almost as enjoyable as the drink handed to you.",
    "image": "cards/ITEM/fronts/67.webp",
-   "export": "228"
+   "export": "067"
   },
   {
    "id": "items-mixology-2",
@@ -2437,7 +2437,7 @@
    "rules": "The master mixologist sees through to your very soul, matching flavours and feelings in a fantastic way!\nOr you can have whatever is on tap.",
    "flavor": "You swear you saw a flash of colour in those eyes. That explains this magical taste!",
    "image": "cards/ITEM/fronts/68.webp",
-   "export": "229"
+   "export": "068"
   },
   {
    "id": "mobs-knights-i",
@@ -2451,7 +2451,7 @@
    "rules": "Armour {armour}1\nGang 2 (summon two Knights I; defeated if only one remains)\n{d} 5: Lacerate, inflict bleed.",
    "flavor": "Enforcers paid to hold a blade, but not much else. Intimidation goes both ways.",
    "image": "cards/MOB/fronts/00.webp",
-   "export": "230"
+   "export": "000"
   },
   {
    "id": "mobs-knights-ii",
@@ -2465,7 +2465,7 @@
    "rules": "Armour {armour}2 & Shield {mshield}2 & Gang 2\nHonour {hon} (arrest weak targets)\n{d} 5: Sword and shield, swiftly strike and regain shield {mshield}.",
    "flavor": "If they have orders, you run.",
    "image": "cards/MOB/fronts/01.webp",
-   "export": "232"
+   "export": "001"
   },
   {
    "id": "mobs-knights-iii",
@@ -2479,7 +2479,7 @@
    "rules": "{armour}3 & {mshield}3 & {hon} Honour\nSummon six additional Knights III.\n{d} 5: Swiftstrike, knockdown.\n{p2} Activate socketed soulgem.",
    "flavor": "They only obey their commander.",
    "image": "cards/MOB/fronts/02.webp",
-   "export": "234"
+   "export": "002"
   },
   {
    "id": "mobs-bandits-dastardly-duo",
@@ -2493,7 +2493,7 @@
    "rules": "Life is equal to highest player's life.\nOdd: Shoot, deal double the result.\nEven: Slash and grab, steal coins.\n{p2} Can be bribed.",
    "flavor": "Two heads are better than one. Which is especially true for these two.",
    "image": "cards/MOB/fronts/03.webp",
-   "export": "236"
+   "export": "003"
   },
   {
    "id": "mobs-kyth-juvenile",
@@ -2507,7 +2507,7 @@
    "rules": "Reduce damage by attacker’s {B}.\n{d} 4: Shed worms in small area.\nSlain: Remove {B} from slayer.",
    "flavor": "Overtaken by the worm, flesh and bone mutate. Compelled by an unseen master.",
    "image": "cards/MOB/fronts/04.webp",
-   "export": "238"
+   "export": "004"
   },
   {
    "id": "mobs-kyth-mature",
@@ -2521,7 +2521,7 @@
    "rules": "After any action, move closer toward any target based on {B}. Damage restores health. Immune to pierce.\nSlain: Remove {B} from slayer.",
    "flavor": "Worms throb under the skin’s surface. Cleverness makes it dangerous.",
    "image": "cards/MOB/fronts/05.webp",
-   "export": "240"
+   "export": "005"
   },
   {
    "id": "mobs-kyth-failed",
@@ -2535,7 +2535,7 @@
    "rules": "Scale with target’s {B}.\n{d} 5: Wormbolt, knockdown & slime.\nSlain: Remove {B} from slayer.",
    "flavor": "Mages naturally resist worms— but should they succumb, run away.",
    "image": "cards/MOB/fronts/06.webp",
-   "export": "242"
+   "export": "006"
   },
   {
    "id": "mobs-kyth-evolved",
@@ -2549,7 +2549,7 @@
    "rules": "Killing intent.\nAll Kyth abilities. Attacks inflict {B}.\nSummon two random Kyth.\n{d} 6: Deal {B} damage, gain life.",
    "flavor": "Unafraid of sunlight, empowered by moonlight, but most horrifying of all:\nit has purpose.",
    "image": "cards/MOB/fronts/07.webp",
-   "export": "244"
+   "export": "007"
   },
   {
    "id": "mobs-kyth-canine",
@@ -2563,7 +2563,7 @@
    "rules": "Killing intent.\nBites can inflict bleed.\n{d} 6: Spit Tar, apply slow to target.\nMoonbless: +1 to attacks.",
    "flavor": "Beasts are scary, but have you ever seen one with worms... writhing?",
    "image": "cards/MOB/fronts/08.webp",
-   "export": "245"
+   "export": "008"
   },
   {
    "id": "mobs-kyth-tiger",
@@ -2577,7 +2577,7 @@
    "rules": "Killing intent.\nAttempt counterattack after evading.\n{d} 6: Spit Tar, apply slow to target.\nMoonbless: +1 to any evasion.",
    "flavor": "Oh, great, now it has worms? Really!?",
    "image": "cards/MOB/fronts/09.webp",
-   "export": "247"
+   "export": "009"
   },
   {
    "id": "mobs-kyth-critters",
@@ -2591,7 +2591,7 @@
    "rules": "Quick. (Acts first)\n{p2} Summon {d}20 Kyth — Critters.\n{d} 6: Crazy stupid bite, apply poison or bleed for each Kyth — Critters.",
    "flavor": "Terribly cute in any other circumstance. Now? Just terrible.",
    "image": "cards/MOB/fronts/10.webp",
-   "export": "249"
+   "export": "010"
   },
   {
    "id": "mobs-chantash-the-greathorn",
@@ -2605,7 +2605,7 @@
    "rules": "Speaks slowly. Laughs at danger.\n{d} 5: Strike twice.\n{p2} Summon wildlife allies to fight.",
    "flavor": "One of the fearsome five. Laughter like a thunderclap. Friend or foe?",
    "image": "cards/MOB/fronts/11.webp",
-   "export": "250"
+   "export": "011"
   },
   {
    "id": "mobs-grazuul-the-oakcutter",
@@ -2619,7 +2619,7 @@
    "rules": "Strike and alter the environment.\n{d} 6: Throw a massive object.\n{p2} Withstand a killing blow.",
    "flavor": "One of the fearsome five. Rends the world to his will. Friend or foe?",
    "image": "cards/MOB/fronts/12.webp",
-   "export": "251"
+   "export": "012"
   },
   {
    "id": "mobs-yangar-the-saltskin",
@@ -2633,7 +2633,7 @@
    "rules": "Grab target.\n{d} 6: Throw axe. Gain juggernaut.\n{p2} Ranged attacks deal 1 damage.",
    "flavor": "One of the fearsome five. Unafraid of sea monsters. Friend or foe?",
    "image": "cards/MOB/fronts/13.webp",
-   "export": "252"
+   "export": "013"
   },
   {
    "id": "mobs-vasok-the-smasher",
@@ -2647,7 +2647,7 @@
    "rules": "Armour {armour}5\n{d} 6: Skullstone, inflict blind or silence to all targets in front.\n{p2} Commanding presence.",
    "flavor": "One of the fearsome five. Conqueror and defender. Friend or foe?",
    "image": "cards/MOB/fronts/14.webp",
-   "export": "253"
+   "export": "014"
   },
   {
    "id": "mobs-arocka-the-godqueen",
@@ -2661,7 +2661,7 @@
    "rules": "Armour {armour}2 & Shield {mshield}8\n{d} 7: Close-Quarters Combat.\n{p2} Empower, +1 to all stats when shield is zero.",
    "flavor": "Eyes are a window to the soul, and hers burn a wicked green. Friend or—?",
    "image": "cards/MOB/fronts/15.webp",
-   "export": "254"
+   "export": "015"
   },
   {
    "id": "mobs-dreck-the-slain",
@@ -2675,7 +2675,7 @@
    "rules": "{d} 6: Charge, stun on impact.\n{d} 13: Rot Bolt, negates target's nature sorcery or enchantment.\n{p2} Resurrects when slain.",
    "flavor": "One of the fearsome five. Unchained, undying, unthinking. Foe? Foe.",
    "image": "cards/MOB/fronts/16.webp",
-   "export": "255"
+   "export": "016"
   },
   {
    "id": "mobs-ugly-bogsnoot",
@@ -2689,7 +2689,7 @@
    "rules": "Long limbs, grabs target easily.\n{p2} Inflict buddy creatures with fear.\n{d} 6: Hex, crippled by moonlight.",
    "flavor": "Devours children and babies to gain power, or beauty. Smells of bile.",
    "image": "cards/MOB/fronts/17.webp",
-   "export": "256"
+   "export": "017"
   },
   {
    "id": "mobs-alluring-maiden",
@@ -2703,7 +2703,7 @@
    "rules": "Pinprick, target shares effects.\n{d} 8: Fae Snap, magicks target victim.\n{d} 11: Hex, compel target to use magicks or act in any other way.",
    "flavor": "Devours children and babies to gain power, or beauty. Smells of mushrooms.",
    "image": "cards/MOB/fronts/18.webp",
-   "export": "258"
+   "export": "018"
   },
   {
    "id": "mobs-bountyhunter",
@@ -2717,7 +2717,7 @@
    "rules": "{p2} Kunai, interrupt and {t} a spell.\n{d} 8: Needle, paralyze target.\n{d} 11: Bolt, deal {t} card damage.",
    "flavor": "Rewarded for a body, or beating heart?",
    "image": "cards/MOB/fronts/19.webp",
-   "export": "260"
+   "export": "019"
   },
   {
    "id": "mobs-ravenous-dongodon",
@@ -2731,7 +2731,7 @@
    "rules": "Draconic & Slow\nFever Skin, resist some magicks.\n{d} 6: Firebite, add fire to attack.",
    "flavor": "Mountains of bones mark its territory.",
    "image": "cards/MOB/fronts/20.webp",
-   "export": "262"
+   "export": "020"
   },
   {
    "id": "mobs-flying-dongodon",
@@ -2745,7 +2745,7 @@
    "rules": "Flying & Draconic\n{p2} Inflict terror or fear.\n{d} 16: Breathe Fire, burn an area.",
    "flavor": "It is as rare as those who tell tales of it. Meat is said to be spicy.",
    "image": "cards/MOB/fronts/21.webp",
-   "export": "264"
+   "export": "021"
   },
   {
    "id": "mobs-hungry-dongodon",
@@ -2759,7 +2759,7 @@
    "rules": "Draconic (halve physical damage)\n{d} 3: Flamelick, target catches fire.",
    "flavor": "Docile, possesses a venomous burning saliva well-known among poachers.",
    "image": "cards/MOB/fronts/22.webp",
-   "export": "266"
+   "export": "022"
   },
   {
    "id": "mobs-dongodon-pack",
@@ -2773,7 +2773,7 @@
    "rules": "Draconic\n{d} 5: Spitfire, deal ranged damage.\nGang 2 (summon two additional Dongodon Pack; defeated if only one remains)",
    "flavor": "The young cooperate to survive.",
    "image": "cards/MOB/fronts/23.webp",
-   "export": "268"
+   "export": "023"
   },
   {
    "id": "mobs-leafy-gorgoonah",
@@ -2787,7 +2787,7 @@
    "rules": "{d} 8: Chomp, infection and fever.",
    "flavor": "Camouflage matches the season’s foliage. Fierce ambush predator.",
    "image": "cards/MOB/fronts/24.webp",
-   "export": "270"
+   "export": "024"
   },
   {
    "id": "mobs-mooneyed-warlock",
@@ -2801,7 +2801,7 @@
    "rules": "{p2} Glare, interrupt and {t} spell.\n{d} 5: Arcbolt, {t} a random spell.",
    "flavor": "His eyes betray a pact made long ago.",
    "image": "cards/MOB/fronts/25.webp",
-   "export": "272"
+   "export": "025"
   },
   {
    "id": "mobs-moonhead-warlock",
@@ -2815,7 +2815,7 @@
    "rules": "{d} 11: Inflict dread. (witnesses resolve two dice, using the worst result)\n{p2} When targeted, lose 1 non-legendary equipment.",
    "flavor": "The protrusions from the bulbous bloated head reach up, yearning for the stars.",
    "image": "cards/MOB/fronts/26.webp",
-   "export": "273"
+   "export": "026"
   },
   {
    "id": "mobs-moontree-behemoth",
@@ -2829,7 +2829,7 @@
    "rules": "Horrify (afflict panic and dread)\n{d} 9: Nightcall, deal {B} and bind targets; +1 to {dur} of targets.",
    "flavor": "Run. Run. Run far away. Ever, ever, evermore, in your dreams it will stay.",
    "image": "cards/MOB/fronts/27.webp",
-   "export": "274"
+   "export": "027"
   },
   {
    "id": "mobs-wicked-hunter",
@@ -2843,7 +2843,7 @@
    "rules": "Trick weapons.\nKilling intent (cannot negotiate)\n{p2} Parry (vs {skl}).\n{d} 10: Arcane Volley, area magic.",
    "flavor": "Runes cover flesh.\nA mission of malice.",
    "image": "cards/MOB/fronts/28.webp",
-   "export": "275"
+   "export": "028"
   },
   {
    "id": "mobs-carver-of-bones",
@@ -2857,7 +2857,7 @@
    "rules": "Bone knife, +1 to injured.\n{d} 6: Screech, injured deal -1 until the next time they remove {B}.",
    "flavor": "It sees through you, yearning to etch the master’s runes unto your bones, too.",
    "image": "cards/MOB/fronts/29.webp",
-   "export": "276"
+   "export": "029"
   },
   {
    "id": "mobs-ghastly-wax",
@@ -2871,7 +2871,7 @@
    "rules": "Vomit wax, bind target.\n{d} 6: Boiling Smoke, increase duration of afflictions by 1.",
    "flavor": "Radiates heat when moving, skin endlessly rippling and folding.",
    "image": "cards/MOB/fronts/30.webp",
-   "export": "278"
+   "export": "030"
   },
   {
    "id": "mobs-rotten-manbat",
@@ -2885,7 +2885,7 @@
    "rules": "Flying\n{d} 6: Dung Toss, poison to one target.\nSpreads disease or poison upon death; {d} d6 for duration.",
    "flavor": "You will hear it or smell it first.",
    "image": "cards/MOB/fronts/31.webp",
-   "export": "280"
+   "export": "031"
   },
   {
    "id": "mobs-mouldhare",
@@ -2899,7 +2899,7 @@
    "rules": "{d} 5: Shroomdook, lay toxic egg.\n{d} 6: Fungal wheeze, take 1 damage, spread poison spores.",
    "flavor": "Delicious if thoroughly cooked.",
    "image": "cards/MOB/fronts/32.webp",
-   "export": "282"
+   "export": "032"
   },
   {
    "id": "mobs-barkers",
@@ -2913,7 +2913,7 @@
    "rules": "{d} 4: Dirty scratch, infect with fever.\n{d} 6: Rebark, restore life.\nResolve {d} d6 for fever duration.",
    "flavor": "Adorn one another with local foliage and flowers, depending on the season. The most adorned are safest.",
    "image": "cards/MOB/fronts/33.webp",
-   "export": "284"
+   "export": "033"
   },
   {
    "id": "mobs-pine-cougar",
@@ -2927,7 +2927,7 @@
    "rules": "{d} 4: Rend, afflict bleed.\n{d} 5: Reshell, add shield {mshield}+2.",
    "flavor": "The soft underbelly betrays the plates covering the remainder. A lackadaisical apex predator.",
    "image": "cards/MOB/fronts/34.webp",
-   "export": "286"
+   "export": "034"
   },
   {
    "id": "mobs-beta-rainbear",
@@ -2941,7 +2941,7 @@
    "rules": "{d} 4: Swipe, hit all nearby targets.\n{d} 6: Woolfunk, shake fur and release pungent, sticky odour.",
    "flavor": "Often seen frolicking during heavy rains. Coveted for its fluffy fur.",
    "image": "cards/MOB/fronts/35.webp",
-   "export": "288"
+   "export": "035"
   },
   {
    "id": "mobs-alpha-rainbear",
@@ -2955,7 +2955,7 @@
    "rules": "{d} 3: Swipe, afflict bleed or stun.\n{d} 5: Antler Crash, charge forward.",
    "flavor": "Sits patiently during heavy rains. Emits a foul stench when seeking a mate.",
    "image": "cards/MOB/fronts/36.webp",
-   "export": "290"
+   "export": "036"
   },
   {
    "id": "mobs-fog-slike",
@@ -2969,7 +2969,7 @@
    "rules": "{d} 2: Pinch-pinch. Ouch.\n{d} 5: Billow fumes, attackers miss.\nDelicious.",
    "flavor": "Despite diminutive size, it hunts in packs, rushing anything wandering into the caves it calls home.",
    "image": "cards/MOB/fronts/37.webp",
-   "export": "292"
+   "export": "037"
   },
   {
    "id": "mobs-claw-viper",
@@ -2983,7 +2983,7 @@
    "rules": "{d} 6: Slithergrip, snare target, all strikes gain quick against target.\nAttacks inflict poison, {dur} increases with each hit.",
    "flavor": "Ambush predator that lazily eats once a week. Said to be an adequate meal, a difficult kill for the famished.",
    "image": "cards/MOB/fronts/38.webp",
-   "export": "295"
+   "export": "038"
   },
   {
    "id": "mobs-sandwaller",
@@ -2997,7 +2997,7 @@
    "rules": "{d} 6: Constriction, immobilize target and deal increasing damage.\nTarget is afflicted with terror (panic and dread).",
    "flavor": "Blind. Feeds on insects and cavewall cheese. Constricts and crushes predators. Urine dissolves corpses.",
    "image": "cards/MOB/fronts/39.webp",
-   "export": "296"
+   "export": "039"
   },
   {
    "id": "mobs-mother-of-many",
@@ -3011,7 +3011,7 @@
    "rules": "{d} 6: Wet fleshy slap, spread worms; if target suffering from bleed, poison, venom, or curse, add 1 to the damage.",
    "flavor": "The body swells and rolls with fleshy tendrils: offspring sloughed off to make way for more. More and more...",
    "image": "cards/MOB/fronts/40.webp",
-   "export": "297"
+   "export": "040"
   },
   {
    "id": "mobs-redcoat-centipede",
@@ -3025,7 +3025,7 @@
    "rules": "{d} 4: Ooze, spread sticky slime.\n{d} 6: Curl, gain armour {armour}+1.\nSlimed targets cannot use quick spells, etc.",
    "flavor": "Coats dwellings in slime,\nfeasting upon creatures stuck within.\nBlood is surprisingly flammable.",
    "image": "cards/MOB/fronts/41.webp",
-   "export": "298"
+   "export": "041"
   },
   {
    "id": "mobs-shivering-beetle",
@@ -3039,7 +3039,7 @@
    "rules": "{d} 4: Sticky Carapace, armour {armour}+1.\n{d} 5: Instantly move to furthest target and attack, slime target.\nWeapons may become stuck.",
    "flavor": "Shivers and shakes, disorienting predators; deflects some ranged attacks.",
    "image": "cards/MOB/fronts/42.webp",
-   "export": "299"
+   "export": "042"
   },
   {
    "id": "mobs-gnuchs",
@@ -3053,7 +3053,7 @@
    "rules": "{d} 5: Summon 3 Gnuchs.\n{d} 6: Attack with all Gnuchs, gain shield {mshield} based on number of Gnuchs. Attacks cause fevers.",
    "flavor": "Their erratic movement makes them impossible to count. Nightmare fuel.",
    "image": "cards/MOB/fronts/43.webp",
-   "export": "301"
+   "export": "043"
   },
   {
    "id": "mobs-hypogean-scorp",
@@ -3067,7 +3067,7 @@
    "rules": "{p2} Quick\n{d} 5: Sting, inflict poison.\nResolve {d} d20 for poison duration.",
    "flavor": "The venom affects creatures larger than a rabbit differently, making for an unreliable political tool.",
    "image": "cards/MOB/fronts/44.webp",
-   "export": "303"
+   "export": "044"
   },
   {
    "id": "mobs-crackling-chimaera",
@@ -3081,7 +3081,7 @@
    "rules": "{d} 3: Flip a coin:\nHeads, immune to {g} spells;\nTails, immune to {w} spells.\n{d} 4: Chain lightning.",
    "flavor": "Created by some mage for some purpose. Both long forgotten, but its purpose remains.",
    "image": "cards/MOB/fronts/45.webp",
-   "export": "304"
+   "export": "045"
   },
   {
    "id": "mobs-yakyak",
@@ -3095,7 +3095,7 @@
    "rules": "Slow. Aim for and gain doublestrike against targets with food.\n{p2} Gain shield {mshield} when damaged.\n{d}6: Stomp, knockdown targets.",
    "flavor": "Pursues fruits, vegetables, and flesh with equal fervor. Docile when satisfied.",
    "image": "cards/MOB/fronts/46.webp",
-   "export": "307"
+   "export": "046"
   },
   {
    "id": "mobs-quacoa",
@@ -3109,7 +3109,7 @@
    "rules": "Flying Gain swift against any target with a status ailment or less than half life.\n{d}6: Attacks inflict bleed.",
    "flavor": "Fishing and seafaring vessels often prefer its senses over traditional navigation.",
    "image": "cards/MOB/fronts/47.webp",
-   "export": "309"
+   "export": "047"
   },
   {
    "id": "mobs-vostrodile",
@@ -3123,7 +3123,7 @@
    "rules": "Life is five times the resolved die.\n{p2} Slow or Swift.\nAfter attacking, attempt to constrict a tentacle around something.",
    "flavor": "Be it minutes or days, you'll see one. Hope both your ship is fast and the beast is small.",
    "image": "cards/MOB/fronts/48.webp",
-   "export": "311"
+   "export": "048"
   },
   {
    "id": "mobs-cheepcheap",
@@ -3137,7 +3137,7 @@
    "rules": "Flying Drops gold coins when slain. Delicious when eaten.\n{p2} Difficult to hit. Blinds attackers.",
    "flavor": "Eggs and feathers resemble gold coins.",
    "image": "cards/MOB/fronts/49.webp",
-   "export": "313"
+   "export": "049"
   },
   {
    "id": "mobs-knights-i-2",
@@ -3151,7 +3151,7 @@
    "rules": "Armour {armour}1\n(reduce all incoming damage by 1)",
    "flavor": "Enforcers paid to hold a blade, but not much else. Intimidation goes both ways.",
    "image": "cards/MOB/fronts/50.webp",
-   "export": "315"
+   "export": "050"
   },
   {
    "id": "mobs-knights-ii-2",
@@ -3165,7 +3165,7 @@
    "rules": "Armour {armour}2 & Honour {hon}\n(reduce all incoming damage by 2; arrest weak targets)",
    "flavor": "If they have orders, you run.",
    "image": "cards/MOB/fronts/51.webp",
-   "export": "321"
+   "export": "051"
   },
   {
    "id": "mobs-knights-iii-2",
@@ -3179,7 +3179,7 @@
    "rules": "Armour {armour}3 & Honour {hon}\n(reduce all incoming damage by 3; arrest weak targets)",
    "flavor": "They only obey their commander.",
    "image": "cards/MOB/fronts/52.webp",
-   "export": "327"
+   "export": "052"
   },
   {
    "id": "mobs-construct-pico",
@@ -3193,7 +3193,7 @@
    "rules": "Can enter small spaces.\nEasily discombobulates.\nMoves quickly and can jump, float.\n{mast} 3: Obey.",
    "flavor": "Originally tasked with safeguarding against small rodents and other pests, it's almost cute-- if it weren't for the terrifying sheer number of them.",
    "image": "cards/MOB/fronts/53.webp",
-   "export": "339"
+   "export": "053"
   },
   {
    "id": "mobs-construct-milli",
@@ -3207,7 +3207,7 @@
    "rules": "Can carry keys and small items in its mouth without breaking them.\nCan activate doors.\n{mast} 4: Obey.",
    "flavor": "Purpose-built to be helpful. With no one left to help, they've become something else entirely. Oh no.",
    "image": "cards/MOB/fronts/54.webp",
-   "export": "343"
+   "export": "054"
   },
   {
    "id": "mobs-construct-kilo",
@@ -3221,7 +3221,7 @@
    "rules": "Moves slowly but can carry items.\nWhen unencumbered, can roll into a ball, building speed and momentum.\n{mast} 5: Obey.",
    "flavor": "At first they were couriers of small packages. Apt runners, they seem to build momentum. Ouch.",
    "image": "cards/MOB/fronts/55.webp",
-   "export": "347"
+   "export": "055"
   },
   {
    "id": "mobs-construct-mega",
@@ -3235,7 +3235,7 @@
    "rules": "Slow, articulate movements.\nCan construct or deconstruct objects.\n{mast} 6: Obey.",
    "flavor": "Slow and steady movements betray their former utility as construction devices.",
    "image": "cards/MOB/fronts/56.webp",
-   "export": "351"
+   "export": "056"
   },
   {
    "id": "mobs-construct-giga",
@@ -3249,7 +3249,7 @@
    "rules": "Slow, massive construction machine.\n{mast} 7: Obey.",
    "flavor": "Monolithic machinations, administering the intellect of engineers and architects over decades. Oh, the wonders they had built...",
    "image": "cards/MOB/fronts/57.webp",
-   "export": "355"
+   "export": "057"
   },
   {
    "id": "mobs-construct-ruined",
@@ -3263,7 +3263,7 @@
    "rules": "Arcbeam, flamethrower.\nForge, repair, recreate:\nitems, tools, weapons, and more.\n{mast} 8 & {d} 10: Obey.\nVolatile.",
    "flavor": "Does the malfunction make it less lethal or more lethal?",
    "image": "cards/MOB/fronts/58.webp",
-   "export": "357"
+   "export": "058"
   },
   {
    "id": "mobs-construct-sentinel",
@@ -3277,7 +3277,7 @@
    "rules": "Fluid, sensitive movements.\nExecutes command protocol.\nDeadly combat prowess.\n{mast} 8: Obey.",
    "flavor": "By some twist of fate, it has been perfectly preserved-- save for the indelible dusts of time, of course...",
    "image": "cards/MOB/fronts/59.webp",
-   "export": "361"
+   "export": "059"
   },
   {
    "id": "buddys-celestial-tabby",
@@ -3291,7 +3291,7 @@
    "rules": "Nearby allies act as if affected by sunlight, and regain one {w} and {c}.\nReduce the duration {dur} of any ailments to 1.",
    "flavor": "As brave as you are!",
    "image": "cards/BUDDY/fronts/00.webp",
-   "export": "365"
+   "export": "000"
   },
   {
    "id": "buddys-fiery-zapfiend",
@@ -3305,7 +3305,7 @@
    "rules": "Pay {r}: The next touch ignites.\nPay {c}: The next touch shocks.\n{d} d20: Generate an electromagnetic field based on the result.",
    "flavor": "The fastest crash you've ever seen.",
    "image": "cards/BUDDY/fronts/01.webp",
-   "export": "366"
+   "export": "001"
   },
   {
    "id": "buddys-mr-hyde",
@@ -3319,7 +3319,7 @@
    "rules": "{b}: Afflict targets with panic.\nYou can use the spectre to steal or manipulate items.\nYou both gain +1 damage per curse.",
    "flavor": "Be thankful he's on your side.",
    "image": "cards/BUDDY/fronts/02.webp",
-   "export": "367"
+   "export": "002"
   },
   {
    "id": "buddys-little-one",
@@ -3333,7 +3333,7 @@
    "rules": "Reroll any critical fails.\nCover area in perpetual fluffy clouds.\nYou both can only be critically hit.",
    "flavor": "The fluffiness is getting out of hand.",
    "image": "cards/BUDDY/fronts/03.webp",
-   "export": "368"
+   "export": "003"
   },
   {
    "id": "buddys-megamorty",
@@ -3347,7 +3347,7 @@
    "rules": "Slow. Attacks count as critical hits.\nAll physicks and magicks are reduced to 1. Obstructs view of onlookers.\n{p2} Smash cracked wall or surface.",
    "flavor": "Regal and immobile.",
    "image": "cards/BUDDY/fronts/04.webp",
-   "export": "369"
+   "export": "004"
   },
   {
    "id": "buddys-mukmuk-yakyak",
@@ -3361,7 +3361,7 @@
    "rules": "Can only change formes if well-fed.\n{p2} Push target away from player; can be used as a reaction after target approaches.",
    "flavor": "The soft white underbelly is ticklish.\nRavenous. Eats everything.",
    "image": "cards/BUDDY/fronts/05.webp",
-   "export": "370"
+   "export": "005"
   },
   {
    "id": "buddys-silly-snook",
@@ -3375,7 +3375,7 @@
    "rules": "After any command, resolve {d}d20.\nCan perform tasks, but may not obey.\nSmooth liquid body: moves freely.\n{p2} Mischief.",
    "flavor": "What they lack in power, they make up for in mischief and mayhem.",
    "image": "cards/BUDDY/fronts/06.webp",
-   "export": "371"
+   "export": "006"
   },
   {
    "id": "buddys-long-jaxon",
@@ -3389,7 +3389,7 @@
    "rules": "Can hold potions and elixirs, granting them indestructible. Can make deliveries and retrieve items or loot. Chance to make any hume friendly.",
    "flavor": "Friendly. Loyal. Robust.",
    "image": "cards/BUDDY/fronts/07.webp",
-   "export": "372"
+   "export": "007"
   },
   {
    "id": "buddys-alsatian",
@@ -3403,7 +3403,7 @@
    "rules": "Can hold equipment.\nInstantly equip or store equipment.\nChance to scare off beasts. Can redirect target's aggression once.",
    "flavor": "An adventurer's best friend.",
    "image": "cards/BUDDY/fronts/08.webp",
-   "export": "373"
+   "export": "008"
   },
   {
    "id": "buddys-zigzag-jay",
@@ -3417,7 +3417,7 @@
    "rules": "Super Quick (always acts first)\nCan scout areas and report findings.\nCan steal small hand-sized objects. Flees after dealing any damage.",
    "flavor": "Gotta go fast!",
    "image": "cards/BUDDY/fronts/09.webp",
-   "export": "374"
+   "export": "009"
   },
   {
    "id": "buddys-leggy-dee",
@@ -3431,7 +3431,7 @@
    "rules": "Super Quick (always acts first)\nCan scout areas and report findings.\nCan disarm some opponents. Flees after dealing any damage.",
    "flavor": "Way past cool!",
    "image": "cards/BUDDY/fronts/10.webp",
-   "export": "375"
+   "export": "010"
   },
   {
    "id": "buddys-big-rappy",
@@ -3445,7 +3445,7 @@
    "rules": "Flying After any attack, performs a follow-up attack. Can provide area wide surveillance.",
    "flavor": "The pinnacle of clever and cunning.\nFortunately, it is an omnivore.",
    "image": "cards/BUDDY/fronts/11.webp",
-   "export": "376"
+   "export": "011"
   },
   {
    "id": "buddys-mini-dongodon",
@@ -3459,7 +3459,7 @@
    "rules": "Immune to fire and heat.\nReduce damage to 1 when in sunlight.\nCan swim and dive in any water.\n{p2} Rapid Fire, deal 1 damage, repeat for each spell with with {r}. Quick.",
    "flavor": "Docile, possesses a venomous burning saliva well-known among poachers.",
    "image": "cards/BUDDY/fronts/12.webp",
-   "export": "377"
+   "export": "012"
   },
   {
    "id": "buddys-placeholder",
@@ -3474,7 +3474,7 @@
    "flavor": "",
    "placeholder": true,
    "image": "cards/BUDDY/fronts/13.webp",
-   "export": "378"
+   "export": "013"
   },
   {
    "id": "spells-sprint-dash-run",
@@ -3490,7 +3490,7 @@
    "rules": "Simple movement action.\n(Affected by {str} or {skl})",
    "flavor": "Quick! On the double!",
    "image": "cards/SPELL/fronts/000.webp",
-   "export": "380"
+   "export": "000"
   },
   {
    "id": "spells-throw-climb-steal-hide",
@@ -3506,7 +3506,7 @@
    "rules": "Extra movement action.\nInteract with the environment.\n(Can require {str} or {skl})",
    "flavor": "You gotta do what you gotta do...",
    "image": "cards/SPELL/fronts/001.webp",
-   "export": "381"
+   "export": "001"
   },
   {
    "id": "spells-jump-attack-dodge-evade",
@@ -3522,7 +3522,7 @@
    "rules": "When you have quick,\nusable as a reaction.\n(Can require {str} or {skl})",
    "flavor": "Think fast!",
    "image": "cards/SPELL/fronts/002.webp",
-   "export": "382"
+   "export": "002"
   },
   {
    "id": "spells-enhance",
@@ -3538,7 +3538,7 @@
    "rules": "Increase or improve any physical action proportional to {pote}.\n{str} 5: Refund the next {U} used. (requires five {str} or higher)",
    "flavor": "Pooling light into limbs allows for superhuman strength, speed, or silliness.",
    "image": "cards/SPELL/fronts/003.webp",
-   "export": "383"
+   "export": "003"
   },
   {
    "id": "spells-regenerate",
@@ -3554,7 +3554,7 @@
    "rules": "Remove {B} then:\nRegain {G}{G} or {U}{U} or {C}{C}.",
    "flavor": "Blood for power.",
    "image": "cards/SPELL/fronts/004.webp",
-   "export": "384"
+   "export": "004"
   },
   {
    "id": "spells-replenish",
@@ -3570,7 +3570,7 @@
    "rules": "{t}, you may remove 1 from any of your own duration {dur} counters, then:\nPotency {pote} 3: Regain {W}.\nMastery {mast} 3: Regain {C}.\nWhen you gain {B} or bathe: {q}.",
    "flavor": "I become me, anew.",
    "image": "cards/SPELL/fronts/005.webp",
-   "export": "385"
+   "export": "005"
   },
   {
    "id": "spells-arclight",
@@ -3586,7 +3586,7 @@
    "rules": "Deal 2 damage.\nPay {U}: Ricochet, hit one more target, dealing +1 damage.\nDim (double the cost in low light)",
    "flavor": "Thrown like a ball,\nhits like a hammer!",
    "image": "cards/SPELL/fronts/006.webp",
-   "export": "387"
+   "export": "006"
   },
   {
    "id": "spells-metallicize",
@@ -3604,7 +3604,7 @@
    "rules": "Create a skin-like shield {mshield}, absorb damage equal to tinge.\nSoftlight (nullify in moonlight)",
    "flavor": "Innerlight starts soft,\nbecoming strong and rubbery.",
    "image": "cards/SPELL/fronts/007.webp",
-   "export": "392"
+   "export": "007"
   },
   {
    "id": "spells-veil",
@@ -3622,7 +3622,7 @@
    "rules": "Block 2 damage.\nPay {U}: Block +1 per {pote}.\nDim (double cost in low light)",
    "flavor": "Useful in a pinch.",
    "image": "cards/SPELL/fronts/008.webp",
-   "export": "394"
+   "export": "008"
   },
   {
    "id": "spells-sunkiss",
@@ -3640,7 +3640,7 @@
    "rules": "Target spell gains lightborne (counts as light-magic) until dawnlight, add {mast} to values.\nHardlight (requires sunlight)",
    "flavor": "Blessed be thine,\nforever and for true.",
    "image": "cards/SPELL/fronts/009.webp",
-   "export": "396"
+   "export": "009"
   },
   {
    "id": "spells-mark",
@@ -3658,7 +3658,7 @@
    "rules": "Conjure a rune.\nSpells against target gain swift.\nTinge 10: Track target through walls and at a distance.",
    "flavor": "Some light forms as words, shapes, lines, designed to act upon a certain place\nor a certain time.",
    "image": "cards/SPELL/fronts/010.webp",
-   "export": "398"
+   "export": "010"
   },
   {
    "id": "spells-rune-of-tripwire",
@@ -3678,7 +3678,7 @@
    "rules": "Inscribe two runes.\nFast movement triggers a string of hardened light between the two points, stuns or slows victims.",
    "flavor": "Hard to see, until it isn’t.",
    "image": "cards/SPELL/fronts/011.webp",
-   "export": "400"
+   "export": "011"
   },
   {
    "id": "spells-rune-of-reflection",
@@ -3696,7 +3696,7 @@
    "rules": "Inscribe a rune.\nUpon physical contact, trigger an amplified and opposite force.\nDim (double the cost in low light)",
    "flavor": "The strangeness of light\nis understood by few.",
    "image": "cards/SPELL/fronts/012.webp",
-   "export": "402"
+   "export": "012"
   },
   {
    "id": "spells-rune-of-grace",
@@ -3714,7 +3714,7 @@
    "rules": "Inscribe a rune.\nIf you would pay or lose {G}, you may consume this instead.\nSoftlight (nullify in moonlight)",
    "flavor": "You forget the shape when it fades.",
    "image": "cards/SPELL/fronts/013.webp",
-   "export": "404"
+   "export": "013"
   },
   {
    "id": "spells-rune-of-sound",
@@ -3732,7 +3732,7 @@
    "rules": "Inscribe a rune.\nWith a clap, the user consumes the rune, causing thunderous sounds and shaking in its place.",
    "flavor": "Placed on a weapon, underfoot, or on a saddle, it makes for a wondrous surprise.",
    "image": "cards/SPELL/fronts/014.webp",
-   "export": "406"
+   "export": "014"
   },
   {
    "id": "spells-rune-of-burning-bones",
@@ -3751,7 +3751,7 @@
    "rules": "Conjure a rune.\nTarget receives {pote} additional damage over 3 {dur}.\nPay {R}: Double the damage.",
    "flavor": "Intricate lines, no matter how beautiful, are still made of sunlight. It burns.",
    "image": "cards/SPELL/fronts/015.webp",
-   "export": "408"
+   "export": "015"
   },
   {
    "id": "spells-imbue-light",
@@ -3769,7 +3769,7 @@
    "rules": "Inscribe a rune.\nInfuse anything with light, empowering it for a time.\nAdd {pote} when {d} resolving.\nPay {R}: Re-activate the seal.",
    "flavor": "Bright burning heat packed tightly, ready to burst... on purpose, of course.",
    "image": "cards/SPELL/fronts/016.webp",
-   "export": "410"
+   "export": "016"
   },
   {
    "id": "spells-lasso",
@@ -3786,7 +3786,7 @@
    "rules": "Conjure a rope of light and throw it at a target.\nPay {R}: Stun target.\nDim (double cost in low light)",
    "flavor": "Whoa there!",
    "image": "cards/SPELL/fronts/017.webp",
-   "export": "412"
+   "export": "017"
   },
   {
    "id": "spells-pillar",
@@ -3802,7 +3802,7 @@
    "rules": "Conjure a heavy block of light, useful for keeping doors open and switches pressed.\nChannel {slow}: Levitate Pillar.",
    "flavor": "Now is the time to use that.",
    "image": "cards/SPELL/fronts/018.webp",
-   "export": "414"
+   "export": "018"
   },
   {
    "id": "spells-aura-flash",
@@ -3820,7 +3820,7 @@
    "rules": "Nullify incoming projectile magics for a {dur} equal to {x}.\nSoftlight (nullify in moonlight)\nTinge 6: Quick.",
    "flavor": "Deflection is protection!",
    "image": "cards/SPELL/fronts/019.webp",
-   "export": "416"
+   "export": "019"
   },
   {
    "id": "spells-bubble",
@@ -3839,7 +3839,7 @@
    "rules": "Throw a dome of protection around a target. Nullify one type of incoming damage; end upon sustaining another type.",
    "flavor": "Quick thinking saved them from the arrows, but not the rocks.",
    "image": "cards/SPELL/fronts/020.webp",
-   "export": "417"
+   "export": "020"
   },
   {
    "id": "spells-haste",
@@ -3860,7 +3860,7 @@
    "rules": "Think, move, act, and react faster; all actions are considered quick. Effect ends upon taking damage.\nTinge 10: Act again immediately.",
    "flavor": "Prolong each moment.",
    "image": "cards/SPELL/fronts/021.webp",
-   "export": "419"
+   "export": "021"
   },
   {
    "id": "spells-radiant-palms",
@@ -3877,7 +3877,7 @@
    "rules": "Emit light from your palms.\nTinge 3: Create a blinding flash of light, stunning foes.\nTinge 7: Quick.",
    "flavor": "So useful, yet so inconvenient.",
    "image": "cards/SPELL/fronts/022.webp",
-   "export": "420"
+   "export": "022"
   },
   {
    "id": "spells-sunblade",
@@ -3897,7 +3897,7 @@
    "rules": "Wield a blade made of sunlight. Slash for 5 damage. Repeat again for each point of {str}.\nHardlight (requires sunlight)",
    "flavor": "The executioner.\nKneel.",
    "image": "cards/SPELL/fronts/023.webp",
-   "export": "422"
+   "export": "023"
   },
   {
    "id": "spells-sunhammer",
@@ -3917,7 +3917,7 @@
    "rules": "Wield a hammer made of sunlight. Strike for maximum {W}.\nStuns a target based on {str}.\nHardlight (requires sunlight)",
    "flavor": "Righteous and mighty! Tremble!",
    "image": "cards/SPELL/fronts/024.webp",
-   "export": "423"
+   "export": "024"
   },
   {
    "id": "spells-mirage-barrage",
@@ -3941,7 +3941,7 @@
    "rules": "Conjure a myriad of small,\nfloating daggers made of sunlight, equal to maximum {W}.\nSlash each blade for {str} or {skl}.\nDim (double the cost in low light)",
    "flavor": "Now I'm motivated.",
    "image": "cards/SPELL/fronts/025.webp",
-   "export": "424"
+   "export": "025"
   },
   {
    "id": "spells-lay-on-hands",
@@ -3958,7 +3958,7 @@
    "rules": "Pay {x} using only {W}.\nTouch a fallen ally, revive them with life {G} equal to {x}.",
    "flavor": "Do not go quietly into the darkness. Seek the light and come home.",
    "image": "cards/SPELL/fronts/026.webp",
-   "export": "425"
+   "export": "026"
   },
   {
    "id": "spells-lightbringer",
@@ -3975,7 +3975,7 @@
    "rules": "Pull a small object, creature, or other target toward you.\nPay {U}: Pull a larger target.\nTinge 5: Griplock target.",
    "flavor": "Catch this!",
    "image": "cards/SPELL/fronts/027.webp",
-   "export": "426"
+   "export": "027"
   },
   {
    "id": "spells-sphere-smash",
@@ -3996,7 +3996,7 @@
    "rules": "Floats and maintains speed toward any target; powered by {pote} and {mast}.\nPay {R}: Shatter, destroy stone walls with concussive force.\nSoftlight (nullify in moonlight)",
    "flavor": "Slow and steady.",
    "image": "cards/SPELL/fronts/028.webp",
-   "export": "428"
+   "export": "028"
   },
   {
    "id": "spells-dawn-spear",
@@ -4015,7 +4015,7 @@
    "rules": "Throw a spear of light, embedding into a surface. {pote} pierce damage.\n{str} and {skl} 2: Climb and manoeuvre using spears.",
    "flavor": "Incredibly real, until the jealous moon waves it away.",
    "image": "cards/SPELL/fronts/029.webp",
-   "export": "429"
+   "export": "029"
   },
   {
    "id": "spells-sunswipe",
@@ -4034,7 +4034,7 @@
    "rules": "Strike with the hands.\nCut and slice through objects.\nDeal damage based on {pote} and {skl}.\nPay {R}: Immediately cast again.",
    "flavor": "The arcs of light buzz and hum as if pulling thousands of wires.",
    "image": "cards/SPELL/fronts/030.webp",
-   "export": "431"
+   "export": "030"
   },
   {
    "id": "spells-petals-of-brilliance",
@@ -4054,7 +4054,7 @@
    "rules": "Bloom a flower made of light in the hand, blow petals outward. Amount are based on {pote} and {mast}.\nPetals heal 1 {G}.",
    "flavor": "Beautiful and fragile. Feels like a warm cheek pressed against your skin.",
    "image": "cards/SPELL/fronts/031.webp",
-   "export": "433"
+   "export": "031"
   },
   {
    "id": "spells-shimmering-masonry",
@@ -4073,7 +4073,7 @@
    "rules": "Conjure bricks made of light. Number of bricks is based on {pote}.\n{str} or {skl} 3: Climb bricks.\nPay {R}: Launch bricks, dealing {str}.\nSoftlight (nullify in moonlight)",
    "flavor": "Incredibly real,\nlest the moon wash them away.",
    "image": "cards/SPELL/fronts/032.webp",
-   "export": "435"
+   "export": "032"
   },
   {
    "id": "spells-light-bolt",
@@ -4091,7 +4091,7 @@
    "rules": "Shoot a beam of light, knocking target and you back {d}6.\nDeal 3 pierce damage.\nChannel {slow}: Ignore knockback.",
    "flavor": "Quite the shock at both ends.",
    "image": "cards/SPELL/fronts/033.webp",
-   "export": "437"
+   "export": "033"
   },
   {
    "id": "spells-light-arrow",
@@ -4111,7 +4111,7 @@
    "rules": "Pierce using {pote}.\nChannel {slow}: Add current {W}.\nPay {R}: Knockback per {pote}.\nSoftlight (nullify in moonlight)",
    "flavor": "An art developed for war. Holding brings forth conviction, or doubt.",
    "image": "cards/SPELL/fronts/034.webp",
-   "export": "439"
+   "export": "034"
   },
   {
    "id": "spells-sparkle",
@@ -4130,7 +4130,7 @@
    "rules": "Toss a handful of diamond dust, floats in the air. Upon contact, victims receive 1 damage and are stunned for 1 {dur}.",
    "flavor": "Brilliant, as was the inventor of this spell. Creativity opens many doors.",
    "image": "cards/SPELL/fronts/035.webp",
-   "export": "441"
+   "export": "035"
   },
   {
    "id": "spells-spiralis",
@@ -4148,7 +4148,7 @@
    "rules": "Shoot out tendrils of light, whipping out in a clockwise pattern. Upon contact, draw targets closer to you with force based on {skl}.",
    "flavor": "The right-hand-rule applies to the strangest of things.",
    "image": "cards/SPELL/fronts/036.webp",
-   "export": "442"
+   "export": "036"
   },
   {
    "id": "spells-flash",
@@ -4167,7 +4167,7 @@
    "rules": "Dash in a direction, tackling obstacles.\nUpon contact, victims receive increasing damage and knockback. Distance, damage, and knockback are based on {pote} & {skl}. Tinge 12: Quick.",
    "flavor": "Apex and zenith blur together at such extreme speed.",
    "image": "cards/SPELL/fronts/037.webp",
-   "export": "443"
+   "export": "037"
   },
   {
    "id": "spells-intercept",
@@ -4185,7 +4185,7 @@
    "rules": "{mast} 4: Catch any spell.\nRedirect spell to any target.\nTinge & Arcane 11: Parry spells at extreme speed.",
    "flavor": "Requires a tremendous amount of focus. Focus!",
    "image": "cards/SPELL/fronts/038.webp",
-   "export": "445"
+   "export": "038"
   },
   {
    "id": "spells-scorching-ray",
@@ -4205,7 +4205,7 @@
    "rules": "Funnel an eye of sun. Always acts.\n{t}: Consume 1 {W} and deal 1 damage each turn. Increase damage steadily, up to a maximum of {pote}.\n{q}: Dismiss Scorching Ray.",
    "flavor": "Feel the heat!",
    "image": "cards/SPELL/fronts/039.webp",
-   "export": "446"
+   "export": "039"
   },
   {
    "id": "spells-field-crush",
@@ -4224,7 +4224,7 @@
    "rules": "Press hands into the ground, and funnel {W} into surrounding area. After a time, launch nearby targets into the air, based on Tinge.",
    "flavor": "Why hit with light when you could strike with the world?",
    "image": "cards/SPELL/fronts/040.webp",
-   "export": "447"
+   "export": "040"
   },
   {
    "id": "spells-fingers-of-flame",
@@ -4243,7 +4243,7 @@
    "rules": "Emit embers of flame from fingertips. Burn {pote} damage.\nPay {r}: Spread fire based on Tinge.",
    "flavor": "Concentrating the sun's warmth to such a small point results in combustion. Ouch.",
    "image": "cards/SPELL/fronts/041.webp",
-   "export": "449"
+   "export": "041"
   },
   {
    "id": "spells-eruption",
@@ -4263,7 +4263,7 @@
    "rules": "Press hands into the ground, summon a burst of fire from a connected surface. Distance, size, and damage of pillar is based on Tinge.",
    "flavor": "Allow your collected heat to ebb out and rip through the world.",
    "image": "cards/SPELL/fronts/042.webp",
-   "export": "451"
+   "export": "042"
   },
   {
    "id": "spells-flamelick",
@@ -4282,7 +4282,7 @@
    "rules": "Summon a whip of writhing fire, inflict 2 burn per hit.\nPay {r}: Repeat for each {skl}.\nSkill {skl} 3: Manoeuvre.",
    "flavor": "The terrifying sound it makes drowns out the smells of burning grass and flesh.",
    "image": "cards/SPELL/fronts/043.webp",
-   "export": "453"
+   "export": "043"
   },
   {
    "id": "spells-fire-shot",
@@ -4301,7 +4301,7 @@
    "rules": "Inflict burn, damage and {dur} is based on {pote}. Nullify target's shields {mshield}, they can't regain {mshield}.\nPay {R}: Cast again.",
    "flavor": "Renders most metals useless.",
    "image": "cards/SPELL/fronts/044.webp",
-   "export": "455"
+   "export": "044"
   },
   {
    "id": "spells-green-fever",
@@ -4320,7 +4320,7 @@
    "rules": "Increase physicks by {x};\nremove bleed, poison, or toxic.\nDuration {dur} is equal to {B}. Gain {B} when effect ends.",
    "flavor": "Nothing is more ferocious than mother nature’s wrath.",
    "image": "cards/SPELL/fronts/045.webp",
-   "export": "457"
+   "export": "045"
   },
   {
    "id": "spells-wild-eyes",
@@ -4339,7 +4339,7 @@
    "rules": "Improve magicks by {x};\nremove dread, stun, or panic.\nDuration {dur} is equal to {B}.\nGain {B} when effect ends.",
    "flavor": "You get a little mean when you start seeing green.",
    "image": "cards/SPELL/fronts/046.webp",
-   "export": "458"
+   "export": "046"
   },
   {
    "id": "spells-conceal",
@@ -4356,7 +4356,7 @@
    "rules": "Coerce nearby vegetation to hide presence; very effective outdoors.\nIf undetected or unseen when cast, refund {U}.",
    "flavor": "Look not here for I,\nfor here I am not.",
    "image": "cards/SPELL/fronts/047.webp",
-   "export": "459"
+   "export": "047"
   },
   {
    "id": "spells-listen",
@@ -4373,7 +4373,7 @@
    "rules": "Silence the symphony around you, and let the world speak.\nIf successful, gain favour during next encounter or event.",
    "flavor": "You can hear it too, can’t you?",
    "image": "cards/SPELL/fronts/048.webp",
-   "export": "461"
+   "export": "048"
   },
   {
    "id": "spells-yummify",
@@ -4390,7 +4390,7 @@
    "rules": "{t}: Enrich the deliciousness of any fruit or vegetable and it provides maximum nutrients or benefits.\nConsume item: {q}.",
    "flavor": "If only everything good for you tasted this amazing!",
    "image": "cards/SPELL/fronts/049.webp",
-   "export": "463"
+   "export": "049"
   },
   {
    "id": "spells-haze",
@@ -4407,7 +4407,7 @@
    "rules": "Twilight (Cannot be used in direct sunlight or moonlight)\nSummon sticky mist {FOSS/worm6.png,1.35,0.15} to cover position. Remove {U} from actions. Reduce all detection within mist.",
    "flavor": "Unseen. Unidentified. Unknown.",
    "image": "cards/SPELL/fronts/050.webp",
-   "export": "464"
+   "export": "050"
   },
   {
    "id": "spells-bloomgift",
@@ -4423,7 +4423,7 @@
    "rules": "Encourage a vegetable or fruit-bearing tree or berry-bush to produce edible items.\nTinge 6: Act again immediately.",
    "flavor": "A gift for you, and a gift for me. The fruits of our labour after all?",
    "image": "cards/SPELL/fronts/051.webp",
-   "export": "465"
+   "export": "051"
   },
   {
    "id": "spells-mend",
@@ -4439,7 +4439,7 @@
    "rules": "{t}: Temporarily heal any target injury or wound; pause bleeding or poison.\n{q}: Dismiss Mend.",
    "flavor": "Bind the flesh in her coil, vines and green abate the bleeding... For now.",
    "image": "cards/SPELL/fronts/052.webp",
-   "export": "466"
+   "export": "052"
   },
   {
    "id": "spells-rootrope",
@@ -4456,7 +4456,7 @@
    "rules": "{t}: Command roots and vines beneath feet to intertwine. Create ropes, bridges, or bindings.\n{q}: Dismiss Rootrope.",
    "flavor": "I asked for help. Amazing how useful things can come from unexpected places.",
    "image": "cards/SPELL/fronts/053.webp",
-   "export": "467"
+   "export": "053"
   },
   {
    "id": "spells-growth",
@@ -4473,7 +4473,7 @@
    "rules": "{t}: Encourage the foliage around you to grow in a great burst of life.\n{q}: Affected plants wither.",
    "flavor": "This place was once nothing but wilds as far as you could see. All it takes is time.",
    "image": "cards/SPELL/fronts/054.webp",
-   "export": "468"
+   "export": "054"
   },
   {
    "id": "spells-river",
@@ -4491,7 +4491,7 @@
    "rules": "{t}: Combine {skl} and {str}; move steadily and with flow.\n{q}: Cleanse hands with clean or flowing water.",
    "flavor": "You cannot borrow what nature gives you. These things are sacred, and command your respect.",
    "image": "cards/SPELL/fronts/055.webp",
-   "export": "469"
+   "export": "055"
   },
   {
    "id": "spells-mountain",
@@ -4509,7 +4509,7 @@
    "rules": "Combine {str} and endurance, then regain that much {U} stamina.\nWhenever you have 1 or less {U} stamina, resolve madness {B}.",
    "flavor": "The summit will remain\nwhen you are forgotten.",
    "image": "cards/SPELL/fronts/056.webp",
-   "export": "471"
+   "export": "056"
   },
   {
    "id": "spells-breeze",
@@ -4527,7 +4527,7 @@
    "rules": "Become uplifted, reduce weight significantly; glide while falling.\nMomentum is problematic and you become dizzy more easily.",
    "flavor": "Falling, slowly, gently...\nlest the winds have other plans.",
    "image": "cards/SPELL/fronts/057.webp",
-   "export": "473"
+   "export": "057"
   },
   {
    "id": "spells-myceliosum",
@@ -4544,7 +4544,7 @@
    "rules": "{t}: Activate local mycofauna effects and spells; or do nothing.\n{q}: Consume fungal or mushroomic substances.",
    "flavor": "The heartbeat of an ancient beast beneath our feet. Humming, calm and foreboding.",
    "image": "cards/SPELL/fronts/058.webp",
-   "export": "475"
+   "export": "058"
   },
   {
    "id": "spells-bestow-life",
@@ -4560,7 +4560,7 @@
    "rules": "Consume half of your current life {G} to revive one ally with half of their maximum life {G}, mana {W}, and energy {C}.",
    "flavor": "I call upon ye from the land of roots and songs, return that which once was lost.",
    "image": "cards/SPELL/fronts/059.webp",
-   "export": "476"
+   "export": "059"
   },
   {
    "id": "spells-hookshot",
@@ -4577,7 +4577,7 @@
    "rules": "Pull self across terrain over a distance relative to {pote} and {mast}.",
    "flavor": "Not usable on all surfaces.",
    "image": "cards/SPELL/fronts/060.webp",
-   "export": "477"
+   "export": "060"
   },
   {
    "id": "spells-befriend",
@@ -4595,7 +4595,7 @@
    "rules": "Attempt to befriend a beast.\nSuccess: Refund {G}, gain a buddy and lose this card.",
    "flavor": "You never know until you try!",
    "image": "cards/SPELL/fronts/061.webp",
-   "export": "479"
+   "export": "061"
   },
   {
    "id": "spells-summon-friend",
@@ -4613,7 +4613,7 @@
    "rules": "A beast may come to your aid.\nSuccess: Refund {G}, summon a buddy or temporarily summon a beast and lose this card.",
    "flavor": "A furry friend never forgets a hand that feeds. Especially if that hand feeds a lot.",
    "image": "cards/SPELL/fronts/062.webp",
-   "export": "480"
+   "export": "062"
   },
   {
    "id": "spells-embolden",
@@ -4630,7 +4630,7 @@
    "rules": "Empower summoned beast by number of Arts; if possible, it must switch forme. Beast gains quick and favour, and must act immediately.",
    "flavor": "There will come a time when such an act of heroism will be its last.",
    "image": "cards/SPELL/fronts/063.webp",
-   "export": "481"
+   "export": "063"
   },
   {
    "id": "spells-mend-friend",
@@ -4648,7 +4648,7 @@
    "rules": "Fully heal a buddy or any beast.\nTinge 3: For the next 1 {dur} duration, this buddy or beast receives no damage.",
    "flavor": "The bond between us and beasts is a thing of beauty... and patience.",
    "image": "cards/SPELL/fronts/064.webp",
-   "export": "483"
+   "export": "064"
   },
   {
    "id": "spells-protect",
@@ -4665,7 +4665,7 @@
    "rules": "If you would sustain damage, swap places with beast friend, and the buddy or beast friend receives damage instead.",
    "flavor": "In our time of need, our furry friends\ndon’t need to think twice.",
    "image": "cards/SPELL/fronts/065.webp",
-   "export": "485"
+   "export": "065"
   },
   {
    "id": "spells-guardian",
@@ -4682,7 +4682,7 @@
    "rules": "If beast friend would sustain damage, swap places with buddy or beast friend, and you receive the damage instead.",
    "flavor": "Even protectors need protectin’!",
    "image": "cards/SPELL/fronts/066.webp",
-   "export": "486"
+   "export": "066"
   },
   {
    "id": "spells-innervate",
@@ -4703,7 +4703,7 @@
    "rules": "{pote} 3 (requires 3 or more to cast)\nAdd 3 to physicks for 3 {dur}.\nPay {u}: Maintain Innervate {dur}.\nTinge 13: Cost is {R}{W}{W}.",
    "flavor": "Focus. Rejuvenate. Unleash.",
    "image": "cards/SPELL/fronts/067.webp",
-   "export": "487"
+   "export": "067"
   },
   {
    "id": "spells-evoke",
@@ -4720,7 +4720,7 @@
    "rules": "{pote} 2 (requires 2 or more to cast)\n{t}: Empower next light spell.\n{q}: Sleep, or gain {B}.\nTinge 11: Empower any spell.",
    "flavor": "Burn brightly that fire within.",
    "image": "cards/SPELL/fronts/068.webp",
-   "export": "489"
+   "export": "068"
   },
   {
    "id": "spells-amplify",
@@ -4737,7 +4737,7 @@
    "rules": "{mast} 5: Attach to a spell:\nIgnore requirements & negatives.\n(e.g. Cast Hardlight or Dim spells normally; ignore moonlight negations; etcetera.)",
    "flavor": "Burn a bit of the soul.",
    "image": "cards/SPELL/fronts/069.webp",
-   "export": "491"
+   "export": "069"
   },
   {
    "id": "spells-spellsurge",
@@ -4754,7 +4754,7 @@
    "rules": "{mast} 2: Attach to a spell:\nIncrease all values by 1.\nIf the spell does not list any damage or block values, it now deals or blocks 1 damage.",
    "flavor": "Use wisely. Or not.",
    "image": "cards/SPELL/fronts/070.webp",
-   "export": "493"
+   "export": "070"
   },
   {
    "id": "spells-detect-magic",
@@ -4771,7 +4771,7 @@
    "rules": "Momentarily reveal magical traps, energies, and other secrets.\nArcane 6:\nPay {w} or {c}, lasts until you sleep.",
    "flavor": "My senses are tingling...",
    "image": "cards/SPELL/fronts/071.webp",
-   "export": "495"
+   "export": "071"
   },
   {
    "id": "spells-arcane-touch",
@@ -4787,7 +4787,7 @@
    "rules": "Infuse the skin with arcane energy, transfer energy upon contact.\nActivate arcane relics.\nArcane 2: Snap fingers and return the {c} to you, refunding the cost.",
    "flavor": "Long ago, the arcane was everywhere. Now, it’s all gone... far away.",
    "image": "cards/SPELL/fronts/072.webp",
-   "export": "497"
+   "export": "072"
   },
   {
    "id": "spells-arcane-blast",
@@ -4804,7 +4804,7 @@
    "rules": "Deal 2 damage; knockback. Activates arcane relics.\n{mast} 3: Add {pote}.\nArcane 5: Cast again for {C}.",
    "flavor": "Shot at incredible speed, this single straight line flies as if it yearns for somewhere else to be.",
    "image": "cards/SPELL/fronts/073.webp",
-   "export": "498"
+   "export": "073"
   },
   {
    "id": "spells-arcane-shock",
@@ -4822,7 +4822,7 @@
    "rules": "Deal 1 damage to nearby targets. Activate nearby arcane relics.\n{mast} 3: Base damage is now {mast}.\nArcane 7: Cast again for {C}.",
    "flavor": "Crackling through the air, seeking.",
    "image": "cards/SPELL/fronts/074.webp",
-   "export": "501"
+   "export": "074"
   },
   {
    "id": "spells-arcane-walk",
@@ -4839,7 +4839,7 @@
    "rules": "While moving: Leave a trail of ethereal footprints, for a time.\nWhen you stop moving, the footprints create a slippery path.\n{mast} 3: Activate arcane relics.",
    "flavor": "Tendrils pour out tenderly, waiting.",
    "image": "cards/SPELL/fronts/075.webp",
-   "export": "504"
+   "export": "075"
   },
   {
    "id": "spells-levitate",
@@ -4857,7 +4857,7 @@
    "rules": "Lift self delicately and walk in the air, about 10cm high.\nAny damage ends the effect.\nArcane 8: Hover 1 meter.",
    "flavor": "Feels like skating but way more fun-- and way more dangerous!",
    "image": "cards/SPELL/fronts/076.webp",
-   "export": "507"
+   "export": "076"
   },
   {
    "id": "spells-magnetohazard",
@@ -4875,7 +4875,7 @@
    "rules": "Apply Arcane Touch twice, you may magnetize those things together or apart.\nArcane 10: Amplify magnetic force.",
    "flavor": "With a simple clap, you can momentarily marry things. Useful.",
    "image": "cards/SPELL/fronts/077.webp",
-   "export": "509"
+   "export": "077"
   },
   {
    "id": "spells-arcfield",
@@ -4895,7 +4895,7 @@
    "rules": "The surrounding area becomes infused with unstable energy. Spells cast within this area are cast at maximum Tinge or Arcane (20+).",
    "flavor": "Ancient forces are ambivalent to our struggles. A raindrop in the ocean.",
    "image": "cards/SPELL/fronts/078.webp",
-   "export": "511"
+   "export": "078"
   },
   {
    "id": "spells-shadowshock",
@@ -4912,7 +4912,7 @@
    "rules": "Twilight (Cannot be used in\ndirect sunlight or moonlight)\nReduce target life, power, or other stat equal to your current {B}.\nLose this card or resolve {B}.",
    "flavor": "The lingering feeling as if touched by a sneer made of oil.",
    "image": "cards/SPELL/fronts/079.webp",
-   "export": "513"
+   "export": "079"
   },
   {
    "id": "spells-cursewax",
@@ -4930,7 +4930,7 @@
    "rules": "Twilight (Cannot be used in direct sunlight or moonlight)\nConjure a bespoke curse.\nLose this card or resolve {B}.",
    "flavor": "Necessary acts are sometimes grotesque.",
    "image": "cards/SPELL/fronts/080.webp",
-   "export": "515"
+   "export": "080"
   },
   {
    "id": "spells-uneasy-feeling",
@@ -4947,7 +4947,7 @@
    "rules": "Reduce, lower, or diminish something by the number of curses active among all players.\nLose this card or resolve {B}.",
    "flavor": "That sinking feel won't go away?\nOh no...",
    "image": "cards/SPELL/fronts/081.webp",
-   "export": "516"
+   "export": "081"
   },
   {
    "id": "spells-mind-thorn",
@@ -4964,7 +4964,7 @@
    "rules": "Afflict target with a phobia, with duration {dur} counters equal to remaining {B}.\nLose this card or resolve {B}.",
    "flavor": "Can you feel the creep and crawl?\nThe breath against your ear?",
    "image": "cards/SPELL/fronts/082.webp",
-   "export": "517"
+   "export": "082"
   },
   {
    "id": "spells-siphon-seal",
@@ -4983,7 +4983,7 @@
    "rules": "You cannot heal normally.\nIf target loses life, regain life.\nDismiss Siphon Seal:\nLose this card or resolve {B}.",
    "flavor": "The circle of life is sometimes sinister.",
    "image": "cards/SPELL/fronts/083.webp",
-   "export": "518"
+   "export": "083"
   },
   {
    "id": "spells-chiral-trepidations",
@@ -5005,7 +5005,7 @@
    "rules": "Instead of paying the last three costs in a spell, resolve {B}.\nThis cannot affect the first cost.\nDismiss Chiral Trepidations:\nLose this card or resolve {B}.",
    "flavor": "It feels as if you've been split in twain by a mirror.",
    "image": "cards/SPELL/fronts/084.webp",
-   "export": "519"
+   "export": "084"
   },
   {
    "id": "spells-nightmare-expansion",
@@ -5021,7 +5021,7 @@
    "rules": "Consume all remaining {B}.\nYou must reduce that many non-cursed targets' life to 1, then inflict terror on those targets. Lose this card if you targeted yourself.",
    "flavor": "Something evil lurks within us all.\nHere it comes.",
    "image": "cards/SPELL/fronts/085.webp",
-   "export": "521"
+   "export": "085"
   },
   {
    "id": "spells-magick-missile",
@@ -5041,7 +5041,7 @@
    "rules": "Swift (Cannot miss)\nDeal damage equal to combined {pote} and {mast}, or divide that damage across many targets.",
    "flavor": "Best when wielded\nagainst the unwise.",
    "image": "cards/SPELL/fronts/086.webp",
-   "export": "522"
+   "export": "086"
   },
   {
    "id": "spells-moonlake-handsign",
@@ -5058,7 +5058,7 @@
    "rules": "Convert all light in area into moonlight. Any light spell or enchantment cast gains dim.\nEmpower wormridden things.",
    "flavor": "Those on the moon watch us carefully, and will send aid to their children.",
    "image": "cards/SPELL/fronts/087.webp",
-   "export": "524"
+   "export": "087"
   },
   {
    "id": "spells-wormbolt",
@@ -5076,7 +5076,7 @@
    "rules": "Moonbless: Swift.\nHurl a festering ball of worm eggs that explode on impact.\nInflict slime.",
    "flavor": "A brief putrid stench accompanies this horrific blast of vile energy.",
    "image": "cards/SPELL/fronts/088.webp",
-   "export": "526"
+   "export": "088"
   },
   {
    "id": "spells-wormiousness",
@@ -5095,7 +5095,7 @@
    "rules": "Moonbless:\nPay {1} instead of {r}.\nGain shield {mshield} equal to {B}.\nLose half {B}.",
    "flavor": "Adapt and overcome.\nEvolve and overwhelm.",
    "image": "cards/SPELL/fronts/089.webp",
-   "export": "528"
+   "export": "089"
   },
   {
    "id": "spells-tentacle",
@@ -5114,7 +5114,7 @@
    "rules": "After initial cast, you may pay life {G} to grow more and extend the length of tentacles.\nMoonbless: Double tentacles.",
    "flavor": "The pain oozes away. It feels as if you have always been this way. So natural.",
    "image": "cards/SPELL/fronts/090.webp",
-   "export": "530"
+   "export": "090"
   },
   {
    "id": "spells-smile-and-nod",
@@ -5130,7 +5130,7 @@
    "rules": "Focus on a target:\nReduce power by your {pote}.\nAdd {mast} to patience or interest.",
    "flavor": "First impressions are important.",
    "image": "cards/SPELL/fronts/091.webp",
-   "export": "532"
+   "export": "091"
   },
   {
    "id": "spells-socks",
@@ -5146,7 +5146,7 @@
    "rules": "When wearing only the socks:\nMake no sound when moving.\nWalk across still water, leaves, etc.\nNullifies 99% of physical force.\nRemove socks: Gain {B}.",
    "flavor": "Walking on eggshells?\nEasy. Very easy.",
    "image": "cards/SPELL/fronts/092.webp",
-   "export": "533"
+   "export": "092"
   },
   {
    "id": "spells-glove",
@@ -5162,7 +5162,7 @@
    "rules": "Intercept projectiles and some weapons aimed at the bearer.\nPointing terrifies most beasts.\nNullifies 90% of physical force.\nRemove glove: Gain {B}.",
    "flavor": "If a mountain fell,\nthe glove may refuse.",
    "image": "cards/SPELL/fronts/093.webp",
-   "export": "534"
+   "export": "093"
   },
   {
    "id": "spells-make-a-blade",
@@ -5178,7 +5178,7 @@
    "rules": "Reshape the blade like clay rubber.\nThe bearer can extend or retract the blade or handle grip at will.\nWhistle, snap, or clap: Reset blade.",
    "flavor": "Maintains any shape,\nas per the bearer.",
    "image": "cards/SPELL/fronts/094.webp",
-   "export": "535"
+   "export": "094"
   },
   {
    "id": "spells-fencing-forme",
@@ -5194,7 +5194,7 @@
    "rules": "Reshape into a proficient weapon.\nParry most melee weapons freely.\n{t}: Slay, then reset Trickblade.\n{q}: Apologize, or gain {B}.",
    "flavor": "Mighty, but fearful of cats.",
    "image": "cards/SPELL/fronts/095.webp",
-   "export": "536"
+   "export": "095"
   },
   {
    "id": "spells-heatsoul",
@@ -5210,7 +5210,7 @@
    "rules": "Affect body temperature during actions or events; boil water with palms, etc.\nControl flames and combustion.\nSummon anything sacrificed.",
    "flavor": "We see it in your eyes,\nthat fire within.",
    "image": "cards/SPELL/fronts/096.webp",
-   "export": "537"
+   "export": "096"
   },
   {
    "id": "spells-coldsoul",
@@ -5226,7 +5226,7 @@
    "rules": "Affect body temperature during actions or events; freeze water, etc.\nReduce any incoming damage taken.\nChange local zone weather.\nInterrupt some magic.",
    "flavor": "Regal and pure,\nsnow on the mountain.",
    "image": "cards/SPELL/fronts/097.webp",
-   "export": "538"
+   "export": "097"
   },
   {
    "id": "spells-influence",
@@ -5242,7 +5242,7 @@
    "rules": "While fixing eyes on a target: Influence their mood or thoughts.\nAlter their prowess by your own {pote} or {mast} or {str} or {skl}.",
    "flavor": "Eyes are a window to the soul,\nmakes for an easy heist.",
    "image": "cards/SPELL/fronts/098.webp",
-   "export": "539"
+   "export": "098"
   },
   {
    "id": "spells-coin",
@@ -5258,7 +5258,7 @@
    "rules": "Flip a coin: Lose, gain {B} and {t}.\nWin, choose one:\nThrow, deal no damage, distract.\nAny one action cannot fail.\nReturn to senses, remove 1 ailment.\nSpend the coin to {q}.",
    "flavor": "The usefulness is a matter of space and time.",
    "image": "cards/SPELL/fronts/099.webp",
-   "export": "540"
+   "export": "099"
   },
   {
    "id": "spells-ignite",
@@ -5274,7 +5274,7 @@
    "rules": "Engulf the whole body or a single part in flame for a short time, then you may:\nMaintain immolation.\nBillow and manipulate smoke.",
    "flavor": "This dark power... may your fiery imagination burn brightly.",
    "image": "cards/SPELL/fronts/100.webp",
-   "export": "541"
+   "export": "100"
   },
   {
    "id": "spells-fingers-of-frost",
@@ -5290,7 +5290,7 @@
    "rules": "Calms and soothes the nature of some entities. Things touched will slowly cool down and freeze.\nCan be used as a quick reaction.",
    "flavor": "Eventually, winter kills everything.",
    "image": "cards/SPELL/fronts/101.webp",
-   "export": "542"
+   "export": "101"
   },
   {
    "id": "spells-futuresight",
@@ -5306,7 +5306,7 @@
    "rules": "See into the near future: You may perform any other action immediately, and it becomes perfect or true.",
    "flavor": "Free will is a matter of perspective.",
    "image": "cards/SPELL/fronts/102.webp",
-   "export": "543"
+   "export": "102"
   },
   {
    "id": "spells-fireball",
@@ -5322,7 +5322,7 @@
    "rules": "Conjure a flaming orb.\nDeal damage, with a chance to explode or ignite.\nUser may snuff out flames.",
    "flavor": "Fire. Beautiful. Devastating.",
    "image": "cards/SPELL/fronts/103.webp",
-   "export": "544"
+   "export": "103"
   },
   {
    "id": "spells-frostbolt",
@@ -5338,7 +5338,7 @@
    "rules": "Conjure an ice lance.\nDeal true damage, spreading frost over time.\nUser may consume frost.",
    "flavor": "You cannot outrun the cold.",
    "image": "cards/SPELL/fronts/104.webp",
-   "export": "545"
+   "export": "104"
   },
   {
    "id": "spells-pour",
@@ -5354,7 +5354,7 @@
    "rules": "Pour any liquid substance.\nEmit any sound for a time.\nGain {B}: Change substance.",
    "flavor": "Holding it grants a great sense of direction, but gets you a bit tipsy. Ha!",
    "image": "cards/SPELL/fronts/105.webp",
-   "export": "546"
+   "export": "105"
   },
   {
    "id": "spells-scan",
@@ -5370,7 +5370,7 @@
    "rules": "Choose one:\nUnderstand written words.\nDiscern a face’s true intent.\nKnow the nature of the unfamiliar.",
    "flavor": "The world has always\nbeen this way.",
    "image": "cards/SPELL/fronts/106.webp",
-   "export": "547"
+   "export": "106"
   },
   {
    "id": "spells-scribe",
@@ -5386,7 +5386,7 @@
    "rules": "Write in the book. What is writ was, is, or will be true...\nClose the book: Remove {B}.",
    "flavor": "Book and pen are well-loved. Upon the first page “Dear Scathe,” is written.",
    "image": "cards/SPELL/fronts/107.webp",
-   "export": "548"
+   "export": "107"
   },
   {
    "id": "spells-luck",
@@ -5402,7 +5402,7 @@
    "rules": "Flip coin, if you lose: {t}.\nIf you win:\nResolve anything to your whim.\n{q}: Spend the coin.",
    "flavor": "In the end,\nmoney and fate are useless.",
    "image": "cards/SPELL/fronts/108.webp",
-   "export": "549"
+   "export": "108"
   },
   {
    "id": "scenes-tranquil-glade",
@@ -5421,7 +5421,7 @@
    "intro": "A serene clearing bathed in soft sunlight...",
    "sceneNo": "00",
    "image": "cards/SCENE/fronts/00.webp",
-   "export": "550"
+   "export": "000"
   },
   {
    "id": "scenes-tranquil-glade-2",
@@ -5440,7 +5440,7 @@
    "intro": "A serene clearing bathed in soft sunlight...",
    "sceneNo": "01",
    "image": "cards/SCENE/fronts/01.webp",
-   "export": "551"
+   "export": "001"
   },
   {
    "id": "scenes-hidden-cache",
@@ -5460,7 +5460,7 @@
    "intro": "A concealed stash of supplies...",
    "sceneNo": "02",
    "image": "cards/SCENE/fronts/02.webp",
-   "export": "552"
+   "export": "002"
   },
   {
    "id": "scenes-lost-lockbox",
@@ -5481,7 +5481,7 @@
    "intro": "Was once cherished by someone... Maybe...",
    "sceneNo": "03",
    "image": "cards/SCENE/fronts/03.webp",
-   "export": "553"
+   "export": "003"
   },
   {
    "id": "scenes-wandering-merchant",
@@ -5501,7 +5501,7 @@
    "intro": "A friendly trader offers goods from distant lands...",
    "sceneNo": "04",
    "image": "cards/SCENE/fronts/04.webp",
-   "export": "554"
+   "export": "004"
   },
   {
    "id": "scenes-wandering-merchant-2",
@@ -5521,7 +5521,7 @@
    "intro": "A savvy trader offers goods from distant lands...",
    "sceneNo": "05",
    "image": "cards/SCENE/fronts/05.webp",
-   "export": "555"
+   "export": "005"
   },
   {
    "id": "scenes-the-stormcrow",
@@ -5542,7 +5542,7 @@
    "intro": "A welcome reprieve...",
    "sceneNo": "06",
    "image": "cards/SCENE/fronts/06.webp",
-   "export": "556"
+   "export": "006"
   },
   {
    "id": "scenes-moonbreak",
@@ -5563,7 +5563,7 @@
    "intro": "Suddenly you notice the twinkling twilight...",
    "sceneNo": "07",
    "image": "cards/SCENE/fronts/07.webp",
-   "export": "557"
+   "export": "007"
   },
   {
    "id": "scenes-ancient-waystone",
@@ -5583,7 +5583,7 @@
    "intro": "A moss-covered stone etched with faded runes...",
    "sceneNo": "08",
    "image": "cards/SCENE/fronts/08.webp",
-   "export": "558"
+   "export": "008"
   },
   {
    "id": "scenes-abandoned-camp",
@@ -5603,7 +5603,7 @@
    "intro": "A foreboding feeling hangs in the air...",
    "sceneNo": "09",
    "image": "cards/SCENE/fronts/09.webp",
-   "export": "559"
+   "export": "009"
   },
   {
    "id": "scenes-sacred-grove",
@@ -5623,7 +5623,7 @@
    "intro": "An area where nature's magic is palpable...",
    "sceneNo": "10",
    "image": "cards/SCENE/fronts/10.webp",
-   "export": "560"
+   "export": "010"
   },
   {
    "id": "scenes-sacred-grove-2",
@@ -5643,7 +5643,7 @@
    "intro": "An area where nature's magic washes over you...",
    "sceneNo": "11",
    "image": "cards/SCENE/fronts/11.webp",
-   "export": "561"
+   "export": "011"
   },
   {
    "id": "scenes-abandoned-camp-2",
@@ -5663,7 +5663,7 @@
    "intro": "You re-light the fire easily, awakening the woods...",
    "sceneNo": "12",
    "image": "cards/SCENE/fronts/12.webp",
-   "export": "562"
+   "export": "012"
   },
   {
    "id": "scenes-abandoned-camp-3",
@@ -5684,7 +5684,7 @@
    "intro": "In the firelight, you notice the barren woods betray you...",
    "sceneNo": "13",
    "image": "cards/SCENE/fronts/13.webp",
-   "export": "563"
+   "export": "013"
   },
   {
    "id": "scenes-moss-covered-altar",
@@ -5705,7 +5705,7 @@
    "intro": "Beautiful runes are woven across the surface...",
    "sceneNo": "14",
    "image": "cards/SCENE/fronts/14.webp",
-   "export": "564"
+   "export": "014"
   },
   {
    "id": "scenes-crackling-wellspring",
@@ -5725,7 +5725,7 @@
    "intro": "The well water is pristine, and electric...",
    "sceneNo": "15",
    "image": "cards/SCENE/fronts/15.webp",
-   "export": "565"
+   "export": "015"
   },
   {
    "id": "scenes-library",
@@ -5745,7 +5745,7 @@
    "intro": "The librarian hums a tune out of sight...",
    "sceneNo": "16",
    "image": "cards/SCENE/fronts/16.webp",
-   "export": "566"
+   "export": "016"
   },
   {
    "id": "scenes-library-2",
@@ -5765,7 +5765,7 @@
    "intro": "The librarian whistles a tune out of sight...",
    "sceneNo": "17",
    "image": "cards/SCENE/fronts/17.webp",
-   "export": "567"
+   "export": "017"
   },
   {
    "id": "scenes-rickety-bridge",
@@ -5786,7 +5786,7 @@
    "intro": "Despite the view, maybe don't look down...",
    "sceneNo": "18",
    "image": "cards/SCENE/fronts/18.webp",
-   "export": "568"
+   "export": "018"
   },
   {
    "id": "scenes-cliffside-hotel",
@@ -5807,7 +5807,7 @@
    "intro": "The visage of faded beauty sleeps peacefully atop its throne...",
    "sceneNo": "19",
    "image": "cards/SCENE/fronts/19.webp",
-   "export": "569"
+   "export": "019"
   },
   {
    "id": "scenes-merchant-caravan",
@@ -5827,7 +5827,7 @@
    "intro": "Their loot could make some royals weep.",
    "sceneNo": "20",
    "image": "cards/SCENE/fronts/20.webp",
-   "export": "570"
+   "export": "020"
   },
   {
    "id": "scenes-ancient-battlefield",
@@ -5847,7 +5847,7 @@
    "intro": "Critters scamper and scurry, eating history day by day.",
    "sceneNo": "21",
    "image": "cards/SCENE/fronts/21.webp",
-   "export": "571"
+   "export": "021"
   },
   {
    "id": "scenes-ancient-battlefield-2",
@@ -5868,7 +5868,7 @@
    "intro": "Something lingers here.",
    "sceneNo": "22",
    "image": "cards/SCENE/fronts/22.webp",
-   "export": "572"
+   "export": "022"
   },
   {
    "id": "scenes-quicksand",
@@ -5888,7 +5888,7 @@
    "intro": "You missed all the warning signs...",
    "sceneNo": "23",
    "image": "cards/SCENE/fronts/23.webp",
-   "export": "573"
+   "export": "023"
   },
   {
    "id": "scenes-rain-again",
@@ -5909,7 +5909,7 @@
    "intro": "The clouds remind you of their might...",
    "sceneNo": "24",
    "image": "cards/SCENE/fronts/24.webp",
-   "export": "574"
+   "export": "024"
   },
   {
    "id": "scenes-weary-mage",
@@ -5929,7 +5929,7 @@
    "intro": "A figure hustles toward you with erratic speed...",
    "sceneNo": "25",
    "image": "cards/SCENE/fronts/25.webp",
-   "export": "575"
+   "export": "025"
   },
   {
    "id": "scenes-lost-folk",
@@ -5949,7 +5949,7 @@
    "intro": "Fear is barely hidden under their hoods...",
    "sceneNo": "26",
    "image": "cards/SCENE/fronts/26.webp",
-   "export": "576"
+   "export": "026"
   },
   {
    "id": "scenes-lost-folk-2",
@@ -5969,7 +5969,7 @@
    "intro": "Wands at the ready veil their fear...",
    "sceneNo": "27",
    "image": "cards/SCENE/fronts/27.webp",
-   "export": "577"
+   "export": "027"
   },
   {
    "id": "scenes-darkwood",
@@ -5990,7 +5990,7 @@
    "intro": "Whispers and shadows plague the woods...",
    "sceneNo": "28",
    "image": "cards/SCENE/fronts/28.webp",
-   "export": "578"
+   "export": "028"
   },
   {
    "id": "scenes-avast",
@@ -6011,7 +6011,7 @@
    "intro": "A salty seabreeze sings sweetly...",
    "sceneNo": "29",
    "image": "cards/SCENE/fronts/29.webp",
-   "export": "579"
+   "export": "029"
   },
   {
    "id": "scenes-hooded-figure",
@@ -6032,7 +6032,7 @@
    "intro": "A hooded figure suddenly appears at the edge of your vision...",
    "sceneNo": "30",
    "image": "cards/SCENE/fronts/30.webp",
-   "export": "580"
+   "export": "030"
   },
   {
    "id": "scenes-seafaring",
@@ -6053,7 +6053,7 @@
    "intro": "A salty seabreeze slaps you in the face...",
    "sceneNo": "31",
    "image": "cards/SCENE/fronts/31.webp",
-   "export": "581"
+   "export": "031"
   },
   {
    "id": "scenes-keysmith",
@@ -6074,7 +6074,7 @@
    "intro": "A managerie of beautiful keys dangle from every surface...",
    "sceneNo": "32",
    "image": "cards/SCENE/fronts/32.webp",
-   "export": "582"
+   "export": "032"
   },
   {
    "id": "scenes-a-simple-favour",
@@ -6095,7 +6095,7 @@
    "intro": "A sudden yet strangely honest request...",
    "sceneNo": "33",
    "image": "cards/SCENE/fronts/33.webp",
-   "export": "583"
+   "export": "033"
   },
   {
    "id": "scenes-forked-path",
@@ -6115,7 +6115,7 @@
    "intro": "Proceed with caution...",
    "sceneNo": "34",
    "image": "cards/SCENE/fronts/34.webp",
-   "export": "584"
+   "export": "034"
   },
   {
    "id": "scenes-forked-path-2",
@@ -6135,7 +6135,7 @@
    "intro": "A decision looms ahead...",
    "sceneNo": "35",
    "image": "cards/SCENE/fronts/35.webp",
-   "export": "585"
+   "export": "035"
   },
   {
    "id": "scenes-knight-escort",
@@ -6155,7 +6155,7 @@
    "intro": "Plans of robbery are snuffed out when met by their gaze...",
    "sceneNo": "36",
    "image": "cards/SCENE/fronts/36.webp",
-   "export": "586"
+   "export": "036"
   },
   {
    "id": "scenes-knight-escort-2",
@@ -6175,7 +6175,7 @@
    "intro": "Attempts at inquiry are snuffed out by many hooves...",
    "sceneNo": "37",
    "image": "cards/SCENE/fronts/37.webp",
-   "export": "587"
+   "export": "037"
   },
   {
    "id": "scenes-carriage-caravan",
@@ -6195,7 +6195,7 @@
    "intro": "The rumbling of the horses deafens the mind...",
    "sceneNo": "38",
    "image": "cards/SCENE/fronts/38.webp",
-   "export": "588"
+   "export": "038"
   },
   {
    "id": "scenes-moral-dilemma",
@@ -6216,7 +6216,7 @@
    "intro": "A trio of armoured mounties pursues children...",
    "sceneNo": "39",
    "image": "cards/SCENE/fronts/39.webp",
-   "export": "589"
+   "export": "039"
   },
   {
    "id": "scenes-old-homestead",
@@ -6236,7 +6236,7 @@
    "intro": "An elderly couple wave at you from the door...",
    "sceneNo": "40",
    "image": "cards/SCENE/fronts/40.webp",
-   "export": "590"
+   "export": "040"
   },
   {
    "id": "scenes-wooden-effigy",
@@ -6256,7 +6256,7 @@
    "intro": "Come closer... It looks just like...!",
    "sceneNo": "41",
    "image": "cards/SCENE/fronts/41.webp",
-   "export": "591"
+   "export": "041"
   },
   {
    "id": "scenes-moss-covered-altar-2",
@@ -6277,7 +6277,7 @@
    "intro": "Soon, the altar shall be consumed...",
    "sceneNo": "42",
    "image": "cards/SCENE/fronts/42.webp",
-   "export": "592"
+   "export": "042"
   },
   {
    "id": "scenes-library-3",
@@ -6298,7 +6298,7 @@
    "intro": "The librarian mumbles quietly out of sight...",
    "sceneNo": "43",
    "image": "cards/SCENE/fronts/43.webp",
-   "export": "593"
+   "export": "043"
   },
   {
    "id": "scenes-library-4",
@@ -6319,7 +6319,7 @@
    "intro": "The librarian hums a tune out of sight...",
    "sceneNo": "44",
    "image": "cards/SCENE/fronts/44.webp",
-   "export": "594"
+   "export": "044"
   },
   {
    "id": "scenes-holy-moment",
@@ -6340,7 +6340,7 @@
    "intro": "A most sacred ceremony unfolds before you...",
    "sceneNo": "45",
    "image": "cards/SCENE/fronts/45.webp",
-   "export": "595"
+   "export": "045"
   },
   {
    "id": "scenes-mysterious-ruins",
@@ -6361,7 +6361,7 @@
    "intro": "Crumbling structures hint at a forgotten civilization...",
    "sceneNo": "46",
    "image": "cards/SCENE/fronts/46.webp",
-   "export": "596"
+   "export": "046"
   },
   {
    "id": "scenes-mysterious-ruins-2",
@@ -6382,7 +6382,7 @@
    "intro": "Crumbling structures hint at a forgotten civilization...",
    "sceneNo": "47",
    "image": "cards/SCENE/fronts/47.webp",
-   "export": "597"
+   "export": "047"
   },
   {
    "id": "scenes-skyfire-spire",
@@ -6402,7 +6402,7 @@
    "intro": "The flame whispers and twists angrily...",
    "sceneNo": "48",
    "image": "cards/SCENE/fronts/48.webp",
-   "export": "598"
+   "export": "048"
   },
   {
    "id": "scenes-skyfire-spire-2",
@@ -6422,7 +6422,7 @@
    "intro": "The flame beckons and wanes sleepily...",
    "sceneNo": "49",
    "image": "cards/SCENE/fronts/49.webp",
-   "export": "599"
+   "export": "049"
   },
   {
    "id": "scenes-lair",
@@ -6442,7 +6442,7 @@
    "intro": "A once great hideout has become a nest for beasts...",
    "sceneNo": "50",
    "image": "cards/SCENE/fronts/50.webp",
-   "export": "600"
+   "export": "050"
   },
   {
    "id": "scenes-lair-2",
@@ -6462,7 +6462,7 @@
    "intro": "Some make their homes deep beneath the earth...",
    "sceneNo": "51",
    "image": "cards/SCENE/fronts/51.webp",
-   "export": "601"
+   "export": "051"
   },
   {
    "id": "scenes-mysterious-ruins-3",
@@ -6483,7 +6483,7 @@
    "intro": "A large stone door covered in old runes stands before you...",
    "sceneNo": "52",
    "image": "cards/SCENE/fronts/52.webp",
-   "export": "602"
+   "export": "052"
   },
   {
    "id": "scenes-illegal-arena",
@@ -6504,7 +6504,7 @@
    "intro": "The bouncer looks like the toughest one here...",
    "sceneNo": "53",
    "image": "cards/SCENE/fronts/53.webp",
-   "export": "603"
+   "export": "053"
   },
   {
    "id": "scenes-the-collector",
@@ -6525,7 +6525,7 @@
    "intro": "Your senses are overwhelmed by the sheer number of things...",
    "sceneNo": "54",
    "image": "cards/SCENE/fronts/54.webp",
-   "export": "604"
+   "export": "054"
   },
   {
    "id": "scenes-stormy-sky",
@@ -6546,7 +6546,7 @@
    "intro": "These clouds look angry. Very angry...",
    "sceneNo": "55",
    "image": "cards/SCENE/fronts/55.webp",
-   "export": "605"
+   "export": "055"
   },
   {
    "id": "scenes-ambush",
@@ -6567,7 +6567,7 @@
    "intro": "You've been caught unawares. Survive.",
    "sceneNo": "56",
    "image": "cards/SCENE/fronts/56.webp",
-   "export": "606"
+   "export": "056"
   },
   {
    "id": "scenes-prepare-yourselves",
@@ -6588,7 +6588,7 @@
    "intro": "A battle approaches. Get ready.",
    "sceneNo": "57",
    "image": "cards/SCENE/fronts/57.webp",
-   "export": "607"
+   "export": "057"
   },
   {
    "id": "scenes-upper-hand",
@@ -6609,7 +6609,7 @@
    "intro": "Quick! Prepare for a pre-emptive strike!",
    "sceneNo": "58",
    "image": "cards/SCENE/fronts/58.webp",
-   "export": "608"
+   "export": "058"
   },
   {
    "id": "scenes-formidable-opponent",
@@ -6630,7 +6630,7 @@
    "intro": "The ominous aura crawls and infects all around you...",
    "sceneNo": "59",
    "image": "cards/SCENE/fronts/59.webp",
-   "export": "609"
+   "export": "059"
   },
   {
    "id": "scenes-dead-men-tell-no-tales",
@@ -6651,7 +6651,7 @@
    "intro": "And women! And dead anyone, really...",
    "sceneNo": "60",
    "image": "cards/SCENE/fronts/60.webp",
-   "export": "610"
+   "export": "060"
   },
   {
    "id": "scenes-headhunter",
@@ -6672,7 +6672,7 @@
    "intro": "Scouring high and low for a certain someone...",
    "sceneNo": "61",
    "image": "cards/SCENE/fronts/61.webp",
-   "export": "611"
+   "export": "061"
   },
   {
    "id": "scenes-guild-handler",
@@ -6693,7 +6693,7 @@
    "intro": "A boisterous voice beckons you over.",
    "sceneNo": "62",
    "image": "cards/SCENE/fronts/62.webp",
-   "export": "612"
+   "export": "062"
   },
   {
    "id": "scenes-precious-memento",
@@ -6714,7 +6714,7 @@
    "intro": "Thousands of connections made far and wide every day.",
    "sceneNo": "63",
    "image": "cards/SCENE/fronts/63.webp",
-   "export": "613"
+   "export": "063"
   }
  ]
 }

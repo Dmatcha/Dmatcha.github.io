@@ -6,7 +6,10 @@
    "label": "NPCs",
    "folder": "NPC",
    "landscape": false,
-   "back": "cards/NPC/backs/00_back.webp",
+   "back": "cards/NPC/backs/back.webp",
+   "backOverrides": {
+    "npc-hitomi": "cards/NPC/backs/00_back.webp"
+   },
    "cards": [
     {
      "id": "npc-hitomi",
@@ -115,7 +118,10 @@
    "label": "FOEs",
    "folder": "FOE",
    "landscape": false,
-   "back": "cards/FOE/backs/00_back.webp",
+   "back": "cards/FOE/backs/back.webp",
+   "backOverrides": {
+    "foe-angelo-adair": "cards/FOE/backs/00_back.webp"
+   },
    "cards": [
     {
      "id": "foe-angelo-adair",
@@ -224,7 +230,10 @@
    "label": "Eyes",
    "folder": "EYE",
    "landscape": false,
-   "back": "cards/EYE/backs/00_back.webp",
+   "back": "cards/EYE/backs/back.webp",
+   "backOverrides": {
+    "eyes-steady-sky-blue": "cards/EYE/backs/00_back.webp"
+   },
    "cards": [
     {
      "id": "eyes-steady-sky-blue",
@@ -283,7 +292,10 @@
    "label": "EX (Blessings, Curses, Keywords)",
    "folder": "EX",
    "landscape": false,
-   "back": "cards/EX/backs/00_back.webp",
+   "back": "cards/EX/backs/back.webp",
+   "backOverrides": {
+    "ex-blessing-of-swiftwalk": "cards/EX/backs/00_back.webp"
+   },
    "cards": [
     {
      "id": "ex-blessing-of-swiftwalk",
@@ -492,7 +504,19 @@
    "label": "Souls",
    "folder": "SOUL",
    "landscape": false,
-   "back": "cards/SOUL/backs/00_back.webp",
+   "back": "cards/SOUL/backs/back.webp",
+   "backOverrides": {
+    "souls-the-darkflame": "cards/SOUL/backs/00_back.webp",
+    "souls-the-wintergrace": "cards/SOUL/backs/01_back.webp",
+    "souls-the-bronze-ring-of-smiles": "cards/SOUL/backs/02_back.webp",
+    "souls-the-wand": "cards/SOUL/backs/03_back.webp",
+    "souls-the-pair-and-a-half": "cards/SOUL/backs/04_back.webp",
+    "souls-the-trickblade": "cards/SOUL/backs/05_back.webp",
+    "souls-the-fisherman-s-flask": "cards/SOUL/backs/06_back.webp",
+    "souls-scathe-s-memo-book": "cards/SOUL/backs/07_back.webp",
+    "souls-the-prismatic-glasses": "cards/SOUL/backs/08_back.webp",
+    "souls-the-coin": "cards/SOUL/backs/09_back.webp"
+   },
    "cards": [
     {
      "id": "souls-the-darkflame",
@@ -551,9 +575,9 @@
    "label": "Items",
    "folder": "ITEM",
    "landscape": false,
-   "back": "cards/ITEM/backs/00_back.webp",
+   "back": "cards/ITEM/backs/back.webp",
    "backOverrides": {
-    "items-mixology": "cards/ITEM/backs/67_back.webp",
+    "items-basic-buckler": "cards/ITEM/backs/00_back.webp",
     "items-mixology-2": "cards/ITEM/backs/68_back.webp"
    },
    "cards": [
@@ -909,11 +933,18 @@
    "label": "Mobs",
    "folder": "MOB",
    "landscape": false,
-   "back": "cards/MOB/backs/00_back.webp",
+   "back": "cards/MOB/backs/back.webp",
    "backOverrides": {
-    "mobs-knights-i-2": "cards/MOB/backs/50_back.webp",
+    "mobs-knights-i": "cards/MOB/backs/00_back.webp",
     "mobs-knights-ii-2": "cards/MOB/backs/51_back.webp",
-    "mobs-knights-iii-2": "cards/MOB/backs/52_back.webp"
+    "mobs-knights-iii-2": "cards/MOB/backs/52_back.webp",
+    "mobs-construct-pico": "cards/MOB/backs/53_back.webp",
+    "mobs-construct-milli": "cards/MOB/backs/54_back.webp",
+    "mobs-construct-kilo": "cards/MOB/backs/55_back.webp",
+    "mobs-construct-mega": "cards/MOB/backs/56_back.webp",
+    "mobs-construct-giga": "cards/MOB/backs/57_back.webp",
+    "mobs-construct-ruined": "cards/MOB/backs/58_back.webp",
+    "mobs-construct-sentinel": "cards/MOB/backs/59_back.webp"
    },
    "cards": [
     {
@@ -1223,21 +1254,14 @@
    "label": "Buddies",
    "folder": "BUDDY",
    "landscape": false,
-   "back": "cards/BUDDY/backs/00_back.webp",
+   "back": "cards/BUDDY/backs/back.webp",
    "backOverrides": {
+    "buddys-celestial-tabby": "cards/BUDDY/backs/00_back.webp",
     "buddys-fiery-zapfiend": "cards/BUDDY/backs/01_back.webp",
     "buddys-mr-hyde": "cards/BUDDY/backs/02_back.webp",
     "buddys-little-one": "cards/BUDDY/backs/03_back.webp",
     "buddys-megamorty": "cards/BUDDY/backs/04_back.webp",
-    "buddys-mukmuk-yakyak": "cards/BUDDY/backs/05_back.webp",
-    "buddys-silly-snook": "cards/BUDDY/backs/06_back.webp",
-    "buddys-long-jaxon": "cards/BUDDY/backs/07_back.webp",
-    "buddys-alsatian": "cards/BUDDY/backs/08_back.webp",
-    "buddys-zigzag-jay": "cards/BUDDY/backs/09_back.webp",
-    "buddys-leggy-dee": "cards/BUDDY/backs/10_back.webp",
-    "buddys-big-rappy": "cards/BUDDY/backs/11_back.webp",
-    "buddys-mini-dongodon": "cards/BUDDY/backs/12_back.webp",
-    "buddys-placeholder": "cards/BUDDY/backs/13_back.webp"
+    "buddys-big-rappy": "cards/BUDDY/backs/11_back.webp"
    },
    "cards": [
     {
@@ -1317,8 +1341,10 @@
    "label": "Spells",
    "folder": "SPELL",
    "landscape": false,
-   "back": "cards/SPELL/backs/000_back.webp",
+   "back": "cards/SPELL/backs/back.webp",
    "backOverrides": {
+    "spells-sprint-dash-run": "cards/SPELL/backs/000_back.webp",
+    "spells-tentacle": "cards/SPELL/backs/090_back.webp",
     "spells-smile-and-nod": "cards/SPELL/backs/091_back.webp",
     "spells-socks": "cards/SPELL/backs/092_back.webp",
     "spells-glove": "cards/SPELL/backs/093_back.webp",
@@ -1891,8 +1917,18 @@
    "label": "Scenes (Map cards)",
    "folder": "SCENE",
    "landscape": true,
-   "back": "cards/SCENE/backs/00_back.webp",
+   "back": "cards/SCENE/backs/back.webp",
    "backOverrides": {
+    "scenes-tranquil-glade": "cards/SCENE/backs/00_back.webp",
+    "scenes-tranquil-glade-2": "cards/SCENE/backs/01_back.webp",
+    "scenes-hidden-cache": "cards/SCENE/backs/02_back.webp",
+    "scenes-lost-lockbox": "cards/SCENE/backs/03_back.webp",
+    "scenes-wandering-merchant": "cards/SCENE/backs/04_back.webp",
+    "scenes-wandering-merchant-2": "cards/SCENE/backs/05_back.webp",
+    "scenes-the-stormcrow": "cards/SCENE/backs/06_back.webp",
+    "scenes-moonbreak": "cards/SCENE/backs/07_back.webp",
+    "scenes-ancient-waystone": "cards/SCENE/backs/08_back.webp",
+    "scenes-abandoned-camp": "cards/SCENE/backs/09_back.webp",
     "scenes-sacred-grove": "cards/SCENE/backs/10_back.webp",
     "scenes-sacred-grove-2": "cards/SCENE/backs/11_back.webp",
     "scenes-abandoned-camp-2": "cards/SCENE/backs/12_back.webp",

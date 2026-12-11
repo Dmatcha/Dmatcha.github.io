@@ -17,8 +17,9 @@ What it does
   3. Assigns every card the path  cards/<FOLDER>/fronts/XX.webp  (XX = its
      position in the group: 00, 01, ...). NO images are copied or renamed;
      the folders are expected to hold the final exports under those names.
-  4. Backs: cards/<FOLDER>/backs/00_back.webp is the group default. A card whose
-     back differs from card 00's is listed in the manifest with XX_back.webp.
+  4. Backs: cards/<FOLDER>/backs/back.webp is the generic back. If
+     cards/<FOLDER>/backs/XX_back.webp exists on disk, that card uses it
+     instead (found by scanning the folder, so run this AFTER adding the images).
   5. Writes   cards/cards.json     the text database (name, type, mana cost,
                                    rules text, flavour text, image path, ...)
               cards/manifest.json  the light-weight list the gallery loads
@@ -159,9 +160,6 @@ def main():
     ap.add_argument("--xlsx", required=True, help="path to P986-ALPHA.xlsx")
     args = ap.parse_args()
 
-    for sub in ("fronts", "backs"):
-        if not (CARDS / sub).is_dir():
-            sys.exit(f"Missing {CARDS / sub}")
     wb = openpyxl.load_workbook(args.xlsx, data_only=True)
 
     all_cards, manifest_groups, db_groups = [], [], []
@@ -172,38 +170,31 @@ def main():
     for key, label, folder, sheet, first, last, landscape in GROUPS:
         records = read_records(wb, sheet, key)
 
-        # unique images of this group, in export order
-        ids, seen = [], set()
-        for i in range(first, last + 1):
-            f = CARDS / "fronts" / f"{i:03d}.webp"
-            if not f.exists():
-                problems.append(f"{key}: missing export {f.name}")
+        # Old flat exports (cards/fronts/NNN.webp), if still present, are used
+        # as a sanity check: identical print copies are collapsed and the count
+        # must equal the workbook. Without them the workbook order is trusted.
+        ids = []
+        if (CARDS / "fronts").is_dir():
+            seen = set()
+            for i in range(first, last + 1):
+                f = CARDS / "fronts" / f"{i:03d}.webp"
+                if f.exists() and digest(f) not in seen:
+                    seen.add(digest(f))
+                    ids.append(i)
+            if len(ids) != len(records):
+                problems.append(f"{key}: {len(records)} workbook cards but {len(ids)} distinct images "
+                                f"in exports {first:03d}-{last:03d}")
                 continue
-            h = digest(f)
-            if h not in seen:
-                seen.add(h)
-                ids.append(i)
-
-        if len(ids) != len(records):
-            problems.append(f"{key}: {len(records)} workbook cards but {len(ids)} distinct images "
-                            f"in exports {first:03d}-{last:03d}")
-            continue
+        else:
+            ids = list(range(len(records)))
 
         # Naming convention (the images themselves are never copied or renamed):
         #   cards/<FOLDER>/fronts/XX.webp   XX = position in the group, 00, 01, ...
         #   cards/<FOLDER>/backs/00_back.webp  default back of the group
         #   cards/<FOLDER>/backs/XX_back.webp  only for cards whose back differs
         width = max(2, len(str(len(records) - 1)))
-        digs, back_hash = [], []
-        for i in ids:
-            back = CARDS / "backs" / f"{i:03d}_back.webp"
-            if not back.exists():
-                problems.append(f"{key}: missing back for export {i:03d}")
-                back_hash.append(None)
-            else:
-                back_hash.append(digest(back))
-        default_hash = back_hash[0]
-        default_back = f"cards/{folder}/backs/{0:0{width}d}_back.webp"
+        backs_dir = CARDS / folder / "backs"
+        default_back = f"cards/{folder}/backs/back.webp"
 
         g_cards, overrides = [], {}
         for n, (i, rec) in enumerate(zip(ids, records)):
@@ -217,8 +208,13 @@ def main():
             card["export"] = f"{i:03d}"
             all_cards.append(card)
             g_cards.append(card)
-            if n and back_hash[n] != default_hash:
+            if (backs_dir / f"{xx}_back.webp").exists():       # special back found on disk
                 overrides[cid] = f"cards/{folder}/backs/{xx}_back.webp"
+
+        # The generic back is only needed by cards that have no XX_back.webp of their own.
+        if backs_dir.is_dir() and not (backs_dir / "back.webp").exists() and len(overrides) < len(g_cards):
+            problems.append(f"{key}: {backs_dir}/back.webp (generic back) is missing, and "
+                            f"{len(g_cards) - len(overrides)} card(s) have no XX_back.webp")
 
         entry = OrderedDict(key=key, label=label, folder=folder, landscape=landscape,
                             back=default_back)
@@ -229,7 +225,7 @@ def main():
         db_groups.append(OrderedDict(key=key, label=label, folder=folder,
                                      landscape=landscape, count=len(g_cards)))
         total += len(g_cards)
-        print(f"{folder:6} {len(g_cards):3} cards  ({len(overrides)} special back(s))")
+        print(f"{folder:6} {len(g_cards):3} cards  ({len(overrides)} special back(s) found)")
 
     if problems:
         print("\nNOT WRITTEN - fix these first:", file=sys.stderr)
