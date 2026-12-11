@@ -95,6 +95,12 @@
 
   /* placeholder tint while a front is being fetched */
   .card .card-front { background: #d9d4c7; }
+  /* the picture fades in over the tint, so an unloaded front never flashes white */
+  .card .card-front img { opacity: 0; transition: opacity 0.25s ease; }
+  .card.front-ready .card-front img { opacity: 1; }
+
+  /* Scenes: let the video wallpaper show through (style.css gives this a grey fill) */
+  .map-card-container { background: transparent; }
   .card.front-loading .card-front { animation: gallery-pulse 1s ease-in-out infinite alternate; }
   .card.front-error .card-front { background: #8a3b3b; }
   @keyframes gallery-pulse { from { opacity: 0.75; } to { opacity: 1; } }

@@ -2,24 +2,22 @@
 /*
  * P986 Card Gallery
  *
- * Images are discovered directly from the GitHub repository tree.
- * No manifest, generated database, or card metadata is required.
+ * Nothing to build, generate or list. The gallery looks at the folders the page
+ * is actually served from:
  *
- * Folder structure:
- * cards/GROUP/fronts/00.webp
- * cards/GROUP/backs/back.webp
- * cards/GROUP/backs/00_back.webp
+ *   cards/GROUP/fronts/00.webp, 01.webp ...   every number that exists is a card
+ *   cards/GROUP/backs/back.webp               generic back for the group
+ *   cards/GROUP/backs/00_back.webp            optional special back for card 00
+ *
+ * Delete, add or rename files and reload. Gaps in the numbering are fine.
+ * A group is only inspected when it is about to be shown.
  */
 
 (() => {
   'use strict';
 
   const CONFIG = {
-    repository: 'Dmatcha/Dmatcha.github.io',
-    branch: 'main',
-    root: 'P986/cards',
-
-    // Display order and labels only. Images are discovered automatically.
+    // Display order and labels only. The images are found by looking.
     groups: [
       { folder: 'NPC', label: 'NPCs' },
       { folder: 'FOE', label: 'FOEs' },
@@ -27,15 +25,19 @@
       { folder: 'EX', label: 'EX (Blessings, Curses, Keywords)' },
  { folder: 'SOUL', label: 'Souls' },
  { folder: 'ITEM', label: 'Items' },
- { folder: 'SPELL', label: 'Spells' },
- { folder: 'SCENE', label: 'Scenes (Map cards)', landscape: true },
  { folder: 'MOB', label: 'Mobs' },
  { folder: 'BUDDY', label: 'Buddies' },
+ { folder: 'SPELL', label: 'Spells' },
+ { folder: 'SCENE', label: 'Scenes (Map cards)', landscape: true },
     ],
   };
 
+  const BATCH = 20;           // numbers checked at once; a whole empty batch ends a group
+  const MAX_CARDS = 1000;
+
   const LOOKAHEAD = '1500px 0px';
-  const FLIP_WAIT_MS = 1500;
+  const FRONT_LOOKAHEAD = '1200px 0px';
+  let frontObserver = null;
 
   const el = (tag, props = {}, children = []) => {
     const node = document.createElement(tag);
@@ -49,104 +51,80 @@
     return node;
   };
 
-  const imageURL = (path) =>
-  `url("${new URL('/' + path.replace(/^\/+/, ''), location.origin).href}")`;
-
-  function filename(path) {
-    return path.split('/').pop();
-  }
-
-  function naturalSort(a, b) {
-    return a.localeCompare(b, undefined, {
-      numeric: true,
-      sensitivity: 'base',
-    });
-  }
+  const imageURL = href => `url("${new URL(href, document.baseURI).href}")`;
 
   /* --------------------------------------------------
-   *     DISCOVER IMAGES
+   *     DISCOVER IMAGES (by asking the server)
    *  -------------------------------------------------- */
 
-  async function discoverGroups() {
-    const apiURL =
-    `https://api.github.com/repos/${CONFIG.repository}` +
-    `/git/trees/${CONFIG.branch}?recursive=1`;
+  // Does this file exist? Over http(s) a tiny HEAD request answers it. A page
+  // opened straight from disk (file://) cannot fetch(), so there the image
+  // itself is tried instead - slower, but it is only your own disk.
+  const probeImage = url => new Promise(resolve => {
+    const img = new Image();
+    img.onload = () => resolve(true);
+    img.onerror = () => resolve(false);
+    img.src = url;
+  });
 
-    const response = await fetch(apiURL, {
-      headers: {
-        Accept: 'application/vnd.github+json',
-      },
-    });
-
-    if (!response.ok) {
-      throw new Error(
-        `GitHub API returned HTTP ${response.status}.`
-      );
+  const exists = async url => {
+    if (location.protocol === 'file:') return probeImage(url);
+    try {
+      return (await fetch(url, { method: 'HEAD' })).ok;
+    } catch (_) {
+      return false;
     }
+  };
 
-    const data = await response.json();
+  const pad = (n, width) => String(n).padStart(width, '0');
+  const frontPath = (folder, n, w) => `cards/${folder}/fronts/${pad(n, w)}.webp`;
+  const backPath = (folder, n, w) => `cards/${folder}/backs/${pad(n, w)}_back.webp`;
 
-    if (data.truncated) {
-      throw new Error(
-        'GitHub returned an incomplete file listing.'
-      );
+  async function discoverGroup(config) {
+    const folder = config.folder;
+
+    // Which numbers exist? Look in batches; stop after an entirely empty batch.
+    const scan = async width => {
+      const found = [];
+      for (let start = 0; start < MAX_CARDS; start += BATCH) {
+        const nums = Array.from({ length: BATCH }, (_, i) => start + i);
+        const hits = await Promise.all(
+          nums.map(n => exists(frontPath(folder, n, width)))
+        );
+        const here = nums.filter((_, i) => hits[i]);
+        if (!here.length) break;                 // a whole batch of nothing: the group is over
+        found.push(...here);
+      }
+      return found;
+    };
+
+    let width = 2;
+    let numbers = await scan(2);
+    if (!numbers.length) {                      // e.g. 000.webp ... 108.webp
+      width = 3;
+      numbers = await scan(3);
     }
+    if (!numbers.length) return null;
 
-    const files = new Set(
-      data.tree
-      .filter(item => item.type === 'blob')
-      .map(item => item.path)
+    // Special backs, then the group's generic back.
+    const specials = await Promise.all(
+      numbers.map(n => exists(backPath(folder, n, width)))
     );
+    const genericBack = `cards/${folder}/backs/back.webp`;
+    const hasGeneric = await exists(genericBack);
 
-    const discovered = [];
-
-    for (const config of CONFIG.groups) {
-      const base = `${CONFIG.root}/${config.folder}`;
-      const frontsPath = `${base}/fronts`;
-      const backsPath = `${base}/backs`;
-
-      // Only accept WebP images directly inside /fronts.
-      const fronts = [...files]
-      .filter(path =>
-      path.startsWith(`${frontsPath}/`) &&
-      path.endsWith('.webp') &&
-      !path.slice(frontsPath.length + 1).includes('/')
-      )
-      .sort((a, b) =>
-      naturalSort(filename(a), filename(b))
-      );
-
-      // Ignore empty or missing groups.
-      if (fronts.length === 0) continue;
-
-      const genericBack = `${backsPath}/back.webp`;
-
-      const cards = fronts.map(front => {
-        const stem = filename(front).replace(/\.webp$/i, '');
-        const specialBack = `${backsPath}/${stem}_back.webp`;
-
-        return {
-          id: `${config.folder.toLowerCase()}-${stem}`,
-                               name: stem,
-                               front,
-                               back: files.has(specialBack)
-                               ? specialBack
-                               : files.has(genericBack)
-                               ? genericBack
-                               : null,
-        };
-      });
-
-      discovered.push({
-        key: config.folder.toLowerCase(),
-                      label: config.label,
-                      landscape: !!config.landscape,
-                      back: files.has(genericBack) ? genericBack : null,
-                      cards,
-      });
-    }
-
-    return discovered;
+    return {
+      key: folder.toLowerCase(),
+ label: config.label,
+ landscape: !!config.landscape,
+ back: hasGeneric ? genericBack : null,
+ cards: numbers.map((n, i) => ({
+   id: `${folder.toLowerCase()}-${pad(n, width)}`,
+                               name: pad(n, width),
+                               front: frontPath(folder, n, width),
+                               back: specials[i] ? backPath(folder, n, width) : null,
+ })),
+    };
   }
 
   /* --------------------------------------------------
@@ -159,8 +137,7 @@
       decoding: 'async',
     });
 
-    frontImg.dataset.src =
-     new URL('/' + entry.front.replace(/^\/+/, ''), location.origin).href;
+    frontImg.dataset.src = entry.front;
 
     const card = el('div', {
       className: group.landscape
@@ -180,30 +157,45 @@
     if (entry.back) {
       card.style.setProperty('--back', imageURL(entry.back));
     }
-
+    if (frontObserver) {
+      frontObserver.observe(card);
+    }
     return card;
   }
 
-  function ensureFront(card) {
-    if (card._frontReady) return card._frontReady;
-
+  function ensureFront(card, priority = 'low') {
     const img = card.querySelector('.card-front img');
 
+    if (card._frontReady) {
+      // A user interaction can raise the priority of an in-progress request.
+      if (priority === 'high' && !card._frontLoaded) {
+        img.fetchPriority = 'high';
+      }
+      return card._frontReady;
+    }
+
     card.classList.add('front-loading');
+    img.fetchPriority = priority;
 
     card._frontReady = new Promise(resolve => {
-      img.addEventListener('load', () => resolve(true), {
-        once: true,
-      });
+      img.addEventListener('load', () => {
+        // "loaded" is not "ready to paint": decode the bitmap now, so the flip
+        // never shows an empty face while the browser decodes it mid-turn.
+        const done = () => {
+          card._frontLoaded = true;
+          card.classList.add('front-ready');   // fades the picture in over the tint
+          resolve(true);
+        };
+        if (img.decode) img.decode().then(done, done);
+        else done();
+      }, { once: true });
 
-      img.addEventListener('error', () => {
-        card.classList.add('front-error');
-        resolve(false);
-      }, {
-        once: true,
-      });
+        img.addEventListener('error', () => {
+          card.classList.add('front-error');
+          resolve(false);
+        }, { once: true });
 
-      img.src = img.dataset.src;
+        img.src = img.dataset.src;
     }).then(ok => {
       card.classList.remove('front-loading');
       return ok;
@@ -212,16 +204,10 @@
     return card._frontReady;
   }
 
-  async function flip(card) {
-    if (!card.classList.contains('flipped')) {
-      await Promise.race([
-        ensureFront(card),
-                         new Promise(resolve =>
-                         setTimeout(resolve, FLIP_WAIT_MS)
-                         ),
-      ]);
-    }
-
+  // No waiting: the card turns immediately. If the front is not here yet it
+  // keeps loading (at high priority) and fades in on top of a plain tint.
+  function flip(card) {
+    ensureFront(card, 'high');
     card.classList.toggle('flipped');
   }
 
@@ -292,11 +278,10 @@
     const root = document.getElementById('gallery');
 
     try {
-      const groups = await discoverGroups();
-
-      if (!groups.length) {
-        throw new Error('No card images were discovered.');
-      }
+      const groups = CONFIG.groups.map(g => ({
+        key: g.folder.toLowerCase(),
+                                             label: g.label,
+      }));
 
       const list = el('div', {
         className: 'gallery-list',
@@ -311,106 +296,125 @@
                            list,
                            sentinel
       );
+      // Preload card fronts shortly before they enter the viewport.
+      frontObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
 
+          ensureFront(entry.target);
+          frontObserver.unobserve(entry.target);
+        });
+      }, {
+        rootMargin: FRONT_LOOKAHEAD,
+      });
       let rendered = 0;
+      let busy = Promise.resolve();
 
+      // Groups are inspected and added strictly in order, one at a time.
       const renderNext = () => {
-        if (rendered >= groups.length) return false;
-
-        list.append(buildGroup(groups[rendered++]));
-        return true;
+        busy = busy.then(async () => {
+          if (rendered >= CONFIG.groups.length) return false;
+          const config = CONFIG.groups[rendered++];
+          const group = await discoverGroup(config);
+          if (group) list.append(buildGroup(group));
+          else list.append(el('section', { id: config.folder.toLowerCase() }));
+          return true;
+        });
+        return busy;
       };
 
-      const renderUpTo = index => {
-        while (rendered <= index && renderNext());
+      const renderUpTo = async index => {
+        while (rendered <= index) {
+          if (!(await renderNext())) break;
+        }
       };
 
-        // Incremental group rendering.
-        const observer = new IntersectionObserver(entries => {
-          if (!entries.some(entry => entry.isIntersecting)) {
+      // Incremental group rendering.
+      const observer = new IntersectionObserver(async entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+
+        observer.unobserve(sentinel);
+        await renderNext();
+
+        if (rendered >= CONFIG.groups.length) {
+          observer.disconnect();
+          sentinel.remove();
+        } else {
+          observer.observe(sentinel);
+        }
+      }, {
+        rootMargin: LOOKAHEAD,
+      });
+
+      await renderNext();
+      observer.observe(sentinel);
+
+      // Navigation, including groups not yet rendered.
+      const goTo = async key => {
+        const index = groups.findIndex(group =>
+        group.key === key
+        );
+
+        if (index < 0) return;
+
+        await renderUpTo(index);
+        document.getElementById(key).scrollIntoView();
+      };
+
+      root.querySelector('.gallery-nav')
+      .addEventListener('click', event => {
+        const link = event.target.closest('a');
+        if (!link) return;
+
+        event.preventDefault();
+
+        const hash = link.getAttribute('href');
+
+        history.replaceState(null, '', hash);
+        goTo(hash.slice(1));
+      });
+
+      if (location.hash) {
+        goTo(location.hash.slice(1));
+      }
+
+      // Event delegation for all cards.
+      let lastHover = null;
+
+      const warm = event => {
+        const card = event.target.closest &&
+        event.target.closest('.card');
+
+        if (card && card !== lastHover) {
+          lastHover = card;
+          ensureFront(card, 'high');
+        }
+      };
+
+      list.addEventListener('pointerover', warm);
+      list.addEventListener('touchstart', warm, {
+        passive: true,
+      });
+      list.addEventListener('focusin', warm);
+
+      list.addEventListener('click', event => {
+        const card = event.target.closest('.card');
+        if (card) flip(card);
+      });
+
+        list.addEventListener('keydown', event => {
+          if (event.key !== 'Enter' && event.key !== ' ') {
             return;
           }
 
-          if (renderNext() && rendered < groups.length) {
-            observer.unobserve(sentinel);
-            observer.observe(sentinel);
-          } else if (rendered >= groups.length) {
-            observer.disconnect();
-            sentinel.remove();
-          }
-        }, {
-          rootMargin: LOOKAHEAD,
-        });
-
-        renderNext();
-        observer.observe(sentinel);
-
-        // Navigation, including groups not yet rendered.
-        const goTo = key => {
-          const index = groups.findIndex(group =>
-          group.key === key
-          );
-
-          if (index < 0) return;
-
-          renderUpTo(index);
-          document.getElementById(key).scrollIntoView();
-        };
-
-        root.querySelector('.gallery-nav')
-        .addEventListener('click', event => {
-          const link = event.target.closest('a');
-          if (!link) return;
-
-          event.preventDefault();
-
-          const hash = link.getAttribute('href');
-
-          history.replaceState(null, '', hash);
-          goTo(hash.slice(1));
-        });
-
-        if (location.hash) {
-          goTo(location.hash.slice(1));
-        }
-
-        // Event delegation for all cards.
-        let lastHover = null;
-
-        const warm = event => {
           const card = event.target.closest &&
           event.target.closest('.card');
 
-          if (card && card !== lastHover) {
-            lastHover = card;
-            ensureFront(card);
+          if (card) {
+            event.preventDefault();
+            flip(card);
           }
-        };
-
-        list.addEventListener('pointerover', warm);
-        list.addEventListener('touchstart', warm, {
-          passive: true,
         });
-        list.addEventListener('focusin', warm);
-
-        list.addEventListener('click', event => {
-          const card = event.target.closest('.card');
-          if (card) flip(card);
-        });
-
-          list.addEventListener('keydown', event => {
-            if (event.key !== 'Enter' && event.key !== ' ') {
-              return;
-            }
-
-            const card = event.target.closest &&
-            event.target.closest('.card');
-
-            if (card) {
-              event.preventDefault();
-              flip(card);
-            }
-          });
 
     } catch (error) {
       console.error('Gallery loading failed:', error);

@@ -56,3 +56,8 @@ window.addEventListener('scroll', () => {
 });
 
 loadNextBatch();
+/* Scene cards should reveal the video background. */
+#scene,
+#scene .map-card-container {
+background: transparent !important;
+}
