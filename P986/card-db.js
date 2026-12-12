@@ -7,15 +7,23 @@
  *   db.best('swiftwalk')           -> {card, score, ambiguous, alternatives} | null
  *   db.get('npc-hitomi')           -> card
  *
- * A card has: id, group, name, type, subtype, typeLine, cost[], costText,
- * rules, flavor, image (front path), export. Text keeps {icon} tokens such as
- * {u}; translation tools should leave anything in {braces} untouched.
+ * A card has: id, group, number (the XX of fronts/XX.webp), image, back (paths
+ * relative to P986/), name, type, subtype, typeLine, cost[], costText (spells),
+ * power / life (FOE, MOB, BUDDY; a number, or "X"), rules, flavor.
+ * Text keeps {icon} tokens such as {u}; translation tools should leave anything
+ * in {braces} untouched.
+ *
+ *   db.imageURL(card) / db.backURL(card)   absolute URLs, usable from any page
+ *   db.lookup('hitomy')                    best match + URLs, ready to display
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.P986CardDB = factory();
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
+
+  const _scriptBase = (typeof document !== 'undefined' && document.currentScript)
+    ? document.currentScript.src : null;
 
   const ROMAN = { i: '1', ii: '2', iii: '3', iv: '4', v: '5', vi: '6', vii: '7', viii: '8', ix: '9', x: '10' };
 
@@ -73,7 +81,8 @@
   }
 
   class CardDB {
-    constructor(cards) {
+    constructor(cards, base = '') {
+      this.base = base;                       // URL that card.image / card.back are relative to
       this.cards = cards;
       this.byId = new Map(cards.map((c) => [c.id, c]));
       // placeholders (e.g. MissingNo) are never offered
@@ -81,6 +90,17 @@
     }
 
     get(id) { return this.byId.get(id) || null; }
+
+    imageURL(card) { return card && card.image ? this._abs(card.image) : null; }
+    backURL(card) { return card && card.back ? this._abs(card.back) : null; }
+    _abs(path) { return this.base ? new URL(path, this.base).href : path; }
+
+    /** best() plus the image URLs: what a "card name" field needs. */
+    lookup(query, opts = {}) {
+      const r = this.best(query, opts);
+      if (!r) return null;
+      return { ...r, imageUrl: this.imageURL(r.card), backUrl: this.backURL(r.card) };
+    }
 
     search(query, { limit = 8, group = null, minScore = 0.55 } = {}) {
       const q = normalize(query);
@@ -110,10 +130,16 @@
     }
   }
 
-  async function load(url = 'cards/cards.json') {
+  // url: where cards.json lives; default P986/cards/cards.json whatever page this is
+  async function load(url) {
+    if (!url) {
+      const here = typeof document !== 'undefined' && document.currentScript && document.currentScript.src;
+      url = new URL('cards/cards.json', (_scriptBase || here || document.baseURI));
+    }
     const res = await fetch(url);
     if (!res.ok) throw new Error(`Could not load ${url}: HTTP ${res.status}`);
-    return new CardDB((await res.json()).cards);
+    const base = new URL('../', new URL(url, document.baseURI)).href;   // P986/
+    return new CardDB((await res.json()).cards, base);
   }
 
   return { CardDB, load, normalize, similarity };

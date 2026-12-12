@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card Lookup</title>
+<style>
+  body { margin: 0; padding: 16px; font: 16px/1.4 system-ui, sans-serif; background: #1c1c20; color: #eee; }
+  input { width: 100%; max-width: 420px; padding: 10px; font-size: 18px; border-radius: 8px; border: 0; }
+  #out { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 16px; align-items: flex-start; }
+  #out img { width: 260px; border-radius: 14px; }
+  .meta { max-width: 420px; }
+  .meta h2 { margin: 0 0 4px; }
+  .muted { opacity: .7; font-size: 14px; }
+  .rules { white-space: pre-line; margin: 10px 0; }
+  .flavor { font-style: italic; opacity: .85; white-space: pre-line; }
+  .stats { font-size: 20px; margin: 6px 0; }
+  ul { padding-left: 18px; }
+</style>
+</head>
+<body>
+<h1 style="margin-top:0">Card lookup</h1>
+<input id="q" placeholder="Type a card name (typos are fine)…" autocomplete="off" autofocus>
+<div id="out"></div>
+
+<script src="card-db.js"></script>
+<script>
+(async () => {
+  const db = await P986CardDB.load();
+  const q = document.getElementById('q');
+  const out = document.getElementById('out');
+  const text = (tag, cls, t) => Object.assign(document.createElement(tag), { className: cls || '', textContent: t });
+
+  function show() {
+    out.replaceChildren();
+    const r = db.lookup(q.value);
+    if (!r) return;
+    const c = r.card;
+    const img = document.createElement('img');
+    img.src = r.imageUrl; img.alt = c.name;
+    const meta = document.createElement('div'); meta.className = 'meta';
+    meta.append(text('h2', '', c.name), text('div', 'muted', c.typeLine || c.type));
+    if (c.costText) meta.append(text('div', 'stats', 'Cost ' + c.costText));
+    if (c.power != null || c.life != null) meta.append(text('div', 'stats', `Power ${c.power ?? '-'}   Life ${c.life ?? '-'}`));
+    meta.append(text('div', 'rules', c.rules), text('div', 'flavor', c.flavor));
+    const others = db.search(q.value, { limit: 6 }).filter(x => x.card.id !== c.id);
+    if (r.ambiguous) meta.append(text('div', 'muted', 'Several cards share this name: ' + r.alternatives.map(a => a.id).join(', ')));
+    if (others.length) {
+      const ul = document.createElement('ul');
+      others.forEach(x => ul.append(text('li', '', x.card.name)));
+      meta.append(text('div', 'muted', 'Did you mean:'), ul);
+    }
+    out.append(img, meta);
+  }
+  q.addEventListener('input', show);
+})();
+</script>
+</body>
+</html>

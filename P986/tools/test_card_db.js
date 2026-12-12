@@ -13,7 +13,12 @@ const check = (label, ok, extra = '') => {
 
 check('417 cards (416 + 2nd blank buddy)', data.cards.length === 417, data.cards.length);
 check('ids unique', new Set(data.cards.map((c) => c.id)).size === 417);
-check('front paths follow cards/<FOLDER>/fronts/XX.webp', data.cards.every((c) => /^cards\/[A-Z]+\/fronts\/\d{2,3}\.webp$/.test(c.image)));
+check('front paths follow cards/<FOLDER>/fronts/XX.webp', data.cards.every((c) => /^cards\/[A-Z]+\/fronts\/\d{2,3}\.webp$/.test(c.image) && c.image.includes('/' + c.number + '.webp')));
+const byName = (n) => data.cards.find((c) => c.name === n);
+check('buddy power/life', byName('Fiery Zapfiend').power === 2 && byName('Fiery Zapfiend').life === 3);
+check('X life kept', byName('Bandits \u2014 Dastardly Duo').life === 'X');
+check('spell cost', byName('Sprint, Dash, Run').costText === '{u}');
+check('lookup gives image + back', (() => { const r = db.lookup('hitomy'); return r && r.card.name === 'Hitomi' && r.card.image && r.card.back; })());
 
 const top = (q, o) => { const b = db.best(q, o); return b && b.card.id; };
 check('exact', top('Hitomi') === 'npc-hitomi');
