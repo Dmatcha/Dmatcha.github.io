@@ -7811,30 +7811,60 @@ function cardUrl(p) {
   return CARDS_PREFIX + p;
 }
 
-// Icons from the card tool's variable table: token -> [file, scale (em), vertical offset (em)].
+// Icons from the card tool's variable table: token -> [file, scale (em), vertical offset (em), tool folder, display name].
 // Tokens the original host page already maps ({w} {u} {g} {t} {q} {d} {B} ...) are handled first and are not repeated here.
 const ICON_TOKENS = {
-  b: ['madness.png', 1.2, -0.03], r: ['empower1.png', 1.2, -0.03], c: ['energy1.png', 1.2, -0.03],
-  pote: ['potency7.png', 1.3, 0], m: ['madness (10).png', 1.3, 0], natu: ['mana-wild.webp', 1.3, 0],
-  slow: ['slow4.png', 1.3, 0], o: ['slow4.png', 1.2, -0.03], sun: ['mana-yellow.webp', 1.3, 0],
-  crys: ['Crys.svg', 1.25, -0.03], mad: ['Mana-INDIGO.webp', 1.05, 0], worm: ['worm6.png', 1.2, -0.03],
-  str: ['str3.png', 1.3, 0.1], x: ['mana_x.png', 1.0, 0], y: ['y.svg', 1.3, 0], z: ['z.svg', 1.3, 0],
-  '1': ['1.png', 1.05, 0], inf: ['mana_infinite.png', 1.2, 0],
-  W: ['mana1.png', 1.23, 0.08], U: ['stamina1.png', 1.23, 0.08], G: ['life1.png', 1.23, 0.08],
-  R: ['empower1.png', 1.23, 0.08], C: ['energy1.png', 1.23, 0.08]
+  b: ['madness.png', 1.2, -0.03, 'FOSS', 'Madness'], r: ['empower1.png', 1.2, -0.03, 'FOSS', 'Empower'],
+  c: ['energy1.png', 1.2, -0.03, 'FOSS', 'Energy'], pote: ['potency7.png', 1.3, 0, 'FOSS', 'Potency'],
+  m: ['madness (10).png', 1.3, 0, 'FOSS', 'Madness'], natu: ['mana-wild.webp', 1.3, 0, 'ICONS', 'Wild'],
+  slow: ['slow4.png', 1.3, 0, 'FOSS', 'Channel'], o: ['slow4.png', 1.2, -0.03, 'FOSS', 'Channel'],
+  sun: ['mana-yellow.webp', 1.3, 0, 'ICONS', 'Magic'], crys: ['Crys.svg', 1.25, -0.03, 'FOSS', 'Coalesce'],
+  mad: ['Mana-INDIGO.webp', 1.05, 0, 'ICONS', 'Madness'], worm: ['worm6.png', 1.2, -0.03, 'FOSS', 'Moonworm'],
+  str: ['str3.png', 1.3, 0.1, 'FOSS', 'Strength'], x: ['mana_x.png', 1.0, 0, 'ICONS', 'X'],
+  y: ['y.svg', 1.3, 0, 'Traits', 'Y'], z: ['z.svg', 1.3, 0, 'Traits', 'Z'],
+  '1': ['1.png', 1.05, 0, 'ICONS', ''], inf: ['mana_infinite.png', 1.2, 0, 'ICONS', 'Endless'],
+  W: ['mana1.png', 1.23, 0.08, 'FOSS', 'Mana'], U: ['stamina1.png', 1.23, 0.08, 'FOSS', 'Stamina'],
+  G: ['life1.png', 1.23, 0.08, 'FOSS', 'Life'], R: ['empower1.png', 1.23, 0.08, 'FOSS', 'Empower'],
+  C: ['energy1.png', 1.23, 0.08, 'FOSS', 'Energy']
 };
-// Folders tried (inside ../icons/) because the tool's FOSS/ ICONS/ Traits/ folders may be flattened or not.
-const ICON_DIRS = ['', 'FOSS/', 'ICONS/', 'Traits/'];
+const ICON_ROOT = '../icons/';
 const iconResolved = {};          // file -> url that loaded
 const iconMissing = new Set();    // files that failed everywhere (shown as a text chip)
 
-function iconChip(label) { return `<span class="tok">${escapeHtml(label)}</span>`; }
+// File names to try, most likely first: the exact name, then other extensions, lower-case,
+// the name without its trailing number (str3 -> str), the display name (Strength) and the token.
+function iconNameVariants(file, display, token) {
+  const m = file.match(/^(.*?)(?:\.(\w+))?$/);
+  const base = m[1], ext = m[2] || '';
+  const bases = [base, base.toLowerCase()];
+  const noNum = base.replace(/[\s_-]*\(?\d+\)?$/, '');
+  if (noNum && noNum !== base) bases.push(noNum, noNum.toLowerCase());
+  if (display) bases.push(display, display.toLowerCase());
+  if (token && token.length > 2 && /^[a-z]+$/i.test(token)) bases.push(token, token.toLowerCase());
+  const exts = [ext, 'svg', 'png', 'webp'].filter((e, i, a) => e && a.indexOf(e) === i);
+  const out = [file];
+  bases.forEach(b => exts.forEach(e => out.push(b + '.' + e)));
+  return out.filter((n, i, a) => a.indexOf(n) === i);
+}
 
-function iconHtml(file, scale, dy, label, hintDir) {
-  if (iconMissing.has(file)) return iconChip(label);
-  let dirs = ICON_DIRS.slice();
-  if (hintDir && dirs.includes(hintDir + '/')) dirs = [dirs[0], hintDir + '/'].concat(dirs.slice(1).filter(d => d !== hintDir + '/'));
-  const urls = dirs.map(d => '../icons/' + d + encodeURI(file));
+function iconCandidateUrls(file, hintDir, display, token) {
+  const hint = hintDir ? hintDir + '/' : '';
+  const allDirs = ['', hint, 'FOSS/', 'ICONS/', 'Traits/'].filter((d, i, a) => a.indexOf(d) === i && (d !== '' || i === 0));
+  const nearDirs = ['', hint].filter((d, i, a) => a.indexOf(d) === i);
+  const names = iconNameVariants(file, display, token);
+  const urls = [];
+  allDirs.forEach(d => urls.push(ICON_ROOT + d + encodeURI(names[0])));        // exact name, every folder
+  names.slice(1).forEach(n => nearDirs.forEach(d => urls.push(ICON_ROOT + d + encodeURI(n))));
+  return urls.filter((u, i, a) => a.indexOf(u) === i);
+}
+
+function iconChip(label, why) {
+  return `<span class="tok"${why ? ` title="${escAttr(why)}"` : ''}>${escapeHtml(label)}</span>`;
+}
+
+function iconHtml(file, scale, dy, label, hintDir, display) {
+  if (iconMissing.has(file)) return iconChip(label, `icon file not found: ${file}`);
+  const urls = iconCandidateUrls(file, hintDir, display, label);
   if (iconResolved[file]) urls.unshift(iconResolved[file]);
   const first = urls.shift();
   const top = Math.round(-dy * 1000) / 1000;
@@ -7845,9 +7875,14 @@ function iconOk(img) { iconResolved[img.dataset.file] = img.getAttribute('src');
 function iconFail(img) {
   const alts = (img.dataset.alt || '').split('|').filter(Boolean);
   if (alts.length) { img.dataset.alt = alts.slice(1).join('|'); img.src = alts[0]; return; }
-  iconMissing.add(img.dataset.file);
+  const file = img.dataset.file;
+  if (!iconMissing.has(file)) {
+    iconMissing.add(file);
+    console.warn(`Icon not found for {${img.dataset.tok}}: expected ${file} (also tried other extensions, lower-case, and the display name) in ${ICON_ROOT} and its FOSS/ ICONS/ Traits/ subfolders.`);
+  }
   const chip = document.createElement('span');
   chip.className = 'tok';
+  chip.title = `icon file not found: ${file}`;
   chip.textContent = img.dataset.tok;
   img.replaceWith(chip);
 }
@@ -7857,14 +7892,14 @@ function convertTextToRichText(text) {
   const out = convertTextToRichTextBase(text);
   return out.replace(/\{([^{}<>']*)\}/g, (m, tok) => {
     if (Object.prototype.hasOwnProperty.call(ICON_TOKENS, tok)) {
-      const [f, s, dy] = ICON_TOKENS[tok];
-      return iconHtml(f, s, dy, tok);
+      const [f, s, dy, dir, disp] = ICON_TOKENS[tok];
+      return iconHtml(f, s, dy, tok, dir, disp);
     }
     // path style from the card tool: {FOSS/worm6.png,1.35,0.15}  (scale and offset optional)
     const pm = tok.match(/^([A-Za-z]+)\/([^,]+)(?:,\s*([\d.]+)\S*)?(?:,\s*(-?[\d.]+))?/);
     if (pm) {
       const file = pm[2].trim();
-      return iconHtml(file, parseFloat(pm[3]) || 1.2, parseFloat(pm[4]) || 0, file.replace(/\.\w+$/, ''), pm[1]);
+      return iconHtml(file, parseFloat(pm[3]) || 1.2, parseFloat(pm[4]) || 0, file.replace(/\.\w+$/, ''), pm[1], '');
     }
     return iconChip(tok);
   });

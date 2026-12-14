@@ -7,32 +7,32 @@ The site is published as a static website through GitHub Pages. Most pages are b
 # FUTURESCAPE
 
 ### ALPHA
-[x] Implement new iconz.
-[x] Consolidate phrasing.
-[x] Cross reference all spelling, effects, character stories.
-[x] Finish World Map.
-[x] Intro story tutorial.
-[x] Gameplay mat/board.
-[x] Send cards to print shop.
-[ ] Receive cards.
-[ ] Run ALPHA test.
-[ ] Feedback forms, what physical cards are favourite/needed.
-[ ] One hundred revisions.
-[ ] Three villians complete.
+- [x] Implement new iconz.
+- [x] Consolidate phrasing.
+- [x] Cross reference all spelling, effects, character stories.
+- [x] Finish World Map.
+- [x] Intro story tutorial.
+- [x] Gameplay mat/board.
+- [x] Send cards to print shop.
+- [ ] Receive cards.
+- [ ] Run ALPHA test.
+- [ ] Feedback forms, what physical cards are favourite/needed.
+- [ ] One hundred revisions.
+- [ ] Three villians complete.
 
 ### BETA
-[ ] Migrate site to server, show icon in corner for github or site version.
-[ ] Migrate from firebase to PocketBase.
-[ ] Hire 3 artists.
-[ ] Revise all cards once.
-[ ] Website interactive World Map.
-[ ] Website interactive lorebook.
-[ ] Story up to first arc complete.
-[ ] Gameplay mat/board revision.
-[ ] Send cards to print shop.
-[ ] Receive cards.
-[ ] Run BETA test.
-[ ] What cards can be strictly digital VS physical.
+- [ ] Migrate site to server, show icon in corner for github or site version.
+- [ ] Migrate from firebase to PocketBase.
+- [ ] Hire 3 artists.
+- [ ] Revise all cards once.
+- [ ] Website interactive World Map.
+- [ ] Website interactive lorebook.
+- [ ] Story up to first arc complete.
+- [ ] Gameplay mat/board revision.
+- [ ] Send cards to print shop.
+- [ ] Receive cards.
+- [ ] Run BETA test.
+- [ ] What cards can be strictly digital VS physical.
 
 
 # Details 
