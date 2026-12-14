@@ -3672,8 +3672,8 @@
    "id": "buddys-celestial-tabby",
    "group": "buddys",
    "number": "00",
-   "image": "cards/BUDDY/fronts/00.webp",
-   "back": "cards/BUDDY/backs/00_back.webp",
+   "image": "cards/BUDDY/backs/00_back.webp",
+   "back": "cards/BUDDY/fronts/00.webp",
    "name": "Celestial Tabby",
    "type": "Buddy Creature",
    "subtype": "Beast Forme",
@@ -3682,15 +3682,15 @@
    "costText": "",
    "rules": "{p2} Smack something. Hmm...\nInvisible if you are not enchanted, cursed, or blessed.\nNullify a killing blow, once.",
    "flavor": "The best cat ever, some would say...",
-   "power": null,
+   "power": 1,
    "life": 3
   },
   {
    "id": "buddys-fiery-zapfiend",
    "group": "buddys",
    "number": "01",
-   "image": "cards/BUDDY/fronts/01.webp",
-   "back": "cards/BUDDY/backs/01_back.webp",
+   "image": "cards/BUDDY/backs/01_back.webp",
+   "back": "cards/BUDDY/fronts/01.webp",
    "name": "Fiery Zapfiend",
    "type": "Buddy Creature",
    "subtype": "Beast Forme",
@@ -3699,15 +3699,15 @@
    "costText": "",
    "rules": "Alerts when danger approaches.\nTracks small prey.\n{p2} Small electromagnetic field.",
    "flavor": "Tee-ahm! TEE-AAHHHMM!!",
-   "power": null,
+   "power": 1,
    "life": 2
   },
   {
    "id": "buddys-mr-hyde",
    "group": "buddys",
    "number": "02",
-   "image": "cards/BUDDY/fronts/02.webp",
-   "back": "cards/BUDDY/backs/02_back.webp",
+   "image": "cards/BUDDY/backs/02_back.webp",
+   "back": "cards/BUDDY/fronts/02.webp",
    "name": "Mr. Hyde",
    "type": "Buddy Creature",
    "subtype": "Beast Forme",
@@ -3723,8 +3723,8 @@
    "id": "buddys-little-one",
    "group": "buddys",
    "number": "03",
-   "image": "cards/BUDDY/fronts/03.webp",
-   "back": "cards/BUDDY/backs/03_back.webp",
+   "image": "cards/BUDDY/backs/03_back.webp",
+   "back": "cards/BUDDY/fronts/03.webp",
    "name": "Little One",
    "type": "Buddy Creature",
    "subtype": "Beast Forme",
@@ -3733,15 +3733,15 @@
    "costText": "",
    "rules": "Reroll any critical fails.",
    "flavor": "Never tires of play.",
-   "power": null,
+   "power": 1,
    "life": 2
   },
   {
    "id": "buddys-minimorty",
    "group": "buddys",
    "number": "04",
-   "image": "cards/BUDDY/fronts/04.webp",
-   "back": "cards/BUDDY/backs/04_back.webp",
+   "image": "cards/BUDDY/backs/04_back.webp",
+   "back": "cards/BUDDY/fronts/04.webp",
    "name": "Minimorty",
    "type": "Buddy Creature",
    "subtype": "Beast Forme",
@@ -3750,7 +3750,7 @@
    "costText": "",
    "rules": "Cause a ruckus or distraction.\nDetect food and water.",
    "flavor": "A penchant for snacks and sunbathing.",
-   "power": null,
+   "power": 1,
    "life": 4
   },
   {
@@ -3767,8 +3767,8 @@
    "costText": "",
    "rules": "Can only change formes if well-fed.\n{p2} Push target away from player; can be used as a reaction after target approaches.",
    "flavor": "The soft white underbelly is ticklish.\nRavenous. Eats everything.",
-   "power": "Traits/3",
-   "life": "Traits/4"
+   "power": 3,
+   "life": 4
   },
   {
    "id": "buddys-silly-snook",
@@ -3784,8 +3784,8 @@
    "costText": "",
    "rules": "After any command, resolve {d}d20.\nCan perform tasks, but may not obey.\nSmooth liquid body: moves freely.\n{p2} Mischief.",
    "flavor": "What they lack in power, they make up for in mischief and mayhem.",
-   "power": "Traits/0",
-   "life": "Traits/2"
+   "power": 0,
+   "life": 2
   },
   {
    "id": "buddys-long-jaxon",
@@ -3801,8 +3801,8 @@
    "costText": "",
    "rules": "Can hold potions and elixirs, granting them indestructible. Can make deliveries and retrieve items or loot. Chance to make any hume friendly.",
    "flavor": "Friendly. Loyal. Robust.",
-   "power": "Traits/1",
-   "life": "Traits/5"
+   "power": 1,
+   "life": 5
   },
   {
    "id": "buddys-alsatian",
@@ -3818,8 +3818,8 @@
    "costText": "",
    "rules": "Can hold equipment.\nInstantly equip or store equipment.\nChance to scare off beasts. Can redirect target's aggression once.",
    "flavor": "An adventurer's best friend.",
-   "power": "Traits/2",
-   "life": "Traits/5"
+   "power": 2,
+   "life": 5
   },
   {
    "id": "buddys-zigzag-jay",
@@ -3835,8 +3835,8 @@
    "costText": "",
    "rules": "Super Quick (always acts first)\nCan scout areas and report findings.\nCan steal small hand-sized objects. Flees after dealing any damage.",
    "flavor": "Gotta go fast!",
-   "power": "Traits/3",
-   "life": "Traits/3"
+   "power": 3,
+   "life": 3
   },
   {
    "id": "buddys-leggy-dee",
@@ -3852,15 +3852,15 @@
    "costText": "",
    "rules": "Super Quick (always acts first)\nCan scout areas and report findings.\nCan disarm some opponents. Flees after dealing any damage.",
    "flavor": "Way past cool!",
-   "power": "Traits/3",
-   "life": "Traits/3"
+   "power": 3,
+   "life": 3
   },
   {
    "id": "buddys-baby-rappy",
    "group": "buddys",
    "number": "11",
-   "image": "cards/BUDDY/fronts/11.webp",
-   "back": "cards/BUDDY/backs/11_back.webp",
+   "image": "cards/BUDDY/backs/11_back.webp",
+   "back": "cards/BUDDY/backs/back.webp",
    "name": "Baby Rappy",
    "type": "Buddy Creature",
    "subtype": "Hatchling",
@@ -3869,8 +3869,8 @@
    "costText": "",
    "rules": "Channel {slow}: Flying Peep Screech: Nearby target is either stunned or blinded.",
    "flavor": "It puts up a tough facade, but clearly needs protection and nourishment.",
-   "power": null,
-   "life": "Traits/2"
+   "power": 1,
+   "life": 2
   },
   {
    "id": "buddys-mini-dongodon",
@@ -3890,22 +3890,21 @@
    "life": 3
   },
   {
-   "id": "buddys-placeholder",
+   "id": "buddys-big-rappy",
    "group": "buddys",
    "number": "13",
-   "image": "cards/BUDDY/fronts/13.webp",
-   "back": "cards/BUDDY/backs/13_back.webp",
-   "name": "-",
+   "image": "cards/BUDDY/fronts/11.webp",
+   "back": "cards/BUDDY/backs/back.webp",
+   "name": "Baby Rappy",
    "type": "Buddy Creature",
-   "subtype": "",
-   "typeLine": "~Buddy Creature —",
+   "subtype": "Hatchling",
+   "typeLine": "Buddy Creature — Hatchling",
    "cost": [],
    "costText": "",
-   "rules": "-",
-   "flavor": "",
-   "power": "-",
-   "life": "-",
-   "placeholder": true
+   "rules": "Flying\nAfter any attack, performs a follow-up attack. Can provide area wide surveillance.",
+   "flavor": "The pinnacle of clever and cunning.Fortunately, it is an omnivore.",
+   "power": 1,
+   "life": 2
   },
   {
    "id": "buddys-placeholder-2",
