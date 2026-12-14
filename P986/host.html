@@ -3242,6 +3242,13 @@ h1, h2, h3, h4 {
   .notepad-textarea{min-height:7rem}
   .tp-name{max-width:8.5rem}
 }
+
+/* blessing / curse slide in and out (respects reduced-motion) */
+@keyframes bcSlideIn{from{opacity:0;transform:translateY(-8px);max-height:0;margin-top:0}to{opacity:1;transform:none;max-height:6rem}}
+@keyframes bcSlideOut{from{opacity:1;transform:none;max-height:6rem}to{opacity:0;transform:translateY(-8px);max-height:0;margin-top:0}}
+.bc-enter{animation:bcSlideIn .3s ease-out;overflow:hidden}
+.bc-exit{animation:bcSlideOut .22s ease-in forwards;overflow:hidden;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.bc-enter,.bc-exit{animation:none}}
 </style>
 <body>
 <div class="app-container">
@@ -3249,7 +3256,7 @@ h1, h2, h3, h4 {
   <header class="header">
     <div class="header-left">
       <button class="host-btn" onclick="resetAll()">RESET</button>
-      <button class="villain-btn" onclick="openCardDb()" title="Card database">CARDS</button>
+      <button class="villain-btn" onclick="openCardDb()" title="Library">LIBRARY</button>
     </div>
     <div class="header-center">
       <!-- VILLAIN CARD BUTTON -->
@@ -3821,9 +3828,9 @@ function renderPlayers() {
           </div>
         </div>
       </div>
-      ${(player.blessed || player.curse) ? `<div class="bc-row">
-        ${player.blessed ? `<label class="bc-field bless" title="Blessing: type a name to override"><span>✦</span><input type="text" list="blessingList" value="${escAttr(player.blessingName || '')}" placeholder="Blessing…" onfocus="this.select()" onchange="setBlessCurseName(${index}, 'blessing', this.value)"><button type="button" onclick="showCardByName(this.parentNode.querySelector('input').value)" title="View card">🔍</button><button type="button" onclick="rerollBlessCurse(${index}, 'blessing')" title="Random blessing">🎲</button></label>` : ''}
-        ${player.curse ? `<label class="bc-field curse" title="Curse: type a name to override"><span>☠</span><input type="text" list="curseList" value="${escAttr(player.curseName || '')}" placeholder="Curse…" onfocus="this.select()" onchange="setBlessCurseName(${index}, 'curse', this.value)"><button type="button" onclick="showCardByName(this.parentNode.querySelector('input').value)" title="View card">🔍</button><button type="button" onclick="rerollBlessCurse(${index}, 'curse')" title="Random curse">🎲</button></label>` : ''}
+      ${(player.blessed || player.curse) ? `<div class="bc-row${bcAnimRow(index)}">
+        ${player.blessed ? `<label class="bc-field bless${bcAnimField(index, 'blessing')}" title="Blessing: type a name to override"><span>✦</span><input type="text" list="blessingList" value="${escAttr(player.blessingName || '')}" placeholder="Blessing…" onfocus="this.select()" onchange="setBlessCurseName(${index}, 'blessing', this.value)"><button type="button" onclick="showCardByName(this.parentNode.querySelector('input').value)" title="View card">🔍</button><button type="button" onclick="rerollBlessCurse(${index}, 'blessing')" title="Random blessing">🎲</button></label>` : ''}
+        ${player.curse ? `<label class="bc-field curse${bcAnimField(index, 'curse')}" title="Curse: type a name to override"><span>☠</span><input type="text" list="curseList" value="${escAttr(player.curseName || '')}" placeholder="Curse…" onfocus="this.select()" onchange="setBlessCurseName(${index}, 'curse', this.value)"><button type="button" onclick="showCardByName(this.parentNode.querySelector('input').value)" title="View card">🔍</button><button type="button" onclick="rerollBlessCurse(${index}, 'curse')" title="Random curse">🎲</button></label>` : ''}
       </div>` : ''}
       <div class="stats-section">
         <div class="stat-row">
@@ -7995,22 +8002,48 @@ function pushBlessCurse(index) {
   });
 }
 
+// Which freshly-added blessing/curse element should slide in on the next render (one render only)
+let bcAnim = null;   // { index, kind, rowNew }
+function bcAnimRow(i) { return (bcAnim && bcAnim.index === i && bcAnim.rowNew) ? ' bc-enter' : ''; }
+function bcAnimField(i, kind) { return (bcAnim && bcAnim.index === i && bcAnim.kind === kind && !bcAnim.rowNew) ? ' bc-enter' : ''; }
+function prefersReducedMotion() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
+
 function toggleBlessCurse(index, flag, checked) {
   const p = gameState.players[index];
   const kind = flag === 'blessed' ? 'blessing' : 'curse';
   const label = kind === 'blessing' ? 'Blessing' : 'Curse';
-  p[flag] = checked;
-  if (checked) {
-    if (!p[kind + 'Name']) applyBlessCurseName(index, kind, randomBlessCurse(kind, index));
-    appendPlayerLog(index, `${label}: ${p[kind + 'Name'] || '(none)'}`);
-  } else {
-    appendPlayerLog(index, `${label} removed (${p[kind + 'Name'] || '-'})`);
-    p[kind + 'Name'] = '';
-    p[kind + 'Id'] = null;
+  const otherOn = kind === 'blessing' ? !!p.curse : !!p.blessed;
+
+  const apply = () => {
+    p[flag] = checked;
+    if (checked) {
+      if (!p[kind + 'Name']) applyBlessCurseName(index, kind, randomBlessCurse(kind, index));
+      appendPlayerLog(index, `${label}: ${p[kind + 'Name'] || '(none)'}`);
+    } else {
+      appendPlayerLog(index, `${label} removed (${p[kind + 'Name'] || '-'})`);
+      p[kind + 'Name'] = '';
+      p[kind + 'Id'] = null;
+    }
+    saveState();
+    pushBlessCurse(index);
+    bcAnim = checked ? { index, kind, rowNew: !otherOn } : null;
+    renderPlayers();
+    bcAnim = null;
+  };
+
+  // Un-ticking: slide the field (or the whole row if it is the only one) away first
+  if (!checked && !prefersReducedMotion()) {
+    const card = document.querySelectorAll('.player-card')[index];
+    const target = card && (otherOn
+      ? card.querySelector(kind === 'blessing' ? '.bc-field.bless' : '.bc-field.curse')
+      : card.querySelector('.bc-row'));
+    if (target) {
+      target.classList.add('bc-exit');
+      setTimeout(apply, 220);
+      return;
+    }
   }
-  saveState();
-  pushBlessCurse(index);
-  renderPlayers();
+  apply();
 }
 
 function setBlessCurseName(index, kind, value) {
@@ -8033,7 +8066,7 @@ function rerollBlessCurse(index, kind) {
 function showCardByName(name) {
   const c = findCardByName(name, 'ex');
   if (c) openCardDb(c.id);
-  else showToast(CARD_DB.cards.length ? 'No card with that name' : 'Card database not loaded');
+  else showToast(CARD_DB.cards.length ? 'No card with that name' : 'Library not loaded');
 }
 
 // ---------- card lookup overlay ----------
@@ -8073,7 +8106,7 @@ function renderCdbGrid() {
   const grid = document.getElementById('cdbGrid');
   if (!grid) return;
   if (!CARD_DB.cards.length) {
-    grid.innerHTML = '<div style="color:var(--text-muted);padding:1rem">Card database not loaded. Make sure cards/cards.json is reachable from this page.</div>';
+    grid.innerHTML = '<div style="color:var(--text-muted);padding:1rem">Library not loaded. Make sure cards/cards.json is reachable from this page.</div>';
     document.getElementById('cdbCount').textContent = '';
     return;
   }
@@ -8083,14 +8116,12 @@ function renderCdbGrid() {
     !c.placeholder &&
     (cdbState.group === 'all' || c.group === cdbState.group) &&
     (!q || [c.name, c.typeLine, c.rules, c.flavor, c.group].join(' ').toLowerCase().includes(q)));
-  const MAX = 150;
-  grid.innerHTML = list.slice(0, MAX).map(c => `
+  grid.innerHTML = list.map(c => `
     <button class="cdb-item ${landscape.has(c.group) ? 'land' : ''} ${c.id === cdbState.selected ? 'sel' : ''}" onclick="cdbSelect('${c.id}')">
-      <img loading="lazy" src="${escAttr(cardUrl(c.image))}" alt="">
+      <img loading="lazy" decoding="async" src="${escAttr(cardUrl(c.image))}" alt="">
       <span>${escapeHtml(c.name)}</span>
     </button>`).join('');
-  document.getElementById('cdbCount').textContent =
-    list.length > MAX ? `Showing ${MAX} of ${list.length} - refine your search` : `${list.length} card${list.length !== 1 ? 's' : ''}`;
+  document.getElementById('cdbCount').textContent = `${list.length} card${list.length !== 1 ? 's' : ''}`;
 }
 
 function cdbSelect(id) {
@@ -8275,14 +8306,14 @@ document.addEventListener('DOMContentLoaded', () => {
     <div class="story-text" id="storyText"></div>
   </div>
 </div>
-<!-- Card Database Overlay -->
+<!-- Library (card database) Overlay -->
 <datalist id="blessingList"></datalist>
 <datalist id="curseList"></datalist>
 <div id="cardDbOverlay" class="overlay hidden">
   <div class="cdb-panel" id="cdbPanel">
     <button class="cdb-close" onclick="closeCardDb()">&times;</button>
     <div class="cdb-top">
-      <input id="cdbSearch" type="search" placeholder="Search cards (name, type, rules, flavour)…" oninput="cdbSearchChanged(this.value)" autocomplete="off">
+      <input id="cdbSearch" type="search" placeholder="Search the library (name, type, rules, flavour)…" oninput="cdbSearchChanged(this.value)" autocomplete="off">
       <div id="cdbChips" class="cdb-chips"></div>
       <span id="cdbCount" class="cdb-count"></span>
     </div>
