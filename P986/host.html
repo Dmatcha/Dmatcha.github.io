@@ -2260,6 +2260,34 @@ h1, h2, h3, h4 {
   color: var(--accent-danger);
 }
 
+.notepad-fullscreen-btn {
+  position: absolute;
+  top: 1rem;
+  right: 3.5rem;
+  appearance: none;
+  border: none;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.notepad-fullscreen-btn:hover {
+  background: rgba(139, 92, 246, 0.2);
+  color: var(--accent-primary);
+}
+
+.notepad-fullscreen-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
 .notepad-title {
   font-size: 1.25rem;
   font-weight: 600;
@@ -2327,6 +2355,310 @@ h1, h2, h3, h4 {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.85rem;
   margin: 0.5rem 0 0.25rem 0;
+}
+
+/* ==========================
+   FULLSCREEN NOTEPAD OVERLAY
+========================== */
+.fullscreen-notepad-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: none;
+  flex-direction: column;
+  z-index: 2000;
+  padding: 1rem;
+}
+
+.fullscreen-notepad-overlay.visible {
+  display: flex;
+  animation: fadeIn 0.3s ease;
+}
+
+.fullscreen-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  margin-bottom: 1rem;
+}
+
+.fullscreen-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.fullscreen-title svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.fullscreen-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.fullscreen-btn {
+  appearance: none;
+  border: 1px solid var(--border-medium);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.fullscreen-btn:hover {
+  background: rgba(139, 92, 246, 0.2);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.fullscreen-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.fullscreen-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  overflow: hidden;
+}
+
+.fullscreen-srvr {
+  flex: 1;
+  min-height: 100px;
+  overflow-y: auto;
+  background: rgba(20, 20, 30, 0.6);
+  border: 1px solid rgba(100, 100, 120, 0.3);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  color: rgba(180, 200, 220, 0.9);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.fullscreen-status-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+}
+
+.fullscreen-status-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.fullscreen-status-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.fullscreen-status-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.status-effect-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 500;
+}
+
+.status-effect-badge.buff { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+.status-effect-badge.debuff { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
+.status-effect-badge.elixir { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+.status-effect-badge.enchant { background: rgba(139, 92, 246, 0.2); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.4); }
+.status-effect-badge.spell { background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.4); }
+.status-effect-badge.item { background: rgba(236, 72, 153, 0.2); color: #f9a8d4; border: 1px solid rgba(236, 72, 153, 0.4); }
+.status-effect-badge.burn { background: rgba(255, 100, 50, 0.2); color: #ffb199; border: 1px solid rgba(255, 100, 50, 0.4); }
+.status-effect-badge.on-fire { background: rgba(255, 50, 50, 0.2); color: #ff8080; border: 1px solid rgba(255, 50, 50, 0.4); }
+.status-effect-badge.bleed { background: rgba(180, 20, 20, 0.2); color: #d97373; border: 1px solid rgba(180, 20, 20, 0.4); }
+.status-effect-badge.poison { background: rgba(34, 139, 34, 0.2); color: #90ee90; border: 1px solid rgba(34, 139, 34, 0.4); }
+.status-effect-badge.toxic { background: rgba(50, 180, 50, 0.2); color: #98fb98; border: 1px solid rgba(50, 180, 50, 0.4); }
+.status-effect-badge.feeble { background: rgba(128, 128, 128, 0.2); color: #b0b0b0; border: 1px solid rgba(128, 128, 128, 0.4); }
+.status-effect-badge.drowzy { background: rgba(100, 100, 180, 0.2); color: #b0b0e0; border: 1px solid rgba(100, 100, 180, 0.4); }
+.status-effect-badge.drunk { background: rgba(139, 69, 19, 0.2); color: #deb887; border: 1px solid rgba(139, 69, 19, 0.4); }
+.status-effect-badge.smoked { background: rgba(105, 105, 105, 0.2); color: #c0c0c0; border: 1px solid rgba(105, 105, 105, 0.4); }
+.status-effect-badge.blind { background: rgba(255, 255, 255, 0.1); color: #d3d3d3; border: 1px solid rgba(255, 255, 255, 0.2); }
+.status-effect-badge.stun { background: rgba(255, 215, 0, 0.2); color: #ffd700; border: 1px solid rgba(255, 215, 0, 0.4); }
+.status-effect-badge.deaf { background: rgba(85, 85, 85, 0.2); color: #a0a0a0; border: 1px solid rgba(85, 85, 85, 0.4); }
+.status-effect-badge.silenced { background: rgba(70, 130, 180, 0.2); color: #87ceeb; border: 1px solid rgba(70, 130, 180, 0.4); }
+.status-effect-badge.paralyzed { background: rgba(148, 0, 211, 0.2); color: #da70d6; border: 1px solid rgba(148, 0, 211, 0.4); }
+.status-effect-badge.hypnotized { background: rgba(138, 43, 226, 0.2); color: #d8bfd8; border: 1px solid rgba(138, 43, 226, 0.4); }
+.status-effect-badge.panic { background: rgba(255, 69, 0, 0.2); color: #ff7f50; border: 1px solid rgba(255, 69, 0, 0.4); }
+.status-effect-badge.terror { background: rgba(139, 0, 0, 0.2); color: #dc143c; border: 1px solid rgba(139, 0, 0, 0.4); }
+.status-effect-badge.fear { background: rgba(128, 0, 128, 0.2); color: #dda0dd; border: 1px solid rgba(128, 0, 128, 0.4); }
+
+.status-effect-duration {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 0.1rem 0.3rem;
+  border-radius: 3px;
+  font-size: 0.7rem;
+}
+
+.status-effect-remove {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 0.25rem;
+  opacity: 0.6;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.status-effect-remove:hover {
+  opacity: 1;
+}
+
+.fullscreen-no-effects {
+  color: var(--text-muted);
+  font-style: italic;
+  font-size: 0.85rem;
+}
+
+.fullscreen-add-effect {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.fullscreen-add-effect select {
+  flex: 1;
+  appearance: none;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border-medium);
+  color: var(--text-primary);
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.fullscreen-add-effect select:focus {
+  outline: none;
+  border-color: var(--accent-primary);
+}
+
+.fullscreen-add-effect button {
+  appearance: none;
+  border: 1px solid var(--accent-primary);
+  background: rgba(139, 92, 246, 0.15);
+  color: var(--accent-primary);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.fullscreen-add-effect button:hover {
+  background: rgba(139, 92, 246, 0.3);
+}
+
+.fullscreen-quick-settings {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+}
+
+.quick-setting-btn {
+  appearance: none;
+  border: 1px solid var(--border-medium);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-secondary);
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  font-family: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.quick-setting-btn:hover {
+  background: rgba(139, 92, 246, 0.15);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.quick-setting-btn.active {
+  background: rgba(139, 92, 246, 0.2);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.fullscreen-memo-section {
+  flex: 0 0 150px;
+  display: flex;
+  flex-direction: column;
+}
+
+.fullscreen-memo-label {
+  color: var(--accent-primary);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  margin-bottom: 0.25rem;
+}
+
+.fullscreen-memo-textarea {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.75rem;
+  color: var(--text-primary);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.9rem;
+  resize: none;
+}
+
+.fullscreen-memo-textarea:focus {
+  outline: none;
+  border-color: var(--accent-primary);
 }
 
 /* ==========================
@@ -2812,6 +3144,104 @@ h1, h2, h3, h4 {
   transform: translateX(-50%) translateY(0);
 }
 
+
+/* ==========================
+   ALPHA ADDITIONS
+========================== */
+.tok{display:inline-block;padding:0 .3em;margin:0 1px;border:1px solid var(--border-medium);border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.8em;color:var(--accent-secondary);background:rgba(139,92,246,.12);line-height:1.3}
+
+/* blessing / curse / turn row on player cards */
+.bc-row{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-top:.75rem;min-width:0}
+.bc-field{display:flex;align-items:center;gap:.25rem;flex:1 1 9rem;min-width:0;border:1px solid var(--border-medium);border-radius:var(--radius-sm);padding:.1rem .3rem;background:rgba(255,255,255,.03)}
+.bc-field.bless{border-color:rgba(255,215,0,.45)}
+.bc-field.bless>span{color:#ffd700}
+.bc-field.curse{border-color:rgba(220,20,60,.55)}
+.bc-field.curse>span{color:#DC143C}
+.bc-field input{flex:1;min-width:0;background:transparent;border:none;color:var(--text-primary);font-family:inherit;font-size:.85rem;padding:.15rem}
+.bc-field input:focus{outline:none}
+.bc-field button{appearance:none;border:none;background:transparent;cursor:pointer;font-size:.85rem;padding:0 .1rem;opacity:.7}
+.bc-field button:hover{opacity:1}
+
+/* game control bar additions */
+.turn-label{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.12em;color:var(--text-muted)}
+.next-turn-btn.end-game{border-color:rgba(239,68,68,.5);color:#f87171}
+.next-turn-btn.end-game:hover{background:rgba(239,68,68,.2)}
+
+/* card database overlay */
+.cdb-panel{width:min(1200px,96vw);height:90vh;background:var(--bg-card);border:1px solid var(--glass-border);border-radius:var(--radius-lg);display:flex;flex-direction:column;position:relative;box-shadow:var(--shadow-lg);padding:1rem;gap:.6rem}
+.cdb-close{position:absolute;top:.6rem;right:.6rem;appearance:none;border:1px solid var(--border-medium);background:transparent;color:var(--text-secondary);width:34px;height:34px;border-radius:50%;font-size:1.2rem;cursor:pointer}
+.cdb-close:hover{background:var(--accent-danger);color:#fff;border-color:var(--accent-danger)}
+.cdb-top{display:flex;flex-direction:column;gap:.5rem;padding-right:2.6rem}
+.cdb-top input{width:100%;background:rgba(0,0,0,.3);border:1px solid var(--border-medium);border-radius:var(--radius-sm);color:var(--text-primary);font-family:inherit;font-size:1rem;padding:.45rem .7rem}
+.cdb-top input:focus{outline:none;border-color:var(--accent-primary)}
+.cdb-chips{display:flex;flex-wrap:wrap;gap:.3rem}
+.cdb-chip{appearance:none;border:1px solid var(--border-medium);background:rgba(255,255,255,.03);color:var(--text-secondary);font-family:'JetBrains Mono',monospace;font-size:.7rem;padding:.2rem .5rem;border-radius:999px;cursor:pointer}
+.cdb-chip.on{background:var(--accent-primary);border-color:var(--accent-primary);color:#fff}
+.cdb-count{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--text-muted)}
+.cdb-main{flex:1;display:flex;gap:.75rem;min-height:0}
+#cdbGrid{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.5rem;align-content:start;padding-right:.25rem}
+.cdb-item{appearance:none;border:1px solid var(--border-subtle);background:rgba(255,255,255,.03);border-radius:var(--radius-sm);padding:.25rem;cursor:pointer;color:var(--text-secondary);font-family:inherit;font-size:.7rem;text-align:center;display:flex;flex-direction:column;gap:.2rem}
+.cdb-item:hover,.cdb-item.sel{border-color:var(--accent-primary);background:rgba(139,92,246,.12);color:var(--text-primary)}
+.cdb-item img{width:100%;aspect-ratio:5/7;object-fit:contain;border-radius:4px;background:rgba(0,0,0,.25)}
+.cdb-item.land img{aspect-ratio:7/5}
+#cdbDetail{flex:0 0 360px;overflow-y:auto;display:none;padding-right:.25rem}
+.cdb-panel.has-detail #cdbDetail{display:block}
+.cdb-big{width:100%;max-height:60vh;object-fit:contain;border-radius:var(--radius-md);cursor:pointer;background:rgba(0,0,0,.25)}
+#cdbDetail h3{margin:.5rem 0 .1rem;color:var(--accent-secondary)}
+.cdb-type{font-style:italic;opacity:.85}
+.cdb-stats{font-family:'JetBrains Mono',monospace;color:var(--accent-warning);margin:.25rem 0}
+.cdb-cost{margin:.25rem 0}
+.cdb-rules{margin:.5rem 0;line-height:1.5}
+.cdb-flavor{font-style:italic;opacity:.8;line-height:1.4}
+.cdb-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.75rem}
+.cdb-actions button,.cdb-backbtn{appearance:none;border:1px solid var(--accent-primary);background:rgba(139,92,246,.12);color:var(--accent-secondary);font-family:'JetBrains Mono',monospace;font-size:.75rem;font-weight:600;padding:.35rem .7rem;border-radius:var(--radius-sm);cursor:pointer}
+.cdb-actions button:hover,.cdb-backbtn:hover{background:var(--accent-primary);color:#fff}
+.cdb-backbtn{display:none;margin-bottom:.5rem}
+@media (max-width:760px){
+  .cdb-panel{height:94vh;padding:.6rem}
+  .cdb-panel.has-detail .cdb-top,.cdb-panel.has-detail #cdbGrid{display:none}
+  #cdbDetail{flex:1}
+  .cdb-backbtn{display:inline-block}
+}
+
+/* ==========================
+   TURN CONTROLS (main bar + Game Notes panel)
+========================== */
+#gameControlBar{gap:.5rem .75rem}
+.turn-name{max-width:12rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.next-turn-btn{min-height:2.25rem}
+.player-card.is-away{opacity:.6}
+
+#turnPanel{display:none;flex:0 0 auto;max-height:40%;overflow-y:auto;margin-bottom:.75rem;padding:.6rem .7rem;border:1px solid var(--border-medium);border-radius:var(--radius-md);background:rgba(255,255,255,.03)}
+#turnPanel.visible{display:block}
+.tp-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-bottom:.5rem}
+.tp-title{font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.12em;color:var(--text-muted)}
+.tp-pills{display:flex;flex-wrap:wrap;gap:.4rem}
+.tp-pill{display:inline-flex;align-items:stretch;min-width:0;max-width:100%;border:1px solid var(--border-medium);border-radius:var(--radius-sm);overflow:hidden;background:rgba(255,255,255,.04)}
+.tp-pill.active{border-color:#ffd700;background:rgba(255,215,0,.14);box-shadow:0 0 8px rgba(255,215,0,.25)}
+.tp-pill.away{border-style:dashed;opacity:.6}
+.tp-name,.tp-away{appearance:none;border:none;background:transparent;color:var(--text-primary);font-family:inherit;font-size:.95rem;cursor:pointer;padding:.4rem .6rem;min-height:2.25rem}
+.tp-name{min-width:0;max-width:11rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tp-name:disabled{cursor:default;color:var(--text-secondary)}
+.tp-pill.active .tp-name{color:#ffd700;font-weight:700}
+.tp-pill.away .tp-name{text-decoration:line-through}
+.tp-away{border-left:1px solid var(--border-subtle);min-width:2.25rem;padding:.4rem .5rem;color:var(--text-secondary)}
+.tp-name:not(:disabled):hover,.tp-away:hover{background:rgba(255,255,255,.1)}
+.tp-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
+.tp-btn{appearance:none;border:1px solid var(--border-medium);background:rgba(255,255,255,.06);color:var(--text-primary);font-family:'JetBrains Mono',monospace;font-size:.8rem;font-weight:600;padding:.4rem .8rem;min-height:2.25rem;border-radius:var(--radius-sm);cursor:pointer;transition:all .2s ease}
+.tp-btn:hover{background:rgba(255,255,255,.14)}
+.tp-btn.gold{border-color:rgba(255,215,0,.5);color:#ffd700;background:rgba(255,215,0,.1)}
+.tp-btn.danger{border-color:rgba(239,68,68,.5);color:#f87171;background:rgba(239,68,68,.08)}
+.tp-hint{margin-top:.5rem;font-size:.75rem;color:var(--text-muted);line-height:1.35}
+
+/* Game Notes overlay: keep the title row from colliding and leave room on phones */
+.notepad-title-row{flex-wrap:wrap;gap:.5rem;row-gap:.25rem}
+@media (max-width:30rem){
+  .notepad-overlay{padding:.75rem}
+  .notepad-content{width:100%;height:92vh;max-height:92vh}
+  .notepad-textarea{min-height:7rem}
+  .tp-name{max-width:8.5rem}
+}
 </style>
 <body>
 <div class="app-container">
@@ -2819,6 +3249,7 @@ h1, h2, h3, h4 {
   <header class="header">
     <div class="header-left">
       <button class="host-btn" onclick="resetAll()">RESET</button>
+      <button class="villain-btn" onclick="openCardDb()" title="Card database">CARDS</button>
     </div>
     <div class="header-center">
       <!-- VILLAIN CARD BUTTON -->
@@ -2949,6 +3380,7 @@ h1, h2, h3, h4 {
         <button class="session-btn" id="hostSessionBtn" onclick="startHostSession()">HOST SESSION</button>
       </div>
     </div>
+    <div id="turnPanel"></div>
     <textarea class="notepad-textarea" id="notepadText" placeholder="Write your notes here..." oninput="saveNotepad()"></textarea>
   </div>
 </div>
@@ -2957,6 +3389,11 @@ h1, h2, h3, h4 {
 <div class="notepad-overlay" id="playerNotepadOverlay" onclick="closePlayerNotepadOnOverlay(event)">
   <div class="notepad-content">
     <button class="notepad-close" onclick="closePlayerNotepad()">&times;</button>
+    <button class="notepad-fullscreen-btn" onclick="toggleFullscreenNotepad()" title="Fullscreen View">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/>
+      </svg>
+    </button>
     <h2 class="notepad-title" id="playerNotepadTitle">
       <svg class="notepad-title-icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg">
         <svg viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg">
@@ -3003,6 +3440,90 @@ h1, h2, h3, h4 {
     <div class="player-notepad-server" id="playerNotepadServer"></div>
     <div class="player-notepad-memo-label">-----memo-----</div>
     <textarea class="notepad-textarea" id="playerNotepadText" placeholder="Write player notes here..." oninput="savePlayerNotepad()"></textarea>
+  </div>
+</div>
+
+<!-- Fullscreen Notepad Overlay -->
+<div class="fullscreen-notepad-overlay" id="fullscreenNotepadOverlay">
+  <div class="fullscreen-header">
+    <div class="fullscreen-title">
+      <svg viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg">
+        <path d="M879.3 794.4H144.7c-17.7 0-32.1-14.4-32.1-32.1V261.6c0-17.7 14.4-32.1 32.1-32.1h734.5c17.7 0 32.1 14.4 32.1 32.1v500.7c0 17.8-14.3 32.1-32 32.1z" fill="#a05a40"/>
+        <path d="M879.3 799.9H144.7c-20.7 0-37.6-16.8-37.6-37.6V261.6c0-20.7 16.8-37.6 37.6-37.6h734.5c20.7 0 37.6 16.8 37.6 37.6v500.7c0 20.8-16.8 37.6-37.5 37.6zM144.7 235.1c-14.6 0-26.6 11.9-26.6 26.6v500.7c0 14.6 11.9 26.6 26.6 26.6h734.5c14.6 0 26.6-11.9 26.6-26.6V261.6c0-14.6-11.9-26.6-26.6-26.6H144.7z" fill="#333236"/>
+        <path d="M830.4 554.8l29.9-10.2c7.7-2.6 12.9-9.8 12.9-17.9V394.1c0-8.1-5.2-15.3-12.9-17.9L830.4 366v188.8z" fill="#FFD632"/>
+        <path d="M830.4 652.2l29.9-10.2c7.7-2.6 12.9-9.8 12.9-17.9V491.6c0-8.1-5.2-15.3-12.9-17.9l-29.9-10.2v188.7z" fill="#D8A128"/>
+        <path d="M830.4 719.7l29.9-10.2c7.7-2.6 12.9-9.8 12.9-17.9V589c0-8.1-5.2-15.3-12.9-17.9l-29.9-10.2v158.8z" fill="#FFD632"/>
+        <path d="M203.1 450.6l-38.7-13.8c-9.4-3.3-15.7-12.2-15.7-22.2v-95c0-9.8 8-17.8 17.8-17.8h36.6v148.8z" fill="#FFD632"/>
+        <path d="M501.3 282.4H199.8c-8.9 0-16.1 7.2-16.1 16.1v426.9c0 8.9 7.2 16.1 16.1 16.1h301.5V282.4z" fill="#D5D9CF"/>
+        <path d="M824.2 282.4H522.7v459.1h301.5c8.9 0 16.1-7.2 16.1-16.1V298.5c0-8.9-7.2-16.1-16.1-16.1z" fill="#D5D9CF"/>
+        <path d="M373.7 230.1h28.9v562.8h-28.9z" fill="#FFD632"/>
+      </svg>
+      <span id="fullscreenNotepadTitle">Player Fullscreen View</span>
+    </div>
+    <div class="fullscreen-buttons">
+      <button class="fullscreen-btn" onclick="closeFullscreenNotepad()" title="Exit Fullscreen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <div class="fullscreen-body">
+    <div class="fullscreen-srvr" id="fullscreenNotepadSrvr"></div>
+    <div class="fullscreen-status-section">
+      <div class="fullscreen-status-header">
+        <div class="fullscreen-status-title">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 8v4l2 2"/>
+          </svg>
+          Status Effects
+        </div>
+      </div>
+      <div class="fullscreen-status-list" id="fullscreenStatusList">
+        <span class="fullscreen-no-effects">No active effects</span>
+      </div>
+      <div class="fullscreen-add-effect">
+        <select id="fullscreenEffectSelect">
+          <option value="">Select effect to apply...</option>
+          <option value="Buff">Buff</option>
+          <option value="Debuff">Debuff</option>
+          <option value="Elixir">Elixir</option>
+          <option value="Enchant">Enchant</option>
+          <option value="Spell">Spell</option>
+          <option value="Item">Item</option>
+          <option value="Burn">Burn</option>
+          <option value="On-Fire">On-Fire</option>
+          <option value="Bleed">Bleed</option>
+          <option value="Poison">Poison</option>
+          <option value="Toxic">Toxic</option>
+          <option value="Feeble">Feeble</option>
+          <option value="Drowzy">Drowzy</option>
+          <option value="Drunk">Drunk</option>
+          <option value="Smoked">Smoked</option>
+          <option value="Blind">Blind</option>
+          <option value="Stun">Stun</option>
+          <option value="Deaf">Deaf</option>
+          <option value="Silenced">Silenced</option>
+          <option value="Paralyzed">Paralyzed</option>
+          <option value="Hypnotized">Hypnotized</option>
+          <option value="Panic">Panic</option>
+          <option value="Terror">Terror</option>
+          <option value="Fear">Fear</option>
+        </select>
+        <button onclick="addEffectFromFullscreen()">Apply</button>
+      </div>
+    </div>
+    <div class="fullscreen-quick-settings">
+      <button class="quick-setting-btn" onclick="clearAllPlayerEffects()">Clear All Effects</button>
+      <button class="quick-setting-btn" onclick="decrementAllPlayerEffects()">End Turn (-1 Duration)</button>
+      <button class="quick-setting-btn" onclick="healPlayerFull()">Heal (Full)</button>
+      <button class="quick-setting-btn" onclick="damagePlayerFull()">Damage (Full)</button>
+    </div>
+    <div class="fullscreen-memo-section">
+      <div class="fullscreen-memo-label">-----memo-----</div>
+      <textarea class="fullscreen-memo-textarea" id="fullscreenNotepadMemo" placeholder="Write player notes here..." oninput="saveFullscreenMemo()"></textarea>
+    </div>
   </div>
 </div>
 
@@ -3172,7 +3693,7 @@ function renderPlayers() {
   
   gameState.players.forEach((player, index) => {
     const card = document.createElement('div');
-    card.className = 'player-card';
+    card.className = 'player-card' + (player.away ? ' is-away' : '');
     card.dataset.playerIndex = index;
     const isReady = player._ready === true;
     card.innerHTML = `
@@ -3289,17 +3810,21 @@ function renderPlayers() {
             </label>
             <label class="status-checkbox">
               <input type="checkbox" ${player.blessed ? 'checked' : ''} 
-                onchange="updatePlayer(${index}, 'blessed', this.checked)">
+                onchange="toggleBlessCurse(${index}, 'blessed', this.checked)">
               Blessed
             </label>
             <label class="status-checkbox">
               <input type="checkbox" ${player.curse ? 'checked' : ''} 
-                onchange="updatePlayer(${index}, 'curse', this.checked)">
+                onchange="toggleBlessCurse(${index}, 'curse', this.checked)">
               Curse
             </label>
           </div>
         </div>
       </div>
+      ${(player.blessed || player.curse) ? `<div class="bc-row">
+        ${player.blessed ? `<label class="bc-field bless" title="Blessing: type a name to override"><span>✦</span><input type="text" list="blessingList" value="${escAttr(player.blessingName || '')}" placeholder="Blessing…" onfocus="this.select()" onchange="setBlessCurseName(${index}, 'blessing', this.value)"><button type="button" onclick="showCardByName(this.parentNode.querySelector('input').value)" title="View card">🔍</button><button type="button" onclick="rerollBlessCurse(${index}, 'blessing')" title="Random blessing">🎲</button></label>` : ''}
+        ${player.curse ? `<label class="bc-field curse" title="Curse: type a name to override"><span>☠</span><input type="text" list="curseList" value="${escAttr(player.curseName || '')}" placeholder="Curse…" onfocus="this.select()" onchange="setBlessCurseName(${index}, 'curse', this.value)"><button type="button" onclick="showCardByName(this.parentNode.querySelector('input').value)" title="View card">🔍</button><button type="button" onclick="rerollBlessCurse(${index}, 'curse')" title="Random curse">🎲</button></label>` : ''}
+      </div>` : ''}
       <div class="stats-section">
         <div class="stat-row">
           <span class="stat-label ${player.madness > 0 ? 'madness-clickable' : ''}" 
@@ -3507,6 +4032,137 @@ function updatePlayer(index, field, value) {
   }
 }
 
+// ========================================
+// STATUS EFFECTS - DURATION MANAGEMENT
+// ========================================
+const STATUS_EFFECTS_CATALOG_HOST = {
+  'Buff': { type: 'buff', description: 'Buff Effect' },
+  'Debuff': { type: 'debuff', description: 'Debuff Effect' },
+  'Elixir': { type: 'elixir', description: 'Elixir Effect' },
+  'Enchant': { type: 'enchant', description: 'Enchant Effect' },
+  'Spell': { type: 'spell', description: 'Spell Effect' },
+  'Item': { type: 'item', description: 'Item Effect' },
+  'Burn': { type: 'burn', description: 'Burn Effect' },
+  'On-Fire': { type: 'on-fire', description: 'On Fire Effect' },
+  'Bleed': { type: 'bleed', description: 'Bleed Effect' },
+  'Poison': { type: 'poison', description: 'Poison Effect' },
+  'Toxic': { type: 'toxic', description: 'Toxic Effect' },
+  'Feeble': { type: 'feeble', description: 'Feeble Effect' },
+  'Drowzy': { type: 'drowzy', description: 'Drowzy Effect' },
+  'Drunk': { type: 'drunk', description: 'Drunk Effect' },
+  'Smoked': { type: 'smoked', description: 'Smoked Effect' },
+  'Blind': { type: 'blind', description: 'Blind Effect' },
+  'Stun': { type: 'stun', description: 'Stun Effect' },
+  'Deaf': { type: 'deaf', description: 'Deaf Effect' },
+  'Silenced': { type: 'silenced', description: 'Silenced Effect' },
+  'Paralyzed': { type: 'paralyzed', description: 'Paralyzed Effect' },
+  'Hypnotized': { type: 'hypnotized', description: 'Hypnotized Effect' },
+  'Panic': { type: 'panic', description: 'Panic Effect' },
+  'Terror': { type: 'terror', description: 'Terror Effect' },
+  'Fear': { type: 'fear', description: 'Fear Effect' }
+};
+
+const DEFAULT_EFFECT_DURATION_HOST = 5;
+
+function addStatusEffectToPlayer(playerIndex, effectName) {
+  if (!STATUS_EFFECTS_CATALOG_HOST[effectName]) {
+    console.warn('Unknown status effect:', effectName);
+    return;
+  }
+
+  const player = gameState.players[playerIndex];
+  if (!player) return;
+
+  if (!player.statusEffects) {
+    player.statusEffects = [];
+  }
+
+  const effectData = STATUS_EFFECTS_CATALOG_HOST[effectName];
+  const newEffect = {
+    id: Date.now() + Math.random(),
+    name: effectName,
+    type: effectData.type,
+    duration: DEFAULT_EFFECT_DURATION_HOST,
+    description: effectData.description,
+    appliedAt: new Date().toISOString()
+  };
+
+  player.statusEffects.push(newEffect);
+  saveState();
+
+  // Sync to Firebase if in session
+  if (activeSessionCode) {
+    const slot = `player${playerIndex}`;
+    db.ref(`sessions/${activeSessionCode}/players/${slot}`).update({
+      statusEffects: player.statusEffects
+    });
+  }
+
+  appendNotepadLog(`Added ${effectName} to ${player.name || 'Player ' + (playerIndex + 1)}`);
+}
+
+function removeStatusEffectFromPlayer(playerIndex, effectId) {
+  const player = gameState.players[playerIndex];
+  if (!player || !player.statusEffects) return;
+
+  player.statusEffects = player.statusEffects.filter(e => e.id !== effectId);
+  saveState();
+
+  if (activeSessionCode) {
+    const slot = `player${playerIndex}`;
+    db.ref(`sessions/${activeSessionCode}/players/${slot}`).update({
+      statusEffects: player.statusEffects
+    });
+  }
+}
+
+// Call this when turns progress - decrements all effects on all players by 1
+function decrementAllPlayerEffects() {
+  if (gameState.players.length === 0) return;
+
+  gameState.players.forEach((player, index) => {
+    if (player.statusEffects && player.statusEffects.length > 0) {
+      player.statusEffects = player.statusEffects
+        .map(effect => {
+          effect.duration = Math.max(0, effect.duration - 1);
+          return effect;
+        })
+        .filter(effect => effect.duration > 0);
+
+      // Sync to Firebase
+      if (activeSessionCode) {
+        const slot = `player${index}`;
+        db.ref(`sessions/${activeSessionCode}/players/${slot}`).update({
+          statusEffects: player.statusEffects
+        });
+      }
+    }
+  });
+
+  saveState();
+}
+
+// Increment durations (for effects that extend duration)
+function incrementAllPlayerEffects(amount = 1) {
+  gameState.players.forEach((player, index) => {
+    if (player.statusEffects && player.statusEffects.length > 0) {
+      player.statusEffects = player.statusEffects.map(effect => {
+        effect.duration += amount;
+        return effect;
+      });
+
+      if (activeSessionCode) {
+        const slot = `player${index}`;
+        db.ref(`sessions/${activeSessionCode}/players/${slot}`).update({
+          statusEffects: player.statusEffects
+        });
+      }
+    }
+  });
+
+  saveState();
+}
+
 const STAT_MAX = {
   madness: 50,
   life: 50,
@@ -3561,6 +4217,12 @@ function updateStat(index, stat, delta) {
   if (stat === 'soul' && activeSessionCode) {
     const slot = `player${index}`;
     db.ref(`sessions/${activeSessionCode}/players/${slot}/soul`).set(player.soul);
+  }
+
+  // Sync madness to player page (for Madness Magic spell casting)
+  if (stat === 'madness' && activeSessionCode) {
+    const slot = `player${index}`;
+    db.ref(`sessions/${activeSessionCode}/players/${slot}/madness`).set(player.madness);
   }
 
   renderPlayers();
@@ -4093,7 +4755,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!villain) return;
     
     // Use relative path for local compatibility
-    villainCardImage.src = `cards/fronts/${villain.card}`;
+    showVillainCardImage(villain, name);
     villainCardOverlay.classList.remove('hidden');
   });
   
@@ -5057,6 +5719,7 @@ function handleEnemyNameKeydown(event, enemyId, currentName) {
       enemy.power = dbEntry.defaultPower;
       enemy.flavourText = dbEntry.flavour;
       enemy.effectText = dbEntry.effect;
+      enemy.cardImage = enemyCardImage(dbEntry.name, dbEntry) || '';
     } else {
       // Keep the typed name if no match
       enemy.name = inputValue;
@@ -5150,10 +5813,8 @@ function selectEnemySuggestion(enemyId, encodedName) {
     enemy.flavourText = dbEntry.flavour;
     enemy.effectText = dbEntry.effect;
     
-    // Auto-populate card image from webpMapping
-    if (webpMapping[name]) {
-      enemy.cardImage = `cards/fronts/${webpMapping[name]}.webp`;
-    }
+    // Card image from the card database (falls back to the old webpMapping)
+    enemy.cardImage = enemyCardImage(name, dbEntry) || enemy.cardImage;
   }
   
   hideEnemySuggestions(enemyId);
@@ -5378,7 +6039,7 @@ function escapeHtml(text) {
    USAGE: {shortcut} in enemy effect text becomes icon image
    Example: {armour} becomes armor icon image
 */
-function convertTextToRichText(text) {
+function convertTextToRichTextBase(text) {
   if (!text) return '';
   
   const iconMappings = {
@@ -5451,8 +6112,8 @@ function flipEnemyCard(enemyId, content) {
       enemy.flippedContent = content;
       
       // Auto-populate card image from webpMapping if not already set
-      if (content === 'card' && !enemy.cardImage && webpMapping[enemy.name]) {
-        enemy.cardImage = `cards/fronts/${webpMapping[enemy.name]}.webp`;
+      if (content === 'card' && !enemy.cardImage) {
+        enemy.cardImage = enemyCardImage(enemy.name) || '';
       }
     }
     renderEnemies();
@@ -5751,6 +6412,151 @@ function savePlayerNotepad() {
 }
 
 // ==========================
+// FULLSCREEN NOTEPAD
+// ==========================
+function toggleFullscreenNotepad() {
+  if (currentPlayerIndex < 0 || !gameState.players[currentPlayerIndex]) return;
+
+  const player = gameState.players[currentPlayerIndex];
+
+  // Update title
+  document.getElementById('fullscreenNotepadTitle').textContent = `${player.name || 'Player ' + (currentPlayerIndex + 1)} - Fullscreen`;
+
+  // Update srvr display
+  const notes = buildPlayerNotes(currentPlayerIndex);
+  document.getElementById('fullscreenNotepadSrvr').textContent = notes.server;
+
+  // Update memo
+  document.getElementById('fullscreenNotepadMemo').value = (notes.memo.startsWith('\n') ? '' : '\n') + notes.memo;
+
+  // Update status effects list
+  updateFullscreenStatusList();
+
+  // Show overlay
+  document.getElementById('fullscreenNotepadOverlay').classList.add('visible');
+}
+
+function closeFullscreenNotepad() {
+  document.getElementById('fullscreenNotepadOverlay').classList.remove('visible');
+  // Sync memo back to regular notepad
+  if (currentPlayerIndex >= 0) {
+    const memoBody = document.getElementById('fullscreenNotepadMemo').value;
+    document.getElementById('playerNotepadText').value = memoBody;
+    savePlayerNotepad();
+  }
+}
+
+function updateFullscreenStatusList() {
+  if (currentPlayerIndex < 0 || !gameState.players[currentPlayerIndex]) return;
+
+  const player = gameState.players[currentPlayerIndex];
+  const effects = player.statusEffects || [];
+  const container = document.getElementById('fullscreenStatusList');
+
+  if (effects.length === 0) {
+    container.innerHTML = '<span class="fullscreen-no-effects">No active effects</span>';
+    return;
+  }
+
+  container.innerHTML = effects.map((effect, index) => `
+    <span class="status-effect-badge ${effect.type}">
+      ${effect.name}
+      <span class="status-effect-duration">${effect.duration}</span>
+      <button class="status-effect-remove" onclick="removeEffectFromFullscreen(${index})">&times;</button>
+    </span>
+  `).join('');
+}
+
+function addEffectFromFullscreen() {
+  const select = document.getElementById('fullscreenEffectSelect');
+  const effectName = select.value;
+  if (!effectName || currentPlayerIndex < 0) return;
+
+  addStatusEffectToPlayer(currentPlayerIndex, effectName);
+  select.value = '';
+  updateFullscreenStatusList();
+  saveState();
+
+  // Also sync to regular notepad
+  const notes = buildPlayerNotes(currentPlayerIndex);
+  document.getElementById('playerNotepadServer').textContent = notes.server;
+}
+
+function removeEffectFromFullscreen(index) {
+  if (currentPlayerIndex < 0 || !gameState.players[currentPlayerIndex]) return;
+
+  const player = gameState.players[currentPlayerIndex];
+  if (!player.statusEffects || !player.statusEffects[index]) return;
+
+  player.statusEffects.splice(index, 1);
+  updateFullscreenStatusList();
+  saveState();
+
+  // Also sync to regular notepad
+  const notes = buildPlayerNotes(currentPlayerIndex);
+  document.getElementById('playerNotepadServer').textContent = notes.server;
+}
+
+function clearAllPlayerEffects() {
+  if (currentPlayerIndex < 0 || !gameState.players[currentPlayerIndex]) return;
+
+  gameState.players[currentPlayerIndex].statusEffects = [];
+  updateFullscreenStatusList();
+  saveState();
+
+  // Also sync to regular notepad
+  const notes = buildPlayerNotes(currentPlayerIndex);
+  document.getElementById('playerNotepadServer').textContent = notes.server;
+}
+
+function decrementAllPlayerEffects() {
+  if (currentPlayerIndex < 0 || !gameState.players[currentPlayerIndex]) return;
+
+  const player = gameState.players[currentPlayerIndex];
+  if (!player.statusEffects) return;
+
+  // Decrement all effects and remove expired ones
+  player.statusEffects = player.statusEffects.filter(effect => {
+    effect.duration -= 1;
+    return effect.duration > 0;
+  });
+
+  updateFullscreenStatusList();
+  saveState();
+
+  // Also sync to regular notepad
+  const notes = buildPlayerNotes(currentPlayerIndex);
+  document.getElementById('playerNotepadServer').textContent = notes.server;
+}
+
+function healPlayerFull() {
+  if (currentPlayerIndex < 0 || !gameState.players[currentPlayerIndex]) return;
+
+  const player = gameState.players[currentPlayerIndex];
+  player.health = player.maxHealth;
+  player.deaths = 0;
+  renderPlayers();
+  saveState();
+}
+
+function damagePlayerFull() {
+  if (currentPlayerIndex < 0 || !gameState.players[currentPlayerIndex]) return;
+
+  const player = gameState.players[currentPlayerIndex];
+  player.health = 1;
+  renderPlayers();
+  saveState();
+}
+
+function saveFullscreenMemo() {
+  if (currentPlayerIndex < 0 || !gameState.players[currentPlayerIndex]) return;
+
+  const memoBody = document.getElementById('fullscreenNotepadMemo').value;
+  gameState.players[currentPlayerIndex].memoBody = memoBody;
+  saveState();
+}
+
+// ==========================
 // STATE PERSISTENCE
 // ==========================
 function saveState() {
@@ -5835,10 +6641,6 @@ function resetAll() {
   if (confirm('Are you sure you want to reset all game state? This cannot be undone.')) {
     localStorage.removeItem('hostTrackerState');
     localStorage.removeItem('hostSessionCode');
-    localStorage.removeItem('hostWalkerCycle');
-    localStorage.removeItem('hostWalkerSlot');
-    walkerCycle = 1;
-    walkerSlot  = 0;
 
     if (activeSessionCode) {
       db.ref(`sessions/${activeSessionCode}`).remove();
@@ -5888,6 +6690,7 @@ function resetAll() {
       .forEach(c => c.classList.remove('active-turn'));
     const bar = document.getElementById('gameControlBar');
     if (bar) { bar.classList.remove('visible'); bar.innerHTML = ''; }
+    renderTurnPanel();
     
     // Re-evaluate villain button state
     villainChanged();
@@ -5913,24 +6716,6 @@ const firebaseConfig = {
 
 firebase.initializeApp(firebaseConfig);
 const db = firebase.database();
-
-// ==========================
-// WALKER DATA TRACKING
-// ==========================
-// These are updated whenever walker.html pushes state to the session
-let walkerCycle = parseInt(localStorage.getItem('hostWalkerCycle') || '1', 10);
-let walkerSlot  = parseInt(localStorage.getItem('hostWalkerSlot')  || '0', 10);
-
-function startListeningForWalkerData(code) {
-  db.ref(`sessions/${code}/walkerData`).on('value', snap => {
-    if (!snap.exists()) return;
-    const d = snap.val();
-    if (d.cycle !== undefined) { walkerCycle = d.cycle; localStorage.setItem('hostWalkerCycle', d.cycle); }
-    if (d.slot  !== undefined) { walkerSlot  = d.slot;  localStorage.setItem('hostWalkerSlot',  d.slot);  }
-    // Refresh bar so CONTINUE/NEXT PLAYER label stays in sync with walker slot
-    updateGameControlBar();
-  });
-}
 
 // ==========================
 // SESSION SYSTEM
@@ -5978,7 +6763,7 @@ async function restoreHostSession() {
     showSessionCode(savedCode);
     listenForPlayerJoins(savedCode);
     listenForPlayerStatUpdates(savedCode);
-    startListeningForWalkerData(savedCode);
+    listenForTurnRequests(savedCode);
     startListeningForReadyState(savedCode);
     restoreGameState(session);
 
@@ -6048,24 +6833,10 @@ async function endSession() {
   currentTurnIndex = 0;
   const bar = document.getElementById('gameControlBar');
   if (bar) { bar.classList.remove('visible'); bar.innerHTML = ''; }
+  renderTurnPanel();
 
-  // Save code before clearing
-  const codeToClear = activeSessionCode;
   activeSessionCode = null;
   localStorage.removeItem('hostSessionCode');
-  localStorage.removeItem('hostWalkerCycle');
-  localStorage.removeItem('hostWalkerSlot');
-  // Clear walkerData from Firebase on reset
-  if (codeToClear) {
-    db.ref(`sessions/${codeToClear}/walkerData`).set({
-      cycle: 1, slot: 0, isNight: false, nightStep: 0, phaseMode: null
-    });
-    db.ref(`sessions/${codeToClear}/game`).update({
-      active: false, currentTurnIndex: 0, currentTurn: null
-    });
-  }
-  walkerCycle = 1;
-  walkerSlot  = 0;
 
   const endSlot = document.getElementById('endSessionSlot');
   if (endSlot) endSlot.innerHTML = '';
@@ -6093,9 +6864,7 @@ async function startHostSession() {
     await db.ref(`sessions/${code}`).set({
       createdAt: Date.now(),
       expiresAt: Date.now() + SESSION_TTL_MS,
-      gameState: JSON.parse(JSON.stringify(gameState)),
-      walkerData: { cycle: 1, slot: 0, isNight: false, nightStep: 0, phaseMode: null },
-      walkerConnected: false
+      gameState: JSON.parse(JSON.stringify(gameState))
     });
 
     // Show the code in place of the button
@@ -6108,8 +6877,8 @@ async function startHostSession() {
     listenForPlayerJoins(code);
     // Start listening for player stat updates
     listenForPlayerStatUpdates(code);
-    // Start listening for walker state updates
-    startListeningForWalkerData(code);
+    // Start listening for players asking to end their turn
+    listenForTurnRequests(code);
     // Start listening for player ready states
     startListeningForReadyState(code);
 
@@ -6203,9 +6972,6 @@ function showAllReadyPrompt(code) {
   prompt.innerHTML = `
     <div style="font-size:1.4rem;font-weight:700;margin-bottom:0.75rem;color:#ffd700;">✦ All players are ready!</div>
     <div style="margin-bottom:1.5rem;color:#aaa;font-size:0.95rem;">Start the game?</div>
-    <div id="allReadyWalkerWarn" style="display:none;color:#ff8080;font-size:0.85rem;margin-bottom:1rem;">
-      ⚠ No Walker session connected. Connect Walker first.
-    </div>
     <div style="display:flex;gap:1rem;justify-content:center;">
       <button id="allReadyYes" style="padding:0.6rem 2rem;background:#ffd700;color:#1a1a00;
         border:none;border-radius:8px;font-weight:700;font-size:1rem;cursor:pointer;">YES</button>
@@ -6216,14 +6982,10 @@ function showAllReadyPrompt(code) {
   document.body.appendChild(prompt);
 
   document.getElementById('allReadyYes').addEventListener('click', async () => {
-    const snap = await db.ref(`sessions/${code}/walkerConnected`).get();
-    if (!snap.exists() || snap.val() !== true) {
-      document.getElementById('allReadyWalkerWarn').style.display = 'block';
-      return;
-    }
     prompt.remove();
     readyCheckActive = false;
     db.ref(`sessions/${code}/gameStarted`).set(true);
+    if (!gameActive) startGame();
   });
 
   document.getElementById('allReadyNo').addEventListener('click', async () => {
@@ -6247,20 +7009,52 @@ let turnOrder = [];       // array of slot keys e.g. ['player0','player1','playe
 let currentTurnIndex = 0;
 let turnListener = null;
 
-// Called from renderPlayers — show/hide the game control bar
+let turnSeq = 0;          // increments on every turn change so clients can detect repeats
+
+function activeTurnSlot() {
+  return (gameActive && turnOrder.length) ? turnOrder[currentTurnIndex] : null;
+}
+
+function slotIndexOf(slotKey) { return parseInt(String(slotKey).replace('player', ''), 10); }
+
+function playerNameForSlot(slotKey) {
+  const p = gameState.players[slotIndexOf(slotKey)];
+  return (p && p.name && p.name.trim()) ? p.name : slotKey;
+}
+
+function buildTurnOrderFromPlayers() {
+  return gameState.players
+    .map((p, i) => ({ name: p.name, slotKey: `player${i}` }))
+    .filter(p => p.name && p.name.trim())
+    .map(p => p.slotKey);
+}
+
+// "Away" players are skipped by NEXT until the host marks them back
+function isAway(slotKey) {
+  const p = gameState.players[slotIndexOf(slotKey)];
+  return !!(p && p.away);
+}
+function awayMap() {
+  const m = {};
+  buildTurnOrderFromPlayers().forEach(k => { if (isAway(k)) m[k] = true; });
+  return m;
+}
+
 function updateGameControlBar() {
+  renderControlBar();
+  renderTurnPanel();
+}
+
+// Slim bar on the main page: just whose turn it is + NEXT, and a ⋯ button for the rest
+function renderControlBar() {
   const bar = document.getElementById('gameControlBar');
   if (!bar || !activeSessionCode) return;
 
-  const joined = gameState.players
-    .map((p, i) => ({ ...p, slotKey: `player${i}` }))
-    .filter(p => p.name && p.name.trim());
-
+  const joined = buildTurnOrderFromPlayers();
   if (joined.length === 0) {
     bar.classList.remove('visible');
     return;
   }
-
   bar.classList.add('visible');
 
   if (!gameActive) {
@@ -6270,92 +7064,188 @@ function updateGameControlBar() {
         ${joined.length} player${joined.length !== 1 ? 's' : ''} connected
       </span>
     `;
-  } else {
-    const currentSlot = turnOrder[currentTurnIndex];
-    const currentPlayer = gameState.players[parseInt(currentSlot.replace('player', ''), 10)];
-    const name = currentPlayer?.name || currentSlot;
-
-    // At Dawn (walkerSlot === 0) the host manages all players — show CONTINUE instead
-    const isDawn = walkerSlot === 0;
-
-    bar.innerHTML = isDawn
-      ? `<button class="next-turn-btn" onclick="advanceTurn()">CONTINUE ›</button>`
-      : `
-          <span class="turn-name">${name}</span>
-          <button class="next-turn-btn" onclick="advanceTurn()">NEXT PLAYER ›</button>
-        `;
-
-    // Highlight active player card (not relevant at Dawn but harmless)
-    document.querySelectorAll('.player-card').forEach((card, i) => {
-      const slotKey = `player${i}`;
-      card.classList.toggle('active-turn', !isDawn && slotKey === currentSlot);
-    });
+    document.querySelectorAll('.player-card.active-turn').forEach(c => c.classList.remove('active-turn'));
+    return;
   }
+
+  // Drop slots that no longer have a named player; keep the index valid
+  turnOrder = turnOrder.filter(k => joined.includes(k));
+  if (turnOrder.length === 0) turnOrder = joined.slice();
+  if (currentTurnIndex >= turnOrder.length) currentTurnIndex = 0;
+
+  const currentSlot = turnOrder[currentTurnIndex];
+  bar.innerHTML = `
+    <span class="turn-label">TURN</span>
+    <span class="turn-name">${escapeHtml(playerNameForSlot(currentSlot))}</span>
+    <button class="next-turn-btn" onclick="advanceTurn()">NEXT ›</button>
+    <button class="next-turn-btn" onclick="openTurnMenu()" title="Skip, give the turn to someone, mark away" aria-label="Turn menu">⋯</button>
+  `;
+
+  document.querySelectorAll('.player-card').forEach((card, i) => {
+    card.classList.toggle('active-turn', `player${i}` === currentSlot);
+  });
+}
+
+// Full turn controls live inside the Game Notes overlay
+function renderTurnPanel() {
+  const el = document.getElementById('turnPanel');
+  if (!el) return;
+  const joined = buildTurnOrderFromPlayers();
+  if (!activeSessionCode || joined.length === 0) {
+    el.classList.remove('visible');
+    el.innerHTML = '';
+    return;
+  }
+  el.classList.add('visible');
+  const order = gameActive ? turnOrder : joined;
+  const cur = activeTurnSlot();
+  const pills = order.map(k => {
+    const away = isAway(k);
+    return `<div class="tp-pill ${k === cur ? 'active' : ''} ${away ? 'away' : ''}">
+      <button class="tp-name" ${gameActive ? `onclick="setTurnBySlot('${k}')"` : 'disabled'}
+        title="${gameActive ? 'Give this player the turn' : 'Start the game first'}">${escapeHtml(playerNameForSlot(k))}</button>
+      <button class="tp-away" onclick="toggleAway('${k}')"
+        title="${away ? 'Mark as back' : 'Mark as away (skipped)'}" aria-label="${away ? 'Mark back' : 'Mark away'}">${away ? '▶' : '⏸'}</button>
+    </div>`;
+  }).join('');
+
+  el.innerHTML = `
+    <div class="tp-head">
+      <span class="tp-title">TURN ORDER</span>
+      ${gameActive
+        ? `<button class="tp-btn danger" onclick="endGame()">END GAME</button>`
+        : `<button class="tp-btn gold" onclick="startGame()">▶ START GAME</button>`}
+    </div>
+    <div class="tp-pills">${pills}</div>
+    ${gameActive ? `<div class="tp-actions">
+      <button class="tp-btn" onclick="advanceTurn()">NEXT ›</button>
+      <button class="tp-btn" onclick="skipTurn()">SKIP ⏭</button>
+    </div>` : ''}
+    <div class="tp-hint">Tap a name to give them the turn. ⏸ marks a player away; they're skipped until you press ▶.</div>
+  `;
+}
+
+function openTurnMenu() {
+  document.getElementById('notepadOverlay').classList.add('visible');
+  renderTurnPanel();
+  const el = document.getElementById('turnPanel');
+  if (el) el.scrollIntoView({ block: 'nearest' });
+}
+
+// Write the current turn to Firebase. Players listen to sessions/{code}/game
+async function pushTurn(type, fromSlot) {
+  if (!activeSessionCode) return;
+  const slot = turnOrder[currentTurnIndex];
+  turnSeq += 1;
+  await db.ref(`sessions/${activeSessionCode}/game`).update({
+    active: true,
+    turnOrder,
+    currentTurnIndex,
+    currentTurn: slot,
+    turnSeq,
+    away: awayMap(),
+    lastAction: { type, from: fromSlot || null, slot, ts: Date.now() }
+  });
+  updateGameControlBar();
+  renderPlayers();
+}
+
+async function pushAway() {
+  if (!activeSessionCode) return;
+  await db.ref(`sessions/${activeSessionCode}/game`).update({ away: awayMap() });
 }
 
 async function startGame() {
   if (!activeSessionCode) return;
-
-  // Build turn order from joined players in their slot index order
-  turnOrder = gameState.players
-    .map((p, i) => ({ name: p.name, slotKey: `player${i}` }))
-    .filter(p => p.name && p.name.trim())
-    .map(p => p.slotKey);
-
-  currentTurnIndex = 0;
+  turnOrder = buildTurnOrderFromPlayers();
+  if (!turnOrder.length) return;
+  currentTurnIndex = Math.max(0, turnOrder.findIndex(k => !isAway(k)));
   gameActive = true;
-
-  // Write to Firebase
-  await db.ref(`sessions/${activeSessionCode}/game`).set({
-    active: true,
-    turnOrder,
-    currentTurnIndex: 0,
-    currentTurn: turnOrder[0]
-  });
-
-  updateGameControlBar();
+  turnSeq = 0;
+  appendNotepadLog(`Game started. ${playerNameForSlot(turnOrder[currentTurnIndex])} goes first.`);
+  await pushTurn('start', null);
 }
 
-async function advanceTurn() {
-  if (!activeSessionCode || !gameActive) {
-    console.warn('advanceTurn: game not active or no session');
+async function endGame() {
+  if (!activeSessionCode || !gameActive) return;
+  if (!confirm('End the game? Players will no longer see whose turn it is.')) return;
+  gameActive = false;
+  await db.ref(`sessions/${activeSessionCode}/game`).update({
+    active: false, currentTurn: null, currentTurnIndex: 0,
+    lastAction: { type: 'end', from: null, slot: null, ts: Date.now() }
+  });
+  appendNotepadLog('Game ended.');
+  updateGameControlBar();
+  renderPlayers();
+}
+
+// type: 'next' (normal) or 'skip' (host forced). Players marked away are passed over.
+async function advanceTurn(type) {
+  if (!activeSessionCode || !gameActive) return;
+  if (!turnOrder || turnOrder.length === 0) turnOrder = buildTurnOrderFromPlayers();
+  if (turnOrder.length === 0) return;
+  type = (type === 'skip') ? 'skip' : 'next';
+  const n = turnOrder.length;
+  let next = -1;
+  for (let step = 1; step <= n; step++) {
+    const idx = (currentTurnIndex + step) % n;
+    if (!isAway(turnOrder[idx])) { next = idx; break; }
+  }
+  if (next === -1) { showToast('Everyone is marked away', 3500); return; }
+  const from = turnOrder[currentTurnIndex];
+  currentTurnIndex = next;
+  appendNotepadLog(type === 'skip'
+    ? `Host skipped ${playerNameForSlot(from)}. ${playerNameForSlot(turnOrder[currentTurnIndex])}'s turn.`
+    : `${playerNameForSlot(turnOrder[currentTurnIndex])}'s turn.`);
+  await pushTurn(type, from);
+}
+
+function skipTurn() { return advanceTurn('skip'); }
+
+// Host picks whose turn it is (giving someone the turn also marks them back)
+async function setTurnBySlot(slotKey) {
+  if (!activeSessionCode || !gameActive || !slotKey) return;
+  const p = gameState.players[slotIndexOf(slotKey)];
+  if (!p || !p.name || !p.name.trim()) return;
+  if (p.away) { p.away = false; saveState(); }
+  if (!turnOrder.includes(slotKey)) turnOrder.push(slotKey);
+  const from = turnOrder[currentTurnIndex];
+  currentTurnIndex = turnOrder.indexOf(slotKey);
+  appendNotepadLog(`Host set the turn to ${playerNameForSlot(slotKey)}.`);
+  await pushTurn('set', from);
+}
+
+// Mark a player away (skipped by NEXT) or back
+async function toggleAway(slotKey) {
+  const p = gameState.players[slotIndexOf(slotKey)];
+  if (!p || !p.name || !p.name.trim()) return;
+  p.away = !p.away;
+  saveState();
+  appendNotepadLog(`${p.name} is ${p.away ? 'away and will be skipped' : 'back'}.`);
+  if (gameActive && p.away && turnOrder[currentTurnIndex] === slotKey) {
+    // their turn right now: hand it on immediately (pushes away state too)
+    await advanceTurn('skip');
+    renderPlayers();
     return;
   }
-
-  // Safety check: ensure turnOrder is valid
-  if (!turnOrder || turnOrder.length === 0) {
-    console.error('advanceTurn: turnOrder is empty! Rebuilding from gameState...');
-    // Rebuild turn order from current gameState
-    turnOrder = gameState.players
-      .map((p, i) => ({ name: p.name, slotKey: `player${i}` }))
-      .filter(p => p.name && p.name.trim())
-      .map(p => p.slotKey);
-    
-    if (turnOrder.length === 0) {
-      console.error('advanceTurn: still no players in turnOrder!');
-      return;
-    }
-    
-    // Push rebuilt order to Firebase
-    await db.ref(`sessions/${activeSessionCode}/game`).update({ turnOrder });
-    currentTurnIndex = 0;
-  }
-
-  // Send continue command to walker first
-  await db.ref(`sessions/${activeSessionCode}/hostCommand`).set('continue');
-
-  // Advance turn index (wraps around)
-  const previousIndex = currentTurnIndex;
-  currentTurnIndex = (currentTurnIndex + 1) % turnOrder.length;
-
-  console.log(`advanceTurn: ${previousIndex} -> ${currentTurnIndex} (player ${turnOrder[currentTurnIndex]})`);
-
-  await db.ref(`sessions/${activeSessionCode}/game`).update({
-    currentTurnIndex,
-    currentTurn: turnOrder[currentTurnIndex]
-  });
-
+  await pushAway();
   updateGameControlBar();
+  renderPlayers();
+}
+
+// Players can ask to end their own turn by writing sessions/{code}/turnRequest
+let turnRequestRef = null;
+function listenForTurnRequests(code) {
+  if (turnRequestRef) turnRequestRef.off();
+  turnRequestRef = db.ref(`sessions/${code}/turnRequest`);
+  turnRequestRef.on('value', async (snap) => {
+    const r = snap.val();
+    if (!r) return;
+    await db.ref(`sessions/${code}/turnRequest`).remove();
+    if (gameActive && r.type === 'end' && r.slot === turnOrder[currentTurnIndex]) {
+      advanceTurn('next');
+    }
+  });
 }
 
 // Restore game state when reconnecting to a session
@@ -6365,6 +7255,7 @@ function restoreGameState(sessionData) {
   gameActive = true;
   turnOrder = game.turnOrder || [];
   currentTurnIndex = game.currentTurnIndex || 0;
+  turnSeq = game.turnSeq || 0;
   updateGameControlBar();
 }
 
@@ -6423,7 +7314,13 @@ function listenForPlayerJoins(code) {
       madness: gameState.players[matchIndex].madness,
       soul: gameState.players[matchIndex].soul,
       coins: gameState.players[matchIndex].coins,
-      ready: false
+      ready: false,
+      blessed: !!gameState.players[matchIndex].blessed,
+      curse: !!gameState.players[matchIndex].curse,
+      blessingName: gameState.players[matchIndex].blessed ? (gameState.players[matchIndex].blessingName || null) : null,
+      blessingId: gameState.players[matchIndex].blessed ? (gameState.players[matchIndex].blessingId || null) : null,
+      curseName: gameState.players[matchIndex].curse ? (gameState.players[matchIndex].curseName || null) : null,
+      curseId: gameState.players[matchIndex].curse ? (gameState.players[matchIndex].curseId || null) : null
     });
 
     // Remove the join request
@@ -6530,6 +7427,36 @@ function listenForPlayerStatUpdates(code) {
     // Traits notes
     if (data.traitsNotes !== undefined) p.traitsNotes = data.traitsNotes;
 
+    // Madness Magic spell cast request — player wants to cast a Madness Magic spell
+    if (data.madnessCastRequest) {
+      const request = data.madnessCastRequest;
+      const spellName = request.spellName || 'Unknown Spell';
+      const madnessCost = request.madnessCost || 0;
+
+      // Verify player has enough madness
+      const currentMadness = p.madness || 0;
+      if (currentMadness >= madnessCost) {
+        // Deduct madness
+        p.madness = Math.max(0, currentMadness - madnessCost);
+
+        // Log the spell cast
+        const costText = madnessCost === 1 ? '1 Madness' : `${madnessCost} Madness`;
+        appendPlayerLog(slotIndex, `Cast "${spellName}" — ${costText} from madness.`);
+
+        // Visual feedback for host
+        console.log(`Player ${name} cast ${spellName} (cost: ${costText}). New madness: ${p.madness}`);
+      } else {
+        appendPlayerLog(slotIndex, `Attempted "${spellName}" — insufficient madness!`);
+        console.warn(`Player ${name} tried to cast ${spellName} but only has ${currentMadness} madness (needs ${madnessCost}).`);
+      }
+
+      // Clear the cast request so it doesn't re-trigger
+      db.ref(`sessions/${code}/players/${snap.key}/madnessCastRequest`).remove();
+
+      renderPlayers();
+      saveState();
+    }
+
     // Scathe Memo Book — new entry written by player
     if (data.scatheMemo) {
       const entries = Object.values(data.scatheMemo);
@@ -6622,6 +7549,15 @@ function buildPlayerNotes(slotIndex) {
   if (log.length > 0) {
     srvr += `\n`;
     log.forEach(entry => { srvr += `${entry}\n`; });
+  }
+
+  // Status Effects section
+  const statusEffects = player.statusEffects || [];
+  if (statusEffects.length > 0) {
+    srvr += `\n[STATUS EFFECTS]\n`;
+    statusEffects.forEach(effect => {
+      srvr += `  ${effect.name} [${effect.duration}] ${effect.type}\n`;
+    });
   }
 
   const memoBody = player.memoBody || '';
@@ -6848,6 +7784,388 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
+// ==========================
+// CARD DATABASE (cards/cards.json)
+// ==========================
+let CARD_DB = { groups: [], cards: [] };
+let CARDS_PREFIX = '';
+// Tried in order; whichever answers decides the prefix used for card image paths.
+const CARDS_JSON_PATHS = ['cards/cards.json', '../cards/cards.json', '/P986/cards/cards.json'];
+const enemyDatabaseOriginal = enemyDatabase.slice();   // hand-written fallback DB
+
+function escAttr(s) {
+  return escapeHtml(String(s == null ? '' : s)).replace(/"/g, '&quot;');
+}
+
+function cardUrl(p) {
+  if (!p) return '';
+  if (/^(https?:)?\/\//.test(p) || p.startsWith('/')) return p;
+  return CARDS_PREFIX + p;
+}
+
+// Rich text for card DB text: known icons -> images, unknown {tokens} -> small chips
+function convertTextToRichText(text) {
+  const out = convertTextToRichTextBase(text);
+  return out.replace(/\{([^{}<>']*)\}/g, (m, tok) =>
+    `<span class="tok">${tok.split(',')[0].replace(/^.*\//, '').replace(/\.\w+$/, '')}</span>`);
+}
+function cardRichText(s) {
+  return convertTextToRichText(escapeHtml(s || '').replace(/\n/g, '<br>'));
+}
+
+async function loadCardDb() {
+  for (const path of CARDS_JSON_PATHS) {
+    try {
+      const res = await fetch(path, { cache: 'no-cache' });
+      if (!res.ok) continue;
+      const data = await res.json();
+      if (!data || !Array.isArray(data.cards)) continue;
+      CARD_DB = data;
+      CARDS_PREFIX = path.slice(0, path.length - 'cards/cards.json'.length);
+      break;
+    } catch (e) { /* try next path */ }
+  }
+  fillBlessCurseLists();
+  if (!CARD_DB.cards.length) {
+    console.warn('cards.json not found; using built-in fallback data');
+    showToast('cards.json not found. Serve the page over http (not file://) with cards/ beside it.', 9000);
+    return;
+  }
+  buildEnemyDbFromCards();
+  syncVillainImages();
+  // refresh image paths on enemies saved before the card folder change
+  gameState.enemies.forEach(en => {
+    if (en.name && (!en.cardImage || /^cards\/fronts\//.test(en.cardImage))) {
+      en.cardImage = enemyCardImage(en.name) || en.cardImage;
+    }
+  });
+  saveState();
+  renderEnemies();
+  renderPlayers();
+  renderCdbChips();
+}
+
+
+// Static FOE image paths (relative to the cards/ parent folder) so the villain CARD button
+// still works when cards.json could not be loaded.
+const FOE_IMAGE_FALLBACK = {
+ "Angelo Adair": "cards/FOE/fronts/00.webp",
+ "Byron vey Byornn": "cards/FOE/fronts/01.webp",
+ "Ceng Zhangyi": "cards/FOE/fronts/02.webp",
+ "Daisuke Daioh": "cards/FOE/fronts/03.webp",
+ "Elizabeth Einsborough": "cards/FOE/fronts/04.webp",
+ "Fal": "cards/FOE/fronts/05.webp",
+ "Gary Gigantes": "cards/FOE/fronts/06.webp",
+ "Hyunjin Halvela": "cards/FOE/fronts/07.webp",
+ "Isaac Ivanson": "cards/FOE/fronts/08.webp",
+ "JJ The Beast": "cards/FOE/fronts/09.webp",
+ "Kleo": "cards/FOE/fronts/10.webp",
+ "Li": "cards/FOE/fronts/11.webp",
+ "Maelle": "cards/FOE/fronts/12.webp",
+ "Neville Schwarz": "cards/FOE/fronts/13.webp",
+ "Olum Farhoud": "cards/FOE/fronts/14.webp",
+ "Paarth Lomedi": "cards/FOE/fronts/15.webp",
+ "Qing": "cards/FOE/fronts/16.webp",
+ "Reeve Basilisk": "cards/FOE/fronts/17.webp",
+ "Vincent": "cards/FOE/fronts/18.webp",
+ "Taeonora": "cards/FOE/fronts/19.webp"
+};
+
+// Try several likely locations for the image, then the legacy path; report if none work.
+function showVillainCardImage(villain, name) {
+  const img = document.getElementById('villainCardImage');
+  const rel = villain.image || FOE_IMAGE_FALLBACK[name];
+  const tries = [];
+  if (rel) [CARDS_PREFIX, '', '../', '/P986/'].forEach(pre => {
+    if (!tries.includes(pre + rel)) tries.push(pre + rel);
+  });
+  tries.push(`cards/fronts/${villain.card}`);   // legacy path
+  let i = 0;
+  img.onerror = () => {
+    i++;
+    if (i < tries.length) img.src = tries[i];
+    else { img.onerror = null; showToast('Villain card image not found. Tried: ' + tries.join(', '), 8000); }
+  };
+  img.src = tries[0];
+}
+
+// "6" -> 6, "Traits/8" -> 8, "X"/null -> 1
+function parseStat(v) {
+  if (typeof v === 'number') return v;
+  if (typeof v === 'string') { const m = v.match(/(\d+)\s*$/); if (m) return parseInt(m[1], 10); }
+  return 1;
+}
+
+function plainEsc(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function mobToEnemyDef(c) {
+  const name = c.type === 'Token' ? `${c.name} (Token)` : c.name;
+  const words = name.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').trim().split(/\s+/).filter(w => w.length > 1);
+  const aliases = new Set([...words, words.join(''), words.map(w => w[0]).join('')]);
+  const old = enemyDatabaseOriginal.find(e => e.name === name);
+  if (old) old.aliases.forEach(a => aliases.add(a));
+  return {
+    name,
+    aliases: [...aliases],
+    type: c.type,
+    subtype: c.subtype || '',
+    defaultLife: parseStat(c.life),
+    defaultPower: parseStat(c.power),
+    flavour: (c.flavor || '').replace(/\n/g, ' '),
+    effect: '<br>' + plainEsc(c.rules).split('\n').join(' <br>'),
+    image: c.image,
+    cardId: c.id
+  };
+}
+
+function buildEnemyDbFromCards() {
+  const defs = CARD_DB.cards.filter(c => c.group === 'mobs' && !c.placeholder).map(mobToEnemyDef);
+  if (!defs.length) return;
+  enemyDatabase.length = 0;
+  defs.forEach(d => enemyDatabase.push(d));
+}
+
+function enemyCardImage(name, dbEntry) {
+  const e = dbEntry || enemyDatabase.find(x => x.name === name);
+  if (e && e.image) return cardUrl(e.image);
+  if (webpMapping[name]) return `cards/fronts/${webpMapping[name]}.webp`;   // legacy fallback
+  return '';
+}
+
+// Villain text stays as written in villainDatabase; only the card image comes from the new folders.
+function syncVillainImages() {
+  CARD_DB.cards.filter(c => c.group === 'foe').forEach(c => {
+    if (villainDatabase[c.name]) villainDatabase[c.name].image = c.image;
+  });
+}
+
+// ---------- blessings & curses ----------
+function blessCursePool(kind) {
+  const sub = kind === 'blessing' ? 'Blessing' : 'Curse';
+  return CARD_DB.cards.filter(c => c.group === 'ex' && c.subtype === sub).map(c => c.name);
+}
+
+function fillBlessCurseLists() {
+  const fill = (id, kind) => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = blessCursePool(kind).map(n => `<option value="${escAttr(n)}"></option>`).join('');
+  };
+  fill('blessingList', 'blessing');
+  fill('curseList', 'curse');
+}
+
+function randomBlessCurse(kind, exceptIndex) {
+  const pool = blessCursePool(kind);
+  if (!pool.length) return '';
+  const taken = new Set(gameState.players
+    .map((p, i) => (i === exceptIndex ? null : p[kind + 'Name']))
+    .filter(Boolean));
+  const free = pool.filter(n => !taken.has(n));
+  const src = free.length ? free : pool;
+  return src[Math.floor(Math.random() * src.length)];
+}
+
+function findCardByName(name, groupKey) {
+  const n = (name || '').trim().toLowerCase();
+  if (!n) return null;
+  const all = CARD_DB.cards.filter(c => (c.name || '').toLowerCase() === n);
+  return all.find(c => c.group === groupKey) || all[0] || null;
+}
+
+function applyBlessCurseName(index, kind, name) {
+  const p = gameState.players[index];
+  p[kind + 'Name'] = name;
+  const card = findCardByName(name, 'ex');
+  p[kind + 'Id'] = card ? card.id : null;
+}
+
+function pushBlessCurse(index) {
+  if (!activeSessionCode) return;
+  const p = gameState.players[index];
+  if (!p) return;
+  db.ref(`sessions/${activeSessionCode}/players/player${index}`).update({
+    blessed: !!p.blessed,
+    curse: !!p.curse,
+    blessingName: p.blessed ? (p.blessingName || null) : null,
+    blessingId: p.blessed ? (p.blessingId || null) : null,
+    curseName: p.curse ? (p.curseName || null) : null,
+    curseId: p.curse ? (p.curseId || null) : null
+  });
+}
+
+function toggleBlessCurse(index, flag, checked) {
+  const p = gameState.players[index];
+  const kind = flag === 'blessed' ? 'blessing' : 'curse';
+  const label = kind === 'blessing' ? 'Blessing' : 'Curse';
+  p[flag] = checked;
+  if (checked) {
+    if (!p[kind + 'Name']) applyBlessCurseName(index, kind, randomBlessCurse(kind, index));
+    appendPlayerLog(index, `${label}: ${p[kind + 'Name'] || '(none)'}`);
+  } else {
+    appendPlayerLog(index, `${label} removed (${p[kind + 'Name'] || '-'})`);
+    p[kind + 'Name'] = '';
+    p[kind + 'Id'] = null;
+  }
+  saveState();
+  pushBlessCurse(index);
+  renderPlayers();
+}
+
+function setBlessCurseName(index, kind, value) {
+  const v = (value || '').trim();
+  applyBlessCurseName(index, kind, v || randomBlessCurse(kind, index));
+  appendPlayerLog(index, `${kind === 'blessing' ? 'Blessing' : 'Curse'} set: ${gameState.players[index][kind + 'Name']}`);
+  saveState();
+  pushBlessCurse(index);
+  renderPlayers();
+}
+
+function rerollBlessCurse(index, kind) {
+  applyBlessCurseName(index, kind, randomBlessCurse(kind, index));
+  appendPlayerLog(index, `${kind === 'blessing' ? 'Blessing' : 'Curse'} rerolled: ${gameState.players[index][kind + 'Name']}`);
+  saveState();
+  pushBlessCurse(index);
+  renderPlayers();
+}
+
+function showCardByName(name) {
+  const c = findCardByName(name, 'ex');
+  if (c) openCardDb(c.id);
+  else showToast(CARD_DB.cards.length ? 'No card with that name' : 'Card database not loaded');
+}
+
+// ---------- card lookup overlay ----------
+const cdbState = { q: '', group: 'all', selected: null, showBack: false };
+
+function openCardDb(selectId) {
+  document.getElementById('cardDbOverlay').classList.remove('hidden');
+  renderCdbChips();
+  if (selectId) {
+    cdbState.group = 'all'; cdbState.q = '';
+    document.getElementById('cdbSearch').value = '';
+    renderCdbGrid();
+    cdbSelect(selectId);
+  } else {
+    renderCdbGrid();
+    setTimeout(() => document.getElementById('cdbSearch').focus(), 50);
+  }
+}
+
+function closeCardDb() {
+  document.getElementById('cardDbOverlay').classList.add('hidden');
+}
+
+function cdbSearchChanged(v) { cdbState.q = v; renderCdbGrid(); }
+
+function cdbSetGroup(key) { cdbState.group = key; renderCdbChips(); renderCdbGrid(); }
+
+function renderCdbChips() {
+  const el = document.getElementById('cdbChips');
+  if (!el) return;
+  el.innerHTML = [`<button class="cdb-chip ${cdbState.group === 'all' ? 'on' : ''}" onclick="cdbSetGroup('all')">All</button>`]
+    .concat((CARD_DB.groups || []).map(g => `<button class="cdb-chip ${cdbState.group === g.key ? 'on' : ''}" onclick="cdbSetGroup('${g.key}')">${escapeHtml(g.label.replace(/\s*\(.*\)/, ''))}</button>`))
+    .join('');
+}
+
+function renderCdbGrid() {
+  const grid = document.getElementById('cdbGrid');
+  if (!grid) return;
+  if (!CARD_DB.cards.length) {
+    grid.innerHTML = '<div style="color:var(--text-muted);padding:1rem">Card database not loaded. Make sure cards/cards.json is reachable from this page.</div>';
+    document.getElementById('cdbCount').textContent = '';
+    return;
+  }
+  const q = cdbState.q.trim().toLowerCase();
+  const landscape = new Set(CARD_DB.groups.filter(g => g.landscape).map(g => g.key));
+  const list = CARD_DB.cards.filter(c =>
+    !c.placeholder &&
+    (cdbState.group === 'all' || c.group === cdbState.group) &&
+    (!q || [c.name, c.typeLine, c.rules, c.flavor, c.group].join(' ').toLowerCase().includes(q)));
+  const MAX = 150;
+  grid.innerHTML = list.slice(0, MAX).map(c => `
+    <button class="cdb-item ${landscape.has(c.group) ? 'land' : ''} ${c.id === cdbState.selected ? 'sel' : ''}" onclick="cdbSelect('${c.id}')">
+      <img loading="lazy" src="${escAttr(cardUrl(c.image))}" alt="">
+      <span>${escapeHtml(c.name)}</span>
+    </button>`).join('');
+  document.getElementById('cdbCount').textContent =
+    list.length > MAX ? `Showing ${MAX} of ${list.length} - refine your search` : `${list.length} card${list.length !== 1 ? 's' : ''}`;
+}
+
+function cdbSelect(id) {
+  cdbState.selected = id;
+  cdbState.showBack = false;
+  document.getElementById('cdbPanel').classList.add('has-detail');
+  renderCdbDetail();
+  document.querySelectorAll('.cdb-item').forEach(el => el.classList.remove('sel'));
+}
+
+function cdbBack() { document.getElementById('cdbPanel').classList.remove('has-detail'); }
+
+function cdbToggleBack() { cdbState.showBack = !cdbState.showBack; renderCdbDetail(); }
+
+function renderCdbDetail() {
+  const el = document.getElementById('cdbDetail');
+  const c = CARD_DB.cards.find(x => x.id === cdbState.selected);
+  if (!c) { el.innerHTML = ''; return; }
+  const img = (cdbState.showBack && c.back) ? c.back : c.image;
+  const stats = [];
+  if (c.power !== undefined && c.power !== null) stats.push(`Power ${escapeHtml(String(c.power))}`);
+  if (c.life !== undefined && c.life !== null) stats.push(`Life ${escapeHtml(String(c.life))}`);
+  el.innerHTML = `
+    <button class="cdb-backbtn" onclick="cdbBack()">‹ Back</button>
+    <img class="cdb-big" src="${escAttr(cardUrl(img))}" onclick="cdbToggleBack()" title="Click to flip" alt="">
+    <h3>${escapeHtml(c.name)}</h3>
+    <div class="cdb-type">${escapeHtml(c.typeLine || '')}</div>
+    ${stats.length ? `<div class="cdb-stats">${stats.join(' · ')}</div>` : ''}
+    ${c.costText ? `<div class="cdb-cost">${cardRichText(c.costText)}</div>` : ''}
+    <div class="cdb-rules">${cardRichText(c.rules)}</div>
+    <div class="cdb-flavor">${cardRichText(c.flavor)}</div>
+    <div class="cdb-actions">
+      ${c.group === 'mobs' ? `<button onclick="addEnemyFromCard('${c.id}')">+ Enemy Tracker</button>` : ''}
+      ${c.group === 'foe' && villainDatabase[c.name] ? `<button onclick="selectVillainFromCard('${c.id}')">Set as Villain</button>` : ''}
+    </div>`;
+}
+
+function addEnemyFromCard(id) {
+  const c = CARD_DB.cards.find(x => x.id === id);
+  if (!c || gameState.enemies.length >= 20) return;
+  const def = mobToEnemyDef(c);
+  const en = createEnemy(Date.now().toString(36) + Math.random().toString(36).substr(2));
+  en.name = def.name;
+  en.type = def.type;
+  en.subtype = def.subtype;
+  en.life = def.defaultLife;
+  en.power = def.defaultPower;
+  en.flavourText = def.flavour;
+  en.effectText = def.effect;
+  en.cardImage = cardUrl(def.image);
+  gameState.enemies.push(en);
+  if (!gameState.enemyVisible) toggleEnemy();
+  renderEnemies();
+  updateAddEnemyButton();
+  saveState();
+  appendNotepadLog(`${def.name} appeared!`);
+  closeCardDb();
+}
+
+function selectVillainFromCard(id) {
+  const c = CARD_DB.cards.find(x => x.id === id);
+  if (!c || !villainDatabase[c.name]) return;
+  document.getElementById('villainName').value = c.name;
+  villainChanged();
+  saveState();
+  closeCardDb();
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  loadCardDb();
+  const ov = document.getElementById('cardDbOverlay');
+  ov.addEventListener('click', e => { if (e.target === ov) closeCardDb(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCardDb(); });
+});
+
 </script>
 
 <!-- Bestow Coins Overlay -->
@@ -6955,6 +8273,23 @@ document.addEventListener('DOMContentLoaded', () => {
     <div class="story-effects" id="storyEffects"></div>
     <hr>
     <div class="story-text" id="storyText"></div>
+  </div>
+</div>
+<!-- Card Database Overlay -->
+<datalist id="blessingList"></datalist>
+<datalist id="curseList"></datalist>
+<div id="cardDbOverlay" class="overlay hidden">
+  <div class="cdb-panel" id="cdbPanel">
+    <button class="cdb-close" onclick="closeCardDb()">&times;</button>
+    <div class="cdb-top">
+      <input id="cdbSearch" type="search" placeholder="Search cards (name, type, rules, flavour)…" oninput="cdbSearchChanged(this.value)" autocomplete="off">
+      <div id="cdbChips" class="cdb-chips"></div>
+      <span id="cdbCount" class="cdb-count"></span>
+    </div>
+    <div class="cdb-main">
+      <div id="cdbGrid"></div>
+      <div id="cdbDetail"></div>
+    </div>
   </div>
 </div>
 <div id="hostToast"></div>
