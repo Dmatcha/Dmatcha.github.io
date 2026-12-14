@@ -115,7 +115,7 @@
    "typeLine": "Hume — Wayward Rogue",
    "cost": [],
    "costText": "",
-   "rules": "Freedom fighter. Expert thief; skilled in keys and traps.\nSend {t} out to steal an item; returns {q} after {dur} equal to {d}6.",
+   "rules": "Freedom fighter. Expert thief; skilled in keys and traps. Send {t} out to steal an item; returns {q} after {dur} equal to {d}6.",
    "flavor": "...And what does she do? Her best."
   },
   {
@@ -175,7 +175,7 @@
    "typeLine": "Hume — Captain",
    "cost": [],
    "costText": "",
-   "rules": "Loyalty to crew, gold, contracts.\nInfluential and well-known to specific people and places.\nSpecialist with tools and explosives.",
+   "rules": "Loyalty to crew, gold, contracts.\nInfluential and well-known to specific people and places. Specialist with tools and explosives.",
    "flavor": "Clever. Enigmatic. Beguiling."
   },
   {
@@ -325,7 +325,7 @@
    "typeLine": "Child — Engineer",
    "cost": [],
    "costText": "",
-   "rules": "Innate knowledge of mechanical objects, equipment. Tireless.\nMoves with surprising stealth. Unaffiliated with any factions.",
+   "rules": "Innate knowledge of mechanical objects, equipment. Tireless. Moves with surprising stealth. Unaffiliated with any factions.",
    "flavor": "Never meets her gaze, as the eyes are oft fixated upon spinning, ticking, clicking."
   },
   {
