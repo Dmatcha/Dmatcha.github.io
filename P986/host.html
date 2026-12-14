@@ -6040,12 +6040,11 @@ function escapeHtml(text) {
 // ICON REPLACEMENT SYSTEM
 // ========================================
 /*
-   REWRITE THESE ICONS TO:
-   - Change icon image paths (e.g., .svg to .png)
-   - Add new icon shortcuts
-   - Change icon file locations
+   - Test icon pathb and variants (e.g., .svg to .png)
+   - Add new icons
+   - Change icon file locations (migrate all to iconz?)
    
-   USAGE: {shortcut} in enemy effect text becomes icon image
+   USAGE: {shortcut} in effect text becomes icon image
    Example: {armour} becomes armor icon image
 */
 function convertTextToRichTextBase(text) {
@@ -6054,11 +6053,11 @@ function convertTextToRichTextBase(text) {
   const iconMappings = {
     '{armour}': "<img src='../icons/armour.svg' class='desc-icon' alt='armour' />",
     '{mshield}': "<img src='../icons/mshield.svg' class='desc-icon' alt='shield' />",
-    '{d}': "<img src='../icons/D20.png' class='desc-icon' alt='d' />",
-    '{p2}': "<img src='../icons/innate5.svg' class='desc-icon' alt='p2' />",
+    '{d}': "<img src='../icons/D20.png' class='desc-icon' alt='roll dice' />",
+    '{p2}': "<img src='../icons/innate5.svg' class='desc-icon' alt='innate' />",
     '{B}': "<img src='../icons/madness.png' class='desc-icon' alt='bleed' />",
     '{hon}': "<img src='../icons/authority1.svg' class='desc-icon' alt='honour' />",
-    '{t}': "<img src='../icons/tap2.png' class='desc-icon' alt='tarot' />",
+    '{t}': "<img src='../icons/tap2.png' class='desc-icon' alt='exhaust' />",
     '{skl}': "<img src='../icons/skl.png' class='desc-icon' alt='skill' />",
     '{dur}': "<img src='../icons/duration.svg' class='desc-icon' alt='duration' />",
     '{u}': "<img src='../icons/stamina1.png' class='desc-icon' alt='stamina' />",
@@ -6066,7 +6065,7 @@ function convertTextToRichTextBase(text) {
     '{g}': "<img src='../icons/life1.png' class='desc-icon' alt='life' />",
     '{w}': "<img src='../icons/mana1.png' class='desc-icon' alt='mana' />",
     '{flag}': "<img src='../icons/flying-flag.svg' class='desc-icon' alt='flag' />",
-    '{q}': "<img src='../icons/untap2.png' class='desc-icon' alt='untap' />"
+    '{q}': "<img src='../icons/untap2.png' class='desc-icon' alt='ready' />"
   };
   
   let result = text;
