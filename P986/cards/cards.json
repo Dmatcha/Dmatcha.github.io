@@ -1475,7 +1475,7 @@
    "typeLine": "Legendary Hero Artefact — Treasure",
    "cost": [],
    "costText": "",
-   "rules": "Scales with arcane or tinge.\nImmune to high temperatures, burns, inflammation, and fever.\nGrants fire and smoke magic & skills.\nSacrifice things to flame to gain {crys}.",
+   "rules": "Scales with arcane or tinge.\nImmune to high temperatures, burns, inflammation, and fever.\nGrants fire and smoke magic & skills.\nSacrifice things to flame to gain {crys}. (The Darkflame will hunger for different things, to slake its hunger you must feed it a variety of things.)",
    "flavor": "The flame dances toward you, hungry."
   },
   {
@@ -1490,7 +1490,7 @@
    "typeLine": "Legendary Hero Artefact — Treasure",
    "cost": [],
    "costText": "",
-   "rules": "Scales with arcane or tinge.\nImmune to cold temperatures, frostbite, and hypothermia.\nGrants ice and frost magic & skills.\nRecharges {crys} in moonlight.",
+   "rules": "Scales with arcane or tinge.\nImmune to cold temperatures, frostbite, and hypothermia.\nGrants ice and frost magic & skills.\nRecharges {crys} in moonlight. (Bathe oneself in moonlight along with the Wintergrace pressed against your flesh.)",
    "flavor": "The metal hangs quietly, watching."
   },
   {
@@ -1505,7 +1505,7 @@
    "typeLine": "Legendary Hero Artefact — Treasure",
    "cost": [],
    "costText": "",
-   "rules": "Grants charisma, illusion,\ndeception, intimidation.\nGrants aura magic & skills.\nRegain {crys} from relationships.",
+   "rules": "Grants charisma, illusion,\ndeception, intimidation.\nGrants aura magic & skills.\nRegain {crys} from relationships. (When relationships improve, or by chipping away at the bonds you've made, the Ring rewards you for your entertainment.)",
    "flavor": "Hello, old friend."
   },
   {
@@ -1520,7 +1520,7 @@
    "typeLine": "Legendary Hero Artefact — Treasure",
    "cost": [],
    "costText": "",
-   "rules": "{crys}: Choose one spell: It can only be used by the wand, you may pay {crys} instead. This spell is always ready. When resolving tinge, add arcane.\nIf you learn a spell, regain {crys}.",
+   "rules": "{crys}: Choose one spell: It can only be used by the wand, you may pay {crys} instead. This spell is always ready. When resolving tinge, add arcane.\nIf you learn a spell, regain {crys}. (The Wand yearns for knowledge and power, it may not be satisfied without stronger and more interesting spells.)",
    "flavor": "The wand desires you,\nand so you covet the wand."
   },
   {
@@ -1535,7 +1535,7 @@
    "typeLine": "Legendary Hero Artefact — Treasure",
    "cost": [],
    "costText": "",
-   "rules": "Scales with skill {skl}.\nAdd one to skill when resolving.\nThe cloth is immune and impervious.\nMutes sounds made by the bearer.\nGrants the Pair and Half skills.",
+   "rules": "Scales with skill {skl}.\nAdd one to skill when resolving.\nThe cloth is immune and impervious.\nMutes sounds made by the bearer.\nGrants the Pair and Half skills. (You may only regain {crys} occasionally. Perhaps something related to the care and maintenance or the experience of the Pair and the Half...)",
    "flavor": "Strange. Comfy. Fits perfectly. Nice."
   },
   {
@@ -1550,7 +1550,7 @@
    "typeLine": "Legendary Hero Artefact — Treasure",
    "cost": [],
    "costText": "",
-   "rules": "Scales with strength {str}.\nAdd one strength when resolving.\nTruestrike when thrust or thrown.\nGrants blade skills. At night, regain {crys} when any quest is revealed.",
+   "rules": "Scales with strength {str}.\nAdd one strength when resolving.\nTruestrike when thrust or thrown.\nGrants blade skills. At night, regain {crys} when any quest is revealed. (The Trickblade grows bold, thirsting for challenge. It may distrust those who refuse the call for adventure.)",
    "flavor": "Rubbery to friends, sharp to foes. Good."
   },
   {
@@ -1565,7 +1565,7 @@
    "typeLine": "Legendary Hero Artefact — Treasure",
    "cost": [],
    "costText": "",
-   "rules": "When resolving: add two arcane.\nProduces any substance as poured into the maw. Grants bizarre magic.\nWhen consuming potions, elixirs, and drinks, regain {crys}.",
+   "rules": "When resolving: add two arcane.\nProduces any substance as poured into the maw. Grants bizarre magic.\nWhen consuming potions, elixirs, and drinks, regain {crys}. (One may need to a proper constitution to survive the amounts the Flask wishes you to imbibe.)",
    "flavor": "When empty, ocean air wafts out of it."
   },
   {
@@ -1580,7 +1580,7 @@
    "typeLine": "Legendary Hero Artefact — Treasure",
    "cost": [],
    "costText": "",
-   "rules": "Questions, predictions, and histories can be written on the page; spells cast this way ignore requirements. Once locked, pages appear anew. Grants fathom magic.\nAt night, regain {crys} from any story.",
+   "rules": "Questions, predictions, and histories can be written on the page; spells cast this way ignore requirements. Once locked, pages appear anew. Grants fathom magic.\nAt night, regain {crys} from any story. (At times, the story may only need be revealed; at others, the Book may not stir until a conclusion is reached.)",
    "flavor": "A strange name, an even stranger book."
   },
   {
@@ -1595,7 +1595,7 @@
    "typeLine": "Legendary Hero Artefact — Treasure",
    "cost": [],
    "costText": "",
-   "rules": "When resolving: add two tinge.\nCan detect attunement and prowess, and sense the unreadable.\nGrants glance magic. At night, regain {crys} from any library.",
+   "rules": "When resolving: add two tinge.\nCan detect attunement and prowess, and sense the unreadable.\nGrants glance magic. At night, regain {crys} from any library. (Whether perusing around or diving deep, there is little pattern found aside from the Glasses' fondness of books to denote how and when it regains power.)",
    "flavor": "The chromatic aberration around the lens appears in a repeating pattern."
   },
   {
@@ -1610,7 +1610,7 @@
    "typeLine": "Legendary Hero Artefact — Treasure",
    "cost": [],
    "costText": "",
-   "rules": "Gain luck. When resolving situations, add luck. Anyone else holding the coin is also lucky. When given as tender; regain {crys}.\nGrants mundane magic & skills.",
+   "rules": "Gain luck. When resolving situations, add luck. Anyone else holding the coin is also lucky. When given as tender; regain {crys}.\nGrants mundane magic & skills. (Do not fret, for if ever you are without the coin, you should surely find it upon your person once more. Pockets!)",
    "flavor": "Abnormally clean."
   },
   {
@@ -1835,7 +1835,7 @@
    "typeLine": "Artefact — Arcane Equipment",
    "cost": [],
    "costText": "",
-   "rules": "{c}: Deal damage equal to your mastery {mast}; then resolve {d} d6:\nShoot again for each unique result, otherwise {t}. Pay {ICONS/6.png} to reload {q}.\nRequires Strength {str} for the recoil.",
+   "rules": "{c}: Deal damage equal to your mastery {mast}; then resolve {d} d6:\nShoot again for each unique result, otherwise {t} exhaust. Pay {ICONS/6.png} to reload {q} and be ready again.\nRequires Strength {str} for the recoil.",
    "flavor": "Six shots?\nMore than enough to kill anything."
   },
   {
@@ -2255,7 +2255,7 @@
    "typeLine": "Soulgem — Powerstone",
    "cost": [],
    "costText": "",
-   "rules": "{t}: Store an amount of {w} or {c}.\n{q}: Release {w} or {c}, then gain {B}.\nWhen socketed, you may command object to return to you.",
+   "rules": "Exhaust {t}: Store an amount of {w} or {c}.\n{q}: Release {w} or {c}, then gain {B}.\nWhen socketed, you may command object to return to you.",
    "flavor": "Light passing through is transformed to unfathomable colours."
   },
   {
@@ -2315,7 +2315,7 @@
    "typeLine": "Soulgem — Powerstone",
    "cost": [],
    "costText": "",
-   "rules": "{t}: Whenever you pay exactly two different costs, add 2 to values.\nWhenever you gain or lose {B}, you may {q}. Cannot be socketed.",
+   "rules": "Exhaust {t}: Whenever you pay exactly two different costs, add 2 to values.\nWhenever you gain or lose {B}, you may {q}. Cannot be socketed.",
    "flavor": "Each found is unique.\nWhat causes such a curious composition?"
   },
   {
@@ -2345,7 +2345,7 @@
    "typeLine": "Soulgem — Powerstone",
    "cost": [],
    "costText": "",
-   "rules": "Can store and release electricity.\nWhen socketed, remove requirements, costs, {t} effects and {q} effects from object.",
+   "rules": "Can store and release electricity.\nWhen socketed, remove requirements, costs, exhaust {t} effects and ready {q} effects from object.",
    "flavor": "Has been used extensively in machinations."
   },
   {
@@ -2983,7 +2983,7 @@
    "typeLine": "Creature — Human Inquisitor",
    "cost": [],
    "costText": "",
-   "rules": "{p2} Kunai, interrupt and {t} a spell.\n{d} 8: Needle, paralyze target.\n{d} 11: Bolt, deal {t} card damage.",
+   "rules": "{p2} Kunai, interrupt and exhaust {t} a spell.\n{d} 8: Needle, paralyze target.\n{d} 11: Bolt, deal exhaust {t} card damage.",
    "flavor": "Rewarded for a body, or beating heart?",
    "power": 6,
    "life": 6
@@ -3085,7 +3085,7 @@
    "typeLine": "Creature — Human Warlock",
    "cost": [],
    "costText": "",
-   "rules": "{p2} Glare, interrupt and {t} spell.\n{d} 5: Arcbolt, {t} a random spell.",
+   "rules": "{p2} Glare, interrupt and exhaust {t} spell.\n{d} 5: Arcbolt, exhaust {t} a random spell.",
    "flavor": "His eyes betray a pact made long ago.",
    "power": 2,
    "life": 7
@@ -4023,7 +4023,7 @@
     "o"
    ],
    "costText": "{o}",
-   "rules": "{t}, you may remove 1 from any of your own duration {dur} counters, then:\nPotency {pote} 3: Regain {W}.\nMastery {mast} 3: Regain {C}.\nWhen you gain {B} or bathe: {q}.",
+   "rules": "Exhaust {t}, you may remove 1 from any of your own duration {dur} counters, then:\nPotency {pote} 3: Regain {W}.\nMastery {mast} 3: Regain {C}.\nWhen you gain {B} or bathe: {q}.",
    "flavor": "I become me, anew."
   },
   {
@@ -4692,7 +4692,7 @@
     "w"
    ],
    "costText": "{r} {w} {w} {w} {w}",
-   "rules": "Funnel an eye of sun. Always acts.\n{t}: Consume 1 {W} and deal 1 damage each turn. Increase damage steadily, up to a maximum of {pote}.\n{q}: Dismiss Scorching Ray.",
+   "rules": "Funnel an eye of sun. Always acts.\nExhaust {t}: Consume 1 {W} and deal 1 damage each turn. Increase damage steadily, up to a maximum of {pote} potency.\n{q}: Dismiss Scorching Ray.",
    "flavor": "Feel the heat!"
   },
   {
@@ -4887,7 +4887,7 @@
     "x"
    ],
    "costText": "{g} {x}",
-   "rules": "{t}: Enrich the deliciousness of any fruit or vegetable and it provides maximum nutrients or benefits.\nConsume item: {q}.",
+   "rules": "Exhaust {t}: Enrich the deliciousness of any fruit or vegetable and it provides maximum nutrients or benefits.\nConsume item: Ready {q}.",
    "flavor": "If only everything good for you tasted this amazing!"
   },
   {
@@ -4939,7 +4939,7 @@
     "g"
    ],
    "costText": "{g}",
-   "rules": "{t}: Temporarily heal any target injury or wound; pause bleeding or poison.\n{q}: Dismiss Mend.",
+   "rules": "Exhaust {t}: Temporarily heal any target injury or wound; pause bleeding or poison.\nReady {q}: Dismiss Mend.",
    "flavor": "Bind the flesh in her coil, vines and green abate the bleeding... For now."
   },
   {
@@ -4957,7 +4957,7 @@
     "x"
    ],
    "costText": "{g} {x}",
-   "rules": "{t}: Command roots and vines beneath feet to intertwine. Create ropes, bridges, or bindings.\n{q}: Dismiss Rootrope.",
+   "rules": "Exhaust {t}: Command roots and vines beneath feet to intertwine. Create ropes, bridges, or bindings.\nReady {q}: Dismiss Rootrope.",
    "flavor": "I asked for help. Amazing how useful things can come from unexpected places."
   },
   {
@@ -4975,7 +4975,7 @@
     "1"
    ],
    "costText": "{g} {1}",
-   "rules": "{t}: Encourage the foliage around you to grow in a great burst of life.\n{q}: Affected plants wither.",
+   "rules": "Exhaust {t}: Encourage the foliage around you to grow in a great burst of life.\nReady {q}: Affected plants wither.",
    "flavor": "This place was once nothing but wilds as far as you could see. All it takes is time."
   },
   {
@@ -4994,7 +4994,7 @@
     "1"
    ],
    "costText": "{u} {u} {1}",
-   "rules": "{t}: Combine {skl} and {str}; move steadily and with flow.\n{q}: Cleanse hands with clean or flowing water.",
+   "rules": "Exhaust {t}: Combine {skl} and {str}; move steadily and with flow.\nReady {q}: Cleanse hands with clean or flowing water.",
    "flavor": "You cannot borrow what nature gives you. These things are sacred, and command your respect."
   },
   {
@@ -5050,7 +5050,7 @@
     "1"
    ],
    "costText": "{c} {1}",
-   "rules": "{t}: Activate local mycofauna effects and spells; or do nothing.\n{q}: Consume fungal or mushroomic substances.",
+   "rules": "Exhaust {t}: Activate local mycofauna effects and spells; or do nothing.\nReady {q}: Consume fungal or mushroomic substances.",
    "flavor": "The heartbeat of an ancient beast beneath our feet. Humming, calm and foreboding."
   },
   {
@@ -5236,7 +5236,7 @@
     "1"
    ],
    "costText": "{r} {1}",
-   "rules": "{pote} 2 (requires 2 or more to cast)\n{t}: Empower next light spell.\n{q}: Sleep, or gain {B}.\nTinge 11: Empower any spell.",
+   "rules": "{pote} 2 (requires 2 or more to cast)\nExhaust {t}: Empower next light spell.\nReady {q}: Sleep, or gain {B}.\nTinge 11: Empower any spell.",
    "flavor": "Burn brightly that fire within."
   },
   {
@@ -5737,7 +5737,7 @@
     "crys"
    ],
    "costText": "{crys}",
-   "rules": "Reshape into a proficient weapon.\nParry most melee weapons freely.\n{t}: Slay, then reset Trickblade.\n{q}: Apologize, or gain {B}.",
+   "rules": "Reshape into a proficient weapon.\nParry most melee weapons freely.\nExhaust {t}: Slay, then reset Trickblade.\nReady {q}: Apologize, or gain {B}.",
    "flavor": "Mighty, but fearful of cats."
   },
   {
@@ -5805,7 +5805,7 @@
     "crys"
    ],
    "costText": "{crys}",
-   "rules": "Flip a coin: Lose, gain {B} and {t}.\nWin, choose one:\nThrow, deal no damage, distract.\nAny one action cannot fail.\nReturn to senses, remove 1 ailment.\nSpend the coin to {q}.",
+   "rules": "Flip a coin: Lose, gain {B} and exhaust {t}.\nWin, choose one:\nThrow, deal no damage, distract.\nAny one action cannot fail.\nReturn to senses, remove 1 ailment.\nSpend the coin to be ready again {q}.",
    "flavor": "The usefulness is a matter of space and time."
   },
   {
@@ -5958,7 +5958,7 @@
     "crys"
    ],
    "costText": "{crys}",
-   "rules": "Flip coin, if you lose: {t}.\nIf you win:\nResolve anything to your whim.\n{q}: Spend the coin.",
+   "rules": "Flip coin, if you lose: Exhaust {t}.\nIf you win:\nResolve anything to your whim.\nReady {q}: Spend the coin.",
    "flavor": "In the end,\nmoney and fate are useless."
   },
   {

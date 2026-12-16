@@ -19,16 +19,16 @@
   const CONFIG = {
     // Display order and labels only. The images are found by looking.
     groups: [
-      { folder: 'NPC', label: 'NPCs' },
-      { folder: 'FOE', label: 'FOEs' },
-      { folder: 'EYE', label: 'Eyes' },
-      { folder: 'EX', label: 'EX (Blessings, Curses, Keywords)' },
- { folder: 'SOUL', label: 'Souls' },
- { folder: 'ITEM', label: 'Items' },
- { folder: 'MOB', label: 'Mobs' },
- { folder: 'BUDDY', label: 'Buddies' },
- { folder: 'SPELL', label: 'Spells' },
- { folder: 'SCENE', label: 'Scenes (Map cards)', landscape: true },
+      { folder: 'NPC', label: '🎭' },
+      { folder: 'FOE', label: '📜' },
+      { folder: 'EYE', label: '👁️' },
+      { folder: 'EX', label: '🪄😈' },
+      { folder: 'SOUL', label: '🔮' },
+      { folder: 'ITEM', label: '💎' },
+      { folder: 'MOB', label: '⚔️' },
+      { folder: 'BUDDY', label: '🐾' },
+      { folder: 'SPELL', label: '💫🪬' },
+      { folder: 'SCENE', label: '🌄🗺️', landscape: true },
     ],
   };
 
