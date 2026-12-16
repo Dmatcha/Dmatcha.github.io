@@ -3182,10 +3182,20 @@
 /* ─── In-game ACT / REVEAL buttons ─── */
 .ingame-actions {
   display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: 0.75rem;
   margin-top: 0.75rem;
-  justify-content: center;
   transition: opacity 0.3s ease;
+}
+
+/* ACT + REVEAL sit on the top row; END TURN drops onto its own row below. */
+.ingame-actions-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
 }
 
 /* Dim when it's not this player's turn */
@@ -3244,6 +3254,24 @@
   background: rgba(40,40,40,0.3);
   border-color: rgba(90,90,90,0.5);
 }
+
+/* End Turn appears only after ACT and REVEAL are both checked. */
+.end-turn-btn {
+  position: relative; overflow: hidden; isolation: isolate;
+  min-width: 10rem; padding: 0.55rem 1.4rem;
+  border: 2px solid rgba(255,190,80,0.8); border-radius: 0.5rem;
+  background: rgba(120,70,10,0.22); color: #ffd27a;
+  font: 700 1rem 'Consolas','JetBrains Mono',monospace;
+  letter-spacing: 0.08em; cursor: pointer; touch-action: none;
+  user-select: none; -webkit-user-select: none;
+}
+.end-turn-btn::before {
+  content: ''; position: absolute; z-index: -1; inset: 0;
+  width: 0%; background: rgba(255,190,80,0.38);
+}
+.end-turn-btn.holding::before { width: 100%; transition: width 0.9s linear; }
+.end-turn-btn:disabled { opacity: 0.55; cursor: wait; }
+.end-turn-btn:focus-visible { outline: 2px solid #ffd27a; outline-offset: 3px; }
 
 /* MAPS Card Selection Overlay */
 #mapsCardOverlay {
@@ -3827,6 +3855,11 @@ let playerActState = 0;
 let playerRevealState = 0;
 let playerSyncCode = null;
 let playerSyncSlot = null;
+
+// Declare End Turn state before Firebase listeners can invoke its callbacks.
+const END_TURN_HOLD_MS = 900;
+let endTurnHoldTimer = null;
+let endTurnRequestInFlight = false;
 
 // Track used card indices per cycle to prevent repeats (synced with walker)
 let playerUsedCardIndices = { A: [], B: [], C: [] };
@@ -16630,11 +16663,16 @@ function onNpcNameSaved() {
   if (changed) { saveState('npcs', npcs); if (typeof renderRelationships === 'function') renderRelationships(); }
 }
 
-const _origRenderRelationships2 = renderRelationships;
-renderRelationships = function() {
-  _origRenderRelationships2();
-  onNpcNameSaved();
-};
+// Some player builds do not include the Relationships renderer.
+// Only wrap it when that renderer actually exists; otherwise this optional
+// artefact hook must not abort the remainder of the player script.
+if (typeof renderRelationships === 'function') {
+  const _origRenderRelationships2 = renderRelationships;
+  renderRelationships = function() {
+    _origRenderRelationships2();
+    onNpcNameSaved();
+  };
+}
 
 // ==========================
 // THE COIN ARTEFACT EFFECTS
@@ -16875,10 +16913,15 @@ function setJoinStatus(type, message) {
 function showInGameActionButtons(code, slotKey) {
   const area = document.querySelector('.join-session-area');
   if (!area) return;
-  
-  // Remove existing buttons first
+
+  // Repeated game snapshots should not destroy an in-progress hold.
+  const existing = document.getElementById('ingameActionsWrapper');
+  if (existing && playerSyncCode === code && playerSyncSlot === slotKey) {
+    updateEndTurnButton();
+    return;
+  }
+
   removeInGameActionButtons();
-  
   playerSyncCode = code;
   playerSyncSlot = slotKey;
 
@@ -16886,26 +16929,31 @@ function showInGameActionButtons(code, slotKey) {
   wrapper.className = 'ingame-actions';
   wrapper.id = 'ingameActionsWrapper';
 
-  // ACT button
   const actBtn = document.createElement('button');
   actBtn.id = 'playerActBtn';
   actBtn.className = 'act-btn-player' + (playerActState === 1 ? ' checked' : '');
   actBtn.textContent = 'ACT';
   actBtn.onclick = () => togglePlayerAct();
 
-  // REVEAL button
   const revealBtn = document.createElement('button');
   revealBtn.id = 'playerRevealBtn';
   revealBtn.className = 'reveal-btn-player' + (playerRevealState === 1 ? ' checked' : '');
   revealBtn.textContent = 'REVEAL';
   revealBtn.onclick = () => togglePlayerReveal();
 
-  wrapper.appendChild(actBtn);
-  wrapper.appendChild(revealBtn);
+  const row = document.createElement('div');
+  row.className = 'ingame-actions-row';
+  row.id = 'ingameActionsRow';
+
+  row.appendChild(actBtn);
+  row.appendChild(revealBtn);
+  wrapper.appendChild(row);
   area.appendChild(wrapper);
+  updateEndTurnButton();
 }
 
 function removeInGameActionButtons() {
+  cancelEndTurnHold();
   const wrapper = document.getElementById('ingameActionsWrapper');
   if (wrapper) wrapper.remove();
 }
@@ -16915,6 +16963,106 @@ function togglePlayerAct() {
   const btn = document.getElementById('playerActBtn');
   if (btn) btn.classList.toggle('checked', playerActState === 1);
   syncTurnActionToFirebase();
+  updateEndTurnButton();
+}
+
+// ═══════════════════════════════════════════════════════════
+// PLAYER END TURN — 900ms press-and-hold confirmation
+// ═══════════════════════════════════════════════════════════
+
+
+function updateEndTurnButton() {
+  const wrapper = document.getElementById('ingameActionsWrapper');
+  if (!wrapper) return;
+  let btn = document.getElementById('playerEndTurnBtn');
+  const shouldShow = playerActState === 1 && playerRevealState === 1;
+  if (!shouldShow) {
+    cancelEndTurnHold();
+    if (btn) btn.remove();
+    return;
+  }
+  if (btn) return;
+
+  btn = document.createElement('button');
+  btn.type = 'button';
+  btn.id = 'playerEndTurnBtn';
+  btn.className = 'end-turn-btn';
+  btn.textContent = 'END TURN';
+  btn.setAttribute('aria-label', 'Press and hold for 0.9 seconds to end your turn');
+  btn.addEventListener('pointerdown', startEndTurnHold);
+  btn.addEventListener('pointerup', cancelEndTurnHold);
+  btn.addEventListener('pointerleave', cancelEndTurnHold);
+  btn.addEventListener('pointercancel', cancelEndTurnHold);
+  btn.addEventListener('contextmenu', event => event.preventDefault());
+  wrapper.appendChild(btn);
+}
+
+function startEndTurnHold(event) {
+  if (event.button !== undefined && event.button !== 0) return;
+  const btn = document.getElementById('playerEndTurnBtn');
+  if (!btn || endTurnRequestInFlight || playerActState !== 1 || playerRevealState !== 1) return;
+  event.preventDefault();
+  cancelEndTurnHold();
+  btn.classList.add('holding');
+  endTurnHoldTimer = setTimeout(submitEndTurnRequest, END_TURN_HOLD_MS);
+}
+
+function cancelEndTurnHold() {
+  if (endTurnHoldTimer !== null) {
+    clearTimeout(endTurnHoldTimer);
+    endTurnHoldTimer = null;
+  }
+  const btn = document.getElementById('playerEndTurnBtn');
+  if (btn) btn.classList.remove('holding');
+}
+
+async function submitEndTurnRequest() {
+  endTurnHoldTimer = null;
+  const btn = document.getElementById('playerEndTurnBtn');
+  if (!btn || endTurnRequestInFlight || !playerSyncCode || !playerSyncSlot ||
+      playerActState !== 1 || playerRevealState !== 1) {
+    cancelEndTurnHold();
+    return;
+  }
+
+  endTurnRequestInFlight = true;
+  btn.disabled = true;
+  btn.classList.remove('holding');
+  btn.textContent = 'SENDING…';
+  try {
+    // Atomic update: HOST receives the request while both shared flags clear.
+    await db.ref(`sessions/${playerSyncCode}`).update({
+      turnRequest: {
+        type: 'end',
+        slot: playerSyncSlot,
+        ts: firebase.database.ServerValue.TIMESTAMP
+      },
+      'turnAction/act': 0,
+      'turnAction/reveal': 0
+    });
+
+    // The write was acknowledged; immediately reset this page's local UI too.
+    playerActState = 0;
+    playerRevealState = 0;
+    mapsSelectedCard = null;
+    mapsRevealLocked = false;
+    const actBtn = document.getElementById('playerActBtn');
+    const revealBtn = document.getElementById('playerRevealBtn');
+    if (actBtn) actBtn.classList.remove('checked');
+    if (revealBtn) {
+      revealBtn.classList.remove('checked', 'locked', 'revealing');
+      revealBtn.disabled = false;
+      revealBtn.textContent = 'REVEAL';
+    }
+    hideMapsCardOverlay();
+    updateEndTurnButton();
+  } catch (error) {
+    console.error('Failed to send end-turn request:', error);
+    btn.disabled = false;
+    btn.textContent = 'TRY AGAIN';
+  } finally {
+    endTurnRequestInFlight = false;
+  }
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -17068,16 +17216,12 @@ function togglePlayerReveal() {
   playerRevealState = playerRevealState === 1 ? 0 : 1;
   btn.classList.toggle('checked', playerRevealState === 1);
   
-  // Show/hide MAPS card overlay based on state
-  if (playerRevealState === 1) {
-    showMapsCardOverlay();
-  } else {
-    hideMapsCardOverlay();
-    resetPlayerReveal();
-  }
+  // REVEAL is currently a state toggle only. Its former MAPS overlay
+  // belongs to the disabled WALKER-page workflow and is intentionally inactive.
   
   // Sync to Firebase
   syncTurnActionToFirebase();
+  updateEndTurnButton();
 }
 
 function syncTurnActionToFirebase() {
@@ -17089,8 +17233,6 @@ function syncTurnActionToFirebase() {
 }
 
 function syncTurnActionUI(actChecked, revealChecked) {
-  const prevRevealState = playerRevealState;
-
   playerActState = actChecked ? 1 : 0;
   playerRevealState = revealChecked ? 1 : 0;
 
@@ -17100,15 +17242,8 @@ function syncTurnActionUI(actChecked, revealChecked) {
   if (actBtn) actBtn.classList.toggle('checked', actChecked);
   if (revealBtn) revealBtn.classList.toggle('checked', revealChecked);
 
-  // Mirror the overlay side-effects that togglePlayerReveal drives locally,
-  // but only when reveal state actually changes (avoids re-triggering on every Firebase echo).
-  if (prevRevealState !== playerRevealState) {
-    if (revealChecked) {
-      showMapsCardOverlay();
-    } else {
-      hideMapsCardOverlay();
-    }
-  }
+  // REVEAL no longer drives the legacy MAPS overlay.
+  updateEndTurnButton();
 }
 
 </script>
