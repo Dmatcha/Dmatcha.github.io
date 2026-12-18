@@ -163,7 +163,15 @@
       "name": "First Harbour",
       "summary": "A massive, extensive harbour and port system, ruined beyond repair, strewn with remnants.",
       "description": "The First Harbour is remembered by very few, with even fewer records remaining. It was built and used before any kingdom or even the new calendar. The legacy of the old world crumbles into the surrounding ocean currents, as do the memories and sins of the past. What ships could be repurposed have long been stolen, along with anything else half as useful. \nThose who've laid eyes upon this place hold the memory in silence, as grave as the place itself.\n\nDo not come here.\n\nDO not look back.",
-      "geometry": {"type":"Point","coordinates":[1500,500]}
+      "geometry": {"type":"Point","coordinates":[1520,620]}
+    },
+        {
+      "id": "old-distillery",
+      "type": "location",
+      "name": "Decommissioned Distillery",
+      "summary": "An old soulgem distillery retrofitted for experiments...",
+      "description": "Known to a handful of the most powerful, operations began years and years ago to rebuild this facility. Its purpose was to push the limits of understanding regarding soulgem creation. The cataclysmic destruction was, perhaps, no accident. However, incited events following said disaster were definitely not foreseen...",
+      "geometry": {"type":"Point","coordinates":[1480,666]}
     }
 
   ]
