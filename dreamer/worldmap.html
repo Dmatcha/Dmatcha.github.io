@@ -273,7 +273,9 @@ function shape(g) {
 }
 
 function build(data) {
-  const t = TYPES[data.type] || TYPES.other;
+  const base = TYPES[data.type] || TYPES.other;
+  // optional per-feature "color": "#rrggbb" overrides the type colour (used for highlight + badge)
+  const t = /^#[0-9a-f]{3,8}$/i.test(data.color || '') ? { ...base, color: data.color } : base;
   const g = data.geometry;
   const F = { data, t, hl: false, layers: [] };
   const common = { bubblingMouseEvents: false };
