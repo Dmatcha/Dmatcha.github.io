@@ -97,6 +97,8 @@
       "name": "Tswey'Shan",
       "summary": "Capital of Emerald.",
       "description": "Capital of the Emeraldians (Lyu'ren). If you do not die from the ruins themself, you may be put to death for having trespassed in the forbidden lands of Emerald.",
+      "parent": "emerald",
+      "color": "#3df03d",
       "geometry": {"type":"Point","coordinates":[2638,2212]}
     },
     {
@@ -105,6 +107,8 @@
       "name": "Rubis",
       "summary": "Capital of Ruby.",
       "description": "Capital of the Rubites (rubois). A peaceful place where one can live and die without much strife (and with even less education!). Known for their sense of humour and strange compliments, Rubian folk are fondly remembered by most. \nHome of the Stormcrow Taverns and Inns, found ubiquitously across all of Halsefa!",
+      "parent": "ruby",
+      "color": "#ff3d85",
       "geometry": {"type":"Point","coordinates":[3101,1872]}
     },
     {
@@ -123,6 +127,8 @@
       "name": "Top",
       "summary": "Capital of Topaz.",
       "description": "Capital of Topaz and a megacity of over 100 million people. Walled rings spread outward from an elevated centre; unwalled Low Town lies below it. The greatest place in all of Halsefa!",
+      "parent": "topaz",
+      "color": "#ffe81a",
       "geometry": {"type":"Point","coordinates":[4210,2242]}
     },
     {
@@ -131,6 +137,8 @@
       "name": "Granatius",
       "summary": "Capital of Garnet.",
       "description": "Capital of the Garnetians (Granato). At odds with Topaz, the Garnet Queen seeks to unite her sisters ruling in Citrine and Ruby against their mother. With the Grand Cascades at her back, the capital is known for its abrupt nightfall in the lower parts.",
+      "parent": "garnet",
+      "color": "#ff5a1f",
       "geometry": {"type":"Point","coordinates":[5083,1798]}
     },
     {
@@ -139,6 +147,8 @@
       "name": "Shougan",
       "summary": "Capital of Amethyst.",
       "description": "Capital of the Amyrian folks (shoujin), Amyr (Shougan) is a mysterious place. As the entire kingdom engages in isolation, save for the trade with Calleyway Ogres, we can only imagine their capital as it was known by older maps...",
+      "parent": "amethyst",
+      "color": "#b84dff",
       "geometry": {"type":"Point","coordinates":[4800,611]}
     },
     {
@@ -147,6 +157,8 @@
       "name": "Citrinea",
       "summary": "Capital of Citrine.",
       "description": "Capital of the Citrinians. The castle has a unique design, with the women of the ruling royal family and their all-women staff living most of their lives along the top floor. Queen Citrine is known to be quite kind and very bright, she abhors the feud between her mother and sisters.",
+      "parent": "citrine",
+      "color": "#e8791c",
       "geometry": {"type":"Point","coordinates":[5605,2975]}
     },
     {
@@ -155,6 +167,8 @@
       "name": "The Island",
       "summary": "A holding zone turned exile colony, in the forbidden lands of old Emerald.",
       "description": "The Island was formerly a holding zone for processing mass immigration and offloaded resources fron the First Harbour. It first housed endless tanks and massive containers of resources and materials, before being flooded with immigrants and refugees. The first railway on the I.R.O.N. ran from the First Harbour around the peninsula to a bridge to the Island, then was extended inland to move both resources and people elsewhere across the continent.\n\nToday it lies in the forbidden lands of old Emerald, forbidden since the fall of the Jade Empire. Topaz and others abandon exiles and criminals here, and it has developed its own culture. The bridge is guarded and managed by Topaz, the only people allowed to enter old Emerald's borders.",
+      "parent": "topaz",
+      "color": "#ffe81a",
       "geometry": {"type":"Point","coordinates":[1850,1590]}
     },
         {
@@ -163,6 +177,8 @@
       "name": "First Harbour",
       "summary": "A massive, extensive harbour and port system, ruined beyond repair, strewn with remnants.",
       "description": "The First Harbour is remembered by very few, with even fewer records remaining. It was built and used before any kingdom or even the new calendar. The legacy of the old world crumbles into the surrounding ocean currents, as do the memories and sins of the past. What ships could be repurposed have long been stolen, along with anything else half as useful. \nThose who've laid eyes upon this place hold the memory in silence, as grave as the place itself.\n\nDo not come here.\n\nDo not look back.",
+      "parent": "emerald",
+      "color": "#f2f2f2",
       "geometry": {"type":"Point","coordinates":[1530,835]}
     },
         {
@@ -171,6 +187,8 @@
       "name": "Decommissioned Distillery",
       "summary": "An old soulgem distillery retrofitted for experiments...",
       "description": "Known to a handful of the most powerful, operations began years and years ago to rebuild this facility. Its purpose was to push the limits of understanding regarding soulgem creation. The cataclysmic destruction was, perhaps, no accident. However, incited events following said disaster were definitely not foreseen...",
+      "parent": "topaz",
+      "color": "#ffe81a",
       "geometry": {"type":"Point","coordinates":[1482,966]}
     }
 
