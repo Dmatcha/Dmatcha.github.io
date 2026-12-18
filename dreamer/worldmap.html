@@ -317,8 +317,10 @@ function build(data) {
 }
 
 function refresh() {
+  const act = new Set();
+  for (const A of [hovered, armed, selected]) if (A) { act.add(A); if (A.parent) act.add(A.parent); }
   for (const F of all) {
-    const on = F === hovered || F === armed || F === selected;
+    const on = act.has(F);
     if (on !== F.hl) { F.hl = on; F.style(on); }
   }
 }
@@ -484,6 +486,8 @@ if (PICK) {
           F.layers.forEach(l => l.addTo(layer));
         } catch (err) { console.warn('Skipping feature', d && d.id, err.message); }
       }
+      // optional "parent": id of a feature that should light up together with this one
+      for (const F of all) if (F.data.parent) F.parent = all.find(x => x.data.id === F.data.parent) || null;
       const want = hash.get('f') && all.find(F => F.data.id === hash.get('f'));
       if (want) openFeature(want, { fly: true });
     })
