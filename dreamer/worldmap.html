@@ -272,6 +272,11 @@ function shape(g) {
   throw new Error('unsupported geometry ' + g.type);
 }
 
+// Ring colour for location markers on hover: white by default.
+// Change the default here, or set "ringColor": "#rrggbb" on a single location in features.json.
+const RING_DEFAULT = '#ffffff';
+const RING = d => /^#[0-9a-f]{3,8}$/i.test(d.ringColor || '') ? d.ringColor : RING_DEFAULT;
+
 function build(data) {
   const base = TYPES[data.type] || TYPES.other;
   // optional per-feature "color": "#rrggbb" overrides the type colour (used for highlight + badge)
@@ -295,7 +300,7 @@ function build(data) {
     F.layers = [F.glow, F.hit];
   } else if (g.type === 'Point') {
     const p = shape(g), [x, y] = g.coordinates;
-    F.glow = L.circleMarker(p, { pane: 'points', radius: 13, color: t.color, weight: 3.5, opacity: 0, fill: false,
+    F.glow = L.circleMarker(p, { pane: 'points', radius: 13, color: RING(data), weight: 3.5, opacity: 0, fill: false,
       interactive: false, className: 'wm-glow' });
     F.hit = L.circleMarker(p, { ...common, pane: 'points', radius: coarse ? 24 : 17, stroke: false,
       fillColor: '#000', fillOpacity: 0 });
