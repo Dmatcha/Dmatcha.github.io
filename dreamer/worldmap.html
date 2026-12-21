@@ -141,7 +141,8 @@ const CFG = {
   width: 7680, height: 4320,     // pixel size of the full-resolution source image
   tileSize: 256,
   maxNativeZoom: 5,              // highest tile folder number (0 .. 5 for 7680x4320 at 256px)
-  extraZoom: 2,                  // zoom steps allowed beyond native resolution (tiles are upscaled)
+  maxZoom: 4,                    // furthest the visitor can zoom in (5 = full 7680 px resolution, 4 = half). Lower = less zoom.
+  extraZoom: 2,                  // only used if maxZoom is removed: steps allowed beyond native resolution
   backdropZoom: 2,               // low-res tile level kept underneath as an instant backdrop
   base: 'worldmap/',             // folder (relative to this page) holding the tile folders
   ext: 'webp',
@@ -206,7 +207,7 @@ const TRANSPARENT = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABA
 let saver = false;
 const urlFor = key => `${CFG.base}${CFG.layers[key]}${saver ? CFG.liteSuffix : ''}/{z}/{y}/{x}.${CFG.ext}`;
 const tileOpts = {
-  tileSize: CFG.tileSize, minNativeZoom: 0, maxNativeZoom: MAXN, maxZoom: MAXN + CFG.extraZoom,
+  tileSize: CFG.tileSize, minNativeZoom: 0, maxNativeZoom: MAXN, maxZoom: CFG.maxZoom ?? (MAXN + CFG.extraZoom),
   noWrap: true, bounds, errorTileUrl: TRANSPARENT, keepBuffer: 3
 };
 const sets = {};
@@ -431,7 +432,7 @@ function ensureVisible(F) {
 function flyTo(F) {
   const pad = panelPad();
   map.flyToBounds(F.focus, { paddingTopLeft: [50, 70], paddingBottomRight: [pad.x + 50, pad.y + 50],
-    maxZoom: MAXN + 1, duration: 0.9 });
+    maxZoom: Math.min(MAXN + 1, CFG.maxZoom ?? (MAXN + 1)), duration: 0.9 });
 }
 function openFeature(F, opts = {}) {
   selected = F; armed = null; hovered = null; hideTip();

@@ -190,6 +190,212 @@
       "parent": "topaz",
       "color": "#ffe81a",
       "geometry": {"type":"Point","coordinates":[1482,966]}
+    },
+    {
+      "id": "outer-halsefa",
+      "type": "other",
+      "name": "Outer Halsefa",
+      "summary": "The peninsula of north-western Emerald.",
+      "geometry": {"type":"Point","coordinates":[2100,1220]}
+    },
+    {
+      "id": "east-gate",
+      "type": "location",
+      "name": "East Gate",
+      "summary": "A gate in the east of old Emerald.",
+      "description": "REPLACEME.",
+      "geometry": {"type":"Point","coordinates":[2325,1690]}
+    },
+    {
+      "id": "westemer",
+      "type": "other",
+      "name": "Westemer",
+      "summary": "West Emerald.",
+      "description": "Colloquially referred to as Westemer.",
+      "geometry": {"type":"Point","coordinates":[2155,2285]}
+    },
+    {
+      "id": "estemer",
+      "type": "other",
+      "name": "Estemer",
+      "summary": "East Emerald.",
+      "description": "Colloquially referred to as Estemer.",
+      "geometry": {"type":"Point","coordinates":[3000,2715]}
+    },
+    {
+      "id": "nevermoore",
+      "type": "location",
+      "name": "Nevermoore",
+      "summary": "A town on the Emerald-Ruby border.",
+      "description": "REPLACEME.",
+      "geometry": {"type":"Point","coordinates":[2605,2040]}
+    },
+    {
+      "id": "zephyr",
+      "type": "location",
+      "name": "Zephyr",
+      "summary": "A village nestled in the valley along southern Ruby's mountains.",
+      "description": "REPLACEME.",
+      "geometry": {"type":"Point","coordinates":[2945,2195]}
+    },
+    {
+      "id": "the-meadows",
+      "type": "location",
+      "name": "The Meadows",
+      "summary": "Farming district in Ruby.",
+      "description": "REPLACEME.",
+      "geometry": {"type":"Point","coordinates":[3380,1555]}
+    },
+    {
+      "id": "havenar",
+      "type": "location",
+      "name": "Havenar",
+      "summary": "A town in Ruby comprised of Topazian hopefuls.",
+      "description": "REPLACEME.",
+      "geometry": {"type":"Point","coordinates":[3595,1985]}
+    },
+    {
+      "id": "darkwood",
+      "type": "other",
+      "name": "Darkwood",
+      "summary": "Forest haunted by beasts, ghosts, and bees.",
+      "description": "REPLACEME.",
+      "geometry": {"type":"Point","coordinates":[3845,1255]}
+    },
+    {
+      "id": "the-nexus",
+      "type": "location",
+      "name": "The Nexus",
+      "summary": "Unaffiliated micro-city responsible for maintaining the trains.",
+      "description": "REPLACEME.",
+      "geometry": {"type":"Point","coordinates":[4070,1640]}
+    },
+    {
+      "id": "dusk-plains",
+      "type": "other",
+      "name": "Dusk Plains",
+      "summary": "Plains in Calleyway.",
+      "description": "A desolate, albeit breathtaking place.",
+      "geometry": {"type":"Point","coordinates":[4270,1487]}
+    },
+    {
+      "id": "freeheart-sea",
+      "type": "other",
+      "name": "Freeheart Sea",
+      "summary": "Inland sea beside Top with a fortified passage to the Sapphirean Sea.",
+      "description": "REPLACEME.",
+      "geometry": {"type":"Point","coordinates":[3945,2270]}
+    },
+    {
+      "id": "low-town",
+      "type": "location",
+      "name": "Low Town",
+      "summary": "The unwalled lower city of Top.",
+      "description": "Low Town is unwalled and hums between two major mountain-fed rivers.",
+      "geometry": {"type":"Point","coordinates":[4870,2630]}
+    },
+    {
+      "id": "grand-cascades",
+      "type": "other",
+      "name": "Grand Cascades",
+      "summary": "Mountain range at the back of Garnet.",
+      "description": "The foothills of the Grand Cascades, with mineral-rich lakes and rivers, let Garnet grow almost anything.",
+      "geometry": {"type":"Point","coordinates":[4850,1740]}
+    },
+    {
+      "id": "great-lake-garnet",
+      "type": "other",
+      "name": "Great Lake Garnet",
+      "summary": "A great lake.",
+      "description": "REPLACEME.",
+      "geometry": {"type":"Point","coordinates":[5177,1495]}
+    },
+    {
+      "id": "the-prairies",
+      "type": "other",
+      "name": "The Prairies",
+      "summary": "Grasslands in Garnet.",
+      "description": "REPLACEME.",
+      "geometry": {"type":"Point","coordinates":[5740,2155]}
+    },
+    {
+      "id": "mivinium",
+      "type": "other",
+      "name": "Mivinium",
+      "summary": "The rich river delta of northern Citrine.",
+      "geometry": {"type":"Point","coordinates":[5146,2498]}
+    },
+    {
+      "id": "great-lake-citrine",
+      "type": "other",
+      "name": "Great Lake Citrine",
+      "summary": "A great lake.",
+      "description": "REPLACEME.",
+      "geometry": {"type":"Point","coordinates":[5640,2565]}
+    },
+    {
+      "id": "oergrove",
+      "type": "other",
+      "name": "Oergrove",
+      "summary": "Apple-growing countryside in Citrine.",
+      "description": "Frost and snow north of the river sweeten the apples of Oergrove, among other fruit.",
+      "geometry": {"type":"Point","coordinates":[5490,2780]}
+    },
+    {
+      "id": "gauul",
+      "type": "location",
+      "name": "Gauul",
+      "summary": "Mining foretress near the Topazian border.",
+      "description": "Gauul is a reserve near the Topaz border that historically provided Topaz with the resources to grow into the sprawling megacity it is today.",
+      "geometry": {"type":"Point","coordinates":[4640,2950]}
+    },
+    {
+      "id": "hinterlin-gauul-mines",
+      "type": "other",
+      "name": "Hinterlin Gauul Mines",
+      "summary": "Mines in the Citrine desert.",
+      "description": "The west and south of Citrine are desert, home to the Hinterlin-Gauul Mines. If you can make it past the creatures whom've taken up roost in the upper floors, treasures await those who can survive deep into the darkness below.",
+      "geometry": {"type":"Point","coordinates":[4870,3180]}
+    },
+    {
+      "id": "south-sands-of-citrine",
+      "type": "other",
+      "name": "South Sands of Citrine",
+      "summary": "Desert in southern Citrine.",
+      "description": "The climate is strange enough to allow berries, cacao, and coffee to grow across certain slices of the deslote wastes. Storms leave behind strange glass with many uses.",
+      "geometry": {"type":"Point","coordinates":[4705,3435]}
+    },
+    {
+      "id": "citrine-sea",
+      "type": "other",
+      "name": "Citrine Sea",
+      "summary": "Inland sea in Citrine.",
+      "description": "REPLACEME.",
+      "geometry": {"type":"Point","coordinates":[4630,3820]}
+    },
+    {
+      "id": "riverbane-jungle",
+      "type": "other",
+      "name": "Riverbane Jungle",
+      "summary": "Jungle beside Zaffiro. ",
+      "description": "History's attempts at various cultivars remain to this day, although not as plentiful nor as safe as those grown across the many islands in the Sapphirean Sea. Provides a steady minimum supply for trade with Topaz, although of noticeable lack in quality.",
+      "geometry": {"type":"Point","coordinates":[3460,2625]}
+    },
+    {
+      "id": "zidor",
+      "type": "location",
+      "name": "Zidor",
+      "summary": "A collection of five major checkpoints at the mouth of the river leading to Zaffiro.",
+      "description": "Carefully guarded by the fragile ruling families of Sapphire. Passage in or around this area requires an escort vessel approved by any of the families. Island communities lacking resources to survive the year may venture upriver into the capital in order to make trade with Zaffiro.",
+      "geometry": {"type":"Point","coordinates":[3540,3142]}
+    },
+    {
+      "id": "the-straits",
+      "type": "other",
+      "name": "The Straits",
+      "summary": "Waters across the southern isles of Sapphire.",
+      "description": "It is of utmost importance the status of the Straits be communicated across Sapphire, if not all of Halsefa. The currents dictate the safety of trade across the coast of the entire continent. If the waters be unwell, ships sailing toward the Straits' Lighthouse will be ushered seaward, trading risk of death for risks of piracy. Some may gamble and ride the torrents out into the ocean, hoping to cut both losses and travel time... Although they may well lose everything...",
+      "geometry": {"type":"Point","coordinates":[3850,3930]}
     }
 
   ]
