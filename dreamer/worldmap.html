@@ -198,6 +198,7 @@ const map = L.map('map', {
 });
 L.control.zoom({ position: 'topleft' }).addTo(map);
 map.createPane('backdrop').style.zIndex = 150;   // below the sharp tiles (200)
+map.createPane('mask').style.zIndex = 300;       // hides tile padding outside the image
 map.createPane('regions').style.zIndex = 410;
 map.createPane('lines').style.zIndex = 420;
 map.createPane('points').style.zIndex = 430;
@@ -250,6 +251,11 @@ function updateMinZoom() {
 map.fitBounds(bounds, { animate: false });
 updateMinZoom();
 map.setMaxBounds(bounds.pad(0.06));
+// Edge tiles are padded out to 256x256. Whatever colour that padding came out as (vips defaults to
+// white without --background 0), paint it black so the map always looks cleanly framed and centred.
+const maskOpts = { pane: 'mask', stroke: false, fillColor: '#000', fillOpacity: 1, interactive: false };
+L.rectangle([toLL(CFG.width, -CFG.height), toLL(CFG.width * 2, CFG.height * 2)], maskOpts).addTo(map);
+L.rectangle([toLL(-CFG.width, CFG.height), toLL(CFG.width * 2, CFG.height * 2)], maskOpts).addTo(map);
 map.on('resize', updateMinZoom);
 
 /* ---------- features ---------- */
