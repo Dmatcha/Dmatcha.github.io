@@ -196,6 +196,7 @@
       "type": "other",
       "name": "Outer Halsefa",
       "summary": "The peninsula of north-western Emerald.",
+      "description": "The railway along the east side can no longer be traveled by the I.R.O.N., and the west side can only be traversed via train from the east gate station up to the Island station. Traveling across the peninsula is difficult and dangerous, with knights refusing any call to action during winter. This has allowed the peninsula to become overgrown and infested with all manner of beasts and rare fauna. Outer Halsefa receives a heap of snow during winter, so much so that it is a common pastime for the royals and elites wintering on the West Isles sail out to take in the sights. During the day, at certain angles, the railway line can be seen glinting behind foliage.",
       "geometry": {"type":"Point","coordinates":[2100,1220]}
     },
     {
@@ -203,7 +204,7 @@
       "type": "location",
       "name": "East Gate",
       "summary": "A gate in the east of old Emerald.",
-      "description": "REPLACEME.",
+      "description": "The massive, unbelieavable structure was once a symbol of welcoming, denoting the embarkment of folks into the brand new continent. Now, what remains is a symbol of lost hope: those venturing through its maw are bound for the Island, where doomed criminals and exiles meet the end of their days. Knights escorting said doomed persons are forbidden from approaching or investigating the East Gate in any way. Rumours escaped the mouths of some knights resting in Nevermoore that under certain circumstances, the East Gate activates in some fashion...",
       "geometry": {"type":"Point","coordinates":[2325,1690]}
     },
     {
@@ -211,7 +212,7 @@
       "type": "other",
       "name": "Westemer",
       "summary": "West Emerald.",
-      "description": "Colloquially referred to as Westemer.",
+      "description": "Colloquially referred to as Westemer. Westemer is known to receive half as much snow as seen in Outer Halsefa. From the outskirts of its borders, old fields of rice and other crops can be seen beneath new, unrelenting forests. It is widely believed to now be Darkwood, as few brave enough or crazy enough to venture inward from Nevermoore, or some escapees from the Island, have told tales of finding themselves in Calleyway soon after losing sight of the forest's edge.",
       "geometry": {"type":"Point","coordinates":[2155,2285]}
     },
     {
@@ -219,7 +220,7 @@
       "type": "other",
       "name": "Estemer",
       "summary": "East Emerald.",
-      "description": "Colloquially referred to as Estemer.",
+      "description": "Colloquially referred to as Estemer. Picked clean by Saphhirean lawbreakers, what remains of Estemer are few whispers of settlements, roads, and other great structures. In fact, a Sapphirean city-to-be grows steadily in the pilfered ruins of an old Emerald outpost on the southern tip of Estemer.",
       "geometry": {"type":"Point","coordinates":[3000,2715]}
     },
     {
@@ -227,7 +228,7 @@
       "type": "location",
       "name": "Nevermoore",
       "summary": "A town on the Emerald-Ruby border.",
-      "description": "REPLACEME.",
+      "description": "Managed by Topaz, this town was first meant as a respite before making the hard trek north to the East Gate station, escorting prisoners and exiles. Over time, labourers were brought to perform seasonal mining or harvesting around the neighbouring Emeraldian lands. Although many a tale and tavern song are sung of Nevermoore, you'll find none of them alive in the town itself. Incoming knights have sometimes spilled both their drink and their secrets, sights of strange things just over yonder in Emerald lands. This has made for a subtle economy of looters and adventurers looking to turn these rumours into coin, so long as they can evade being seen in the forbidden lands...",
       "geometry": {"type":"Point","coordinates":[2605,2040]}
     },
     {
@@ -235,7 +236,7 @@
       "type": "location",
       "name": "Zephyr",
       "summary": "A village nestled in the valley along southern Ruby's mountains.",
-      "description": "REPLACEME.",
+      "description": "Kept under close watch by rotating bands of Knights, was originally founded by Emeraldians escaping the fall of the Jade Empire. Caches can still be found in the nearby mountains, full of old Jadian technology. Without a Jadian hand, however, their use is often impossible. In addition, the beasts and abominations crawling the forbidden Emerald lands often meander through Zephyr, putting the knights to work. Still, if one happens to find themselves stumbling through the border patrol, a great bounty may be had, if only you could survive long enough along the short journey to the ruined capital...",
       "geometry": {"type":"Point","coordinates":[2945,2195]}
     },
     {
@@ -243,7 +244,7 @@
       "type": "location",
       "name": "The Meadows",
       "summary": "Farming district in Ruby.",
-      "description": "REPLACEME.",
+      "description": "Known for the breathtaking views of colourful flowers used in medicines, residences cluster in small pockets, never quite reaching the title of village. Despite this, knights are known to collect taxes going door-to-door, making collections take weeks. In more recent times, folks have agreed to consolidate tax payments and trade markets in exchange for limiting both to only take place during Spring and Fall. Farm families here are quite defensive of their trades.",
       "geometry": {"type":"Point","coordinates":[3380,1555]}
     },
     {
@@ -251,7 +252,7 @@
       "type": "location",
       "name": "Havenar",
       "summary": "A town in Ruby comprised of Topazian hopefuls.",
-      "description": "REPLACEME.",
+      "description": "As many await their approval to immigrate into Topaz, some yield to the oppression of time itself and settle at the bustling crossroads on Ruby: Havenar. With many choosing to move further out into Ruby after staying a while in Havenar, its houses are never quite full of life as they ought to be. So, those who call it home welcome others into theirs. Havenarians love gossip, and are among the first to know when the royal convoys set out for the islands. Knights caravans are fond of Havenar and are known to be quite soft toward folks here.",
       "geometry": {"type":"Point","coordinates":[3595,1985]}
     },
     {
@@ -259,7 +260,7 @@
       "type": "other",
       "name": "Darkwood",
       "summary": "Forest haunted by beasts, ghosts, and bees.",
-      "description": "REPLACEME.",
+      "description": "Shared between the folks of both Ruby and Calleyway, the Darkwood remains a strange and mysterious place. Best to heed to the roads, as losing sight of them can leave you wandering into somewhere much, much farther than you think. Still, there are a few families making a living here, harnessing the plentiful bees one can find buzzing about. Beware if you should find yourself lost in the Darkwood at night, know ye shall never find solace upon any house: none will open their door, for they alone know the horrors afoot when the sun sets. Rubian folk respect the Darkwood where others fear it, and this makes for a salient cultural distinction.",
       "geometry": {"type":"Point","coordinates":[3845,1255]}
     },
     {
@@ -267,15 +268,15 @@
       "type": "location",
       "name": "The Nexus",
       "summary": "Unaffiliated micro-city responsible for maintaining the trains.",
-      "description": "REPLACEME.",
-      "geometry": {"type":"Point","coordinates":[4070,1640]}
+      "description": "The Nexus prides itself on its autonomy and economic power relative to the kingdoms that surround it. Within its walls of old decommissioned metal and spokes, its inhabitants live an egalitarian, bohemian lifestyle. When many speak of Calleyway, many envision what they know of the Nexus as being the norm. When the automated trains found on the I.R.O.N. head toward the Nexus, they will stop and indicate points for maintenance. As thanks for performing this task, as it benefits the continent, Topaz sends caravans of goods and silver. Prior to arrest or conviction, some may flee to the Nexus before disappearing forever: either never setting foot outside again, or finding themselves cast out into Calleyway.",
+      "geometry": {"type":"Point","coordinates":[4070,1865]}
     },
     {
       "id": "dusk-plains",
       "type": "other",
       "name": "Dusk Plains",
       "summary": "Plains in Calleyway.",
-      "description": "A desolate, albeit breathtaking place.",
+      "description": "A desolate, albeit breathtaking place. The lands here do not lend themselves to cultivation of, well, anything. The fauna have adapted, taking advantage of the strange lingering sunlight seen glowing beneath the surface for the minutes after sunfall. This makes the night so much more abrupt, and dangerous. As some beasts and other creatures take advantage of this night blindness, predators may strike swiftly and unseen. Still, few have learned to live in these lands. You should never take them as a friend, for one day you may no longer be useful...",
       "geometry": {"type":"Point","coordinates":[4270,1487]}
     },
     {
@@ -283,7 +284,7 @@
       "type": "other",
       "name": "Freeheart Sea",
       "summary": "Inland sea beside Top with a fortified passage to the Sapphirean Sea.",
-      "description": "REPLACEME.",
+      "description": "Teeming with aquatic life, Freeheart Sea is beloved by all Topazian peoples. It is tradition to swim in its waters at least once every summer. Ships sail through an intricate mountain passage that gives way to the Sapphirean Sea.",
       "geometry": {"type":"Point","coordinates":[3945,2270]}
     },
     {
@@ -291,7 +292,7 @@
       "type": "location",
       "name": "Low Town",
       "summary": "The unwalled lower city of Top.",
-      "description": "Low Town is unwalled and hums between two major mountain-fed rivers.",
+      "description": "Low Town is unwalled and hums between two major mountain-fed rivers. With crowded residences fighting for breathing room, folks use what little soil is left to grow morsels of food to help ease the pressure on their coinpurse. While comparisons are made with Havenar, Low Town folks are almost too proud to boast of their citizenship to Topaz. Their pride is perhaps the major reason they abide by the taxes levied on their communities. While Stormcrow Taverns are far fewer here, you can find more local, bespoke Inns and Taverns instead.",
       "geometry": {"type":"Point","coordinates":[4870,2630]}
     },
     {
@@ -299,7 +300,7 @@
       "type": "other",
       "name": "Grand Cascades",
       "summary": "Mountain range at the back of Garnet.",
-      "description": "The foothills of the Grand Cascades, with mineral-rich lakes and rivers, let Garnet grow almost anything.",
+      "description": "The foothills of the Grand Cascades, with mineral-rich lakes and rivers, let Garnet grow almost anything. They are named after their uniformity in height and shapes, which gradually shrink and flatten the farther east from Topaz you look. After the thaw of winter, springs and lakes form from the slinking of waters flowing through the mountain valleys. With these temporal rivers and lakes at their lowest in the heat of summer, it makes traversal across the Grand Cascades difficult and dangerous for most of the year. This provides a natural wall between the feuding kingdoms of Topaz and Garnet.",
       "geometry": {"type":"Point","coordinates":[4850,1740]}
     },
     {
@@ -307,15 +308,15 @@
       "type": "other",
       "name": "Great Lake Garnet",
       "summary": "A great lake.",
-      "description": "REPLACEME.",
+      "description": "The smallest of the Great Lakes, it hides the greatest treasures: tonnes of oldworld items sleep beneath the surface. To the northwest, just before the border with Amethyst, lay the ruins of some ancient place. While most of it has been recycled by Amethyst, Garnet sends research groups across the lake often in search of treasures and weapons that may aid her in her plight against Topaz. Locked doors stand, indestructible, leading to some unknowable abyss beneath the ruins beside the lake. Close to the east side, a gap in the White Wall of Amethyst taunts Garnet's adventurers. Eons ago, it is thought some would disembark from the Garnet Lakeside station and ferry over to Amethyst. If so, perhaps the wall was built alongside the construction of the I.R.O.N., unless...",
       "geometry": {"type":"Point","coordinates":[5177,1495]}
     },
     {
       "id": "the-prairies",
       "type": "other",
       "name": "The Prairies",
-      "summary": "Grasslands in Garnet.",
-      "description": "REPLACEME.",
+      "summary": "Grasslands and farmlands in Garnet.",
+      "description": "Flat as far as the eye can see, the Prairies has been the undesputed breadbasket of Halsefa. Taking from all the lessons learned by her older sister of Ruby, Garnet plotted and planned and perfected the mass production of foods, intermingling plantlife to promote the eternal health and viritlity of soil. It is said farm families school their own children by necessity: any time spent learning anything else would otherwise require a lifetime to learn. Moreso, should any be born with talent for magicks, they are more often put to work on farms instead of sent to academies. This has changed in recent times, as Garnet moves from defender to aggressor in its battles with Topaz. Whispers of talented children being taken in the night, with piles of gold left in their place.",
       "geometry": {"type":"Point","coordinates":[5740,2155]}
     },
     {
@@ -323,6 +324,7 @@
       "type": "other",
       "name": "Mivinium",
       "summary": "The rich river delta of northern Citrine.",
+      "description": "Known as a place of great revelry, where travelers from all over convene to take part in festivals. This reputation is undoubtably earned by the quality of fruits and the cheapness of chicken, which Citrine itself is equally famous for. As the West Isles are to Topaz and Ruby, the royal and elite families of Citrine attend the spring and fall festivals in Mivinium without fail. An invitation is sent by the queen to her mother and sisters for each of these annual events. Sadly, times have flown by with these letters unanswered.",
       "geometry": {"type":"Point","coordinates":[5146,2498]}
     },
     {
@@ -330,7 +332,7 @@
       "type": "other",
       "name": "Great Lake Citrine",
       "summary": "A great lake.",
-      "description": "REPLACEME.",
+      "description": "Although officially of Citrinean rule, Garnet holds a well-maintained port with military presence along the edge of this lake, and frequents the rivers north and south moreso than the lake of her own namesake. Indeed, this lake is used more as a show of power, that Garnet is both ready to defend herself from her sister in the south as she is ready to welcome her in unification.",
       "geometry": {"type":"Point","coordinates":[5640,2565]}
     },
     {
@@ -338,7 +340,7 @@
       "type": "other",
       "name": "Oergrove",
       "summary": "Apple-growing countryside in Citrine.",
-      "description": "Frost and snow north of the river sweeten the apples of Oergrove, among other fruit.",
+      "description": "Frost and snow north of the river sweeten the apples of Oergrove, among other fruit. Oergrove is emblematic of Citrines unspoken ambivalence to the feud she finds herself sat between. The folks here live routine lives, raising livestock and tending to mixed groves and plantations, bringing in well enough coin to support the kingdom on their own. Unlike their counterparts in other regions, they are proud to send their children to academies and political schools.",
       "geometry": {"type":"Point","coordinates":[5490,2780]}
     },
     {
@@ -346,7 +348,7 @@
       "type": "location",
       "name": "Gauul",
       "summary": "Mining foretress near the Topazian border.",
-      "description": "Gauul is a reserve near the Topaz border that historically provided Topaz with the resources to grow into the sprawling megacity it is today.",
+      "description": "Gauul is a reserve near the Topaz border that historically provided Topaz with the resources to grow into the sprawling megacity it is today. Now, it is poised as a tacit defense against Topaz' expansion into the southern sands. While much of its equipment has been untouched in decades due to the infestation of monsters and horrors in the mines, the gunnery and other long-range weapons sit in pristine condition, should they ever be needed.",
       "geometry": {"type":"Point","coordinates":[4640,2950]}
     },
     {
@@ -354,7 +356,7 @@
       "type": "other",
       "name": "Hinterlin Gauul Mines",
       "summary": "Mines in the Citrine desert.",
-      "description": "The west and south of Citrine are desert, home to the Hinterlin-Gauul Mines. If you can make it past the creatures whom've taken up roost in the upper floors, treasures await those who can survive deep into the darkness below.",
+      "description": "The west and south of Citrine are desert, home to the Hinterlin-Gauul Mines. If you can make it past the creatures whom've taken up roost in the upper floors, treasures await those who can survive deep into the darkness below. Tales tell of caches and crates ready for the taking, as the mines are thought to have been abandoned during their pinnacle fo production. The reason for the abandonment is far less important than the money to be made upon reaching these riches.",
       "geometry": {"type":"Point","coordinates":[4870,3180]}
     },
     {
@@ -362,7 +364,7 @@
       "type": "other",
       "name": "South Sands of Citrine",
       "summary": "Desert in southern Citrine.",
-      "description": "The climate is strange enough to allow berries, cacao, and coffee to grow across certain slices of the deslote wastes. Storms leave behind strange glass with many uses.",
+      "description": "The climate is strange enough to allow berries, cacao, and coffee to grow across certain slices of the deslote wastes. While lightning storms leave behind strange glass with many uses, it is the rainstorms and morning mists that one need be more careful of: where one may wash you away into the Citrine Sea, the other provides such an explosive growth of green vines and their rainbow inferno you may die of bedazzlement.",
       "geometry": {"type":"Point","coordinates":[4705,3435]}
     },
     {
@@ -370,7 +372,7 @@
       "type": "other",
       "name": "Citrine Sea",
       "summary": "Inland sea in Citrine.",
-      "description": "REPLACEME.",
+      "description": "Its beautiful beaches are envied by all, but beware the swelling with rainstorms across the vast desert farther north of the Sea. The slow, sporradic pulse of the tide left Citrine no choice but to move its major port to the southernmost tip of its coast. The only safe site is the Citrine Lakeside station, built high enough that it is never submerged beneath the deceptive behemoth this like hides. Annually, gold and silver and other rare mineral deposits are sifted from around the beach of the lake, making it a necessary undertaking to brave for the sake of producing more and more currency.",
       "geometry": {"type":"Point","coordinates":[4630,3820]}
     },
     {
@@ -378,7 +380,7 @@
       "type": "other",
       "name": "Riverbane Jungle",
       "summary": "Jungle beside Zaffiro. ",
-      "description": "History's attempts at various cultivars remain to this day, although not as plentiful nor as safe as those grown across the many islands in the Sapphirean Sea. Provides a steady minimum supply for trade with Topaz, although of noticeable lack in quality.",
+      "description": "History's attempts at various cultivars remain strewn about the jungle to this day, although not as plentiful nor as safe-to-harvest as those grown across the many islands in the Sapphirean Sea. Provides a steady minimum supply for trade with Topaz, although of noticeable lack in quality.",
       "geometry": {"type":"Point","coordinates":[3460,2625]}
     },
     {
