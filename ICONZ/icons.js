@@ -6,7 +6,7 @@
 (() => {
   // Folder with the icon images, relative to THIS file (icons.js). Keep icons.js in the site root.
   // (If you keep icons.js inside ICONZ itself, set this to '' instead.)
-  const ICON_DIR = '';
+  const ICON_DIR = './';
 
   // token -> image file name (inside ICON_DIR). Tokens are not case-sensitive.
   // Edit freely; several tokens may share one file (aliases).
