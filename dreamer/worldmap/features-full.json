@@ -1,0 +1,1192 @@
+{
+  "_readme": [
+    "Every entry in 'features' becomes something you can hover/tap on the map.",
+    "Coordinates are [x, y] PIXELS of the full-size 7680x4320 image, origin top-left (x to the right, y downwards).",
+    "Tip: open worldmap.html?pick and click the map to copy exact [x, y] coordinates.",
+    "type: region | road | path | railway | location  (others show as 'Other'; add more in TYPES inside worldmap.html)",
+    "geometry: Polygon (region), MultiPolygon, LineString (road/path/railway), MultiLineString, or Point (location)",
+    "Text is shown as plain text. Blank lines in 'description' start a new paragraph. 'links' and 'image' are optional.",
+    "Region shapes were traced automatically from the coloured dashed borders; the text was drafted from your lore notes, so please review it.",
+    "Optional per-feature 'color': '#rrggbb' sets the highlight and badge colour (regions use their border colours)."
+  ],
+  "features": [
+    {
+      "id": "emerald",
+      "type": "region",
+      "name": "Emerald",
+      "summary": "Home of the Emeraldians (Lyu'ren). Capital: Tswey'Shan.",
+      "description": "Emeraldians speak a Chinese-origin language, reformed so that the third dipping tone was dropped. The kingdom is remembered unfondly across Halsefa since the fall of the Jade Empire. At its peak, the Jade empire had imposed laws and trade demands from the tip of Outer Halsefa to Ruby, Sapphire, half of Calleyway and even the west end of Amethyst. After fleeing the region entirely, survivors are sometimes referred to as Jadian in a derogatory sense. \nDespite being integral to Emerald's founding, all Anim were expelled from its borders when it declared itself Jade. Thus, there are tensions between the two groups to this very day.\n\nEmerald was once the continent's rice capital. After its fall, every region developed its own specialised rice-growing areas.\n\nSnow never falls in Estemer (East Emerald). Westemer gets light snow, with more in the northwest along Outer Halsefa.",
+      "color": "#3df03d",
+      "geometry": {"type":"Polygon","coordinates":[[[1508,188],[1416,292],[1380,342],[1276,564],[1270,592],[1278,834],[1266,902],[1268,924],[1286,950],[1332,962],[1350,980],[1404,1128],[1504,1370],[1532,1402],[1664,1462],[1676,1484],[1674,1568],[1704,1648],[1732,1696],[1760,1716],[1878,1758],[1944,1760],[1966,1770],[1968,1796],[1948,1848],[1948,1878],[1956,1894],[2000,1930],[2002,1988],[1918,2160],[1876,2412],[1890,2524],[1910,2590],[2034,2686],[2102,2760],[2116,2816],[2128,2926],[2148,2974],[2222,3064],[2244,3074],[2300,3080],[2308,3130],[2344,3196],[2460,3240],[2484,3264],[2532,3294],[2674,3308],[2738,3332],[2772,3352],[2830,3366],[2942,3372],[3058,3362],[3116,3350],[3186,3316],[3224,3288],[3272,3240],[3280,3224],[3274,3124],[3262,3058],[3288,3042],[3380,3018],[3426,2952],[3464,2912],[3474,2872],[3452,2804],[3360,2728],[3286,2698],[3290,2642],[3254,2566],[3228,2548],[3154,2522],[3106,2440],[3024,2356],[2770,2240],[2740,2198],[2718,2186],[2686,2184],[2528,2064],[2510,2044],[2486,2036],[2376,1968],[2336,1936],[2368,1890],[2420,1878],[2456,1860],[2498,1826],[2518,1770],[2520,1748],[2502,1634],[2480,1548],[2376,1402],[2340,1374],[2144,1254],[2066,1232],[1772,1186],[1732,1166],[1694,1062],[1630,960],[1620,820],[1568,734],[1534,542],[1520,414],[1528,382],[1588,246],[1592,206],[1578,196]]]}
+    },
+    {
+      "id": "ruby",
+      "type": "region",
+      "name": "Ruby",
+      "summary": "Home of the Rubites (rubois). Capital: Rubis.",
+      "description": "Rubites speak only Common, with many accents; speech resembling standardized British and Commonwealth English. Ethnicities range from the those hailing from the British Commonwealth areas and even those of South, Southeast, and East Asian descent.\n\nRuby was the first breadbasket of Halsefa, the land where crops were first experimented with, until Garnet took the title for a time. \nAlthough many Anim live within Ruby, their later arrival meant they live less integrated lives with Humes.\n\nCoastal geography brings storms to Ruby and Sapphire. A hot summer can bring a day or three in the mid-to-high 30s.",
+      "color": "#ff3d85",
+      "geometry": {"type":"Polygon","coordinates":[[[3122,708],[3088,718],[3058,746],[3050,762],[3050,786],[3096,876],[3066,910],[3038,966],[2994,1154],[2998,1214],[2986,1272],[2988,1292],[3006,1318],[3052,1336],[3070,1366],[3050,1414],[3046,1444],[3072,1530],[3084,1604],[3066,1630],[3056,1716],[3034,1764],[2992,1812],[2952,1818],[2882,1852],[2834,1894],[2806,1910],[2756,1926],[2670,1930],[2610,1922],[2588,1894],[2586,1864],[2568,1838],[2538,1828],[2508,1838],[2476,1874],[2438,1898],[2418,1926],[2418,1954],[2442,1986],[2492,2018],[2512,2042],[2542,2052],[2668,2152],[2810,2242],[2880,2276],[2970,2304],[3040,2294],[3096,2268],[3126,2226],[3152,2212],[3184,2214],[3230,2202],[3304,2216],[3392,2210],[3434,2236],[3474,2248],[3544,2236],[3626,2200],[3704,2188],[3720,2180],[3740,2152],[3750,2058],[3820,1926],[3822,1912],[3820,1438],[3830,1228],[3820,1118],[3802,1064],[3756,1008],[3706,970],[3614,912],[3434,824],[3392,790],[3374,760],[3340,748],[3182,748],[3168,740],[3152,718]]]}
+    },
+    {
+      "id": "sapphire",
+      "type": "region",
+      "name": "Sapphire",
+      "summary": "Home of the Sapphirians (Zaffi, Zaffiri). Capital: Zaffiro.",
+      "description": "Common is spoken alongside heritage interlingua. The people draw on African diaspora, Filipino, Malay and Indonesian heritage, among others.\n\nSapphire has the most herbs and spices of any kingdom. Its sailors circle the continent trading spices for gold, then gold for potatoes and rice. Sapphire and Citrine grow chocolate and coffee. Emerald's chili peppers were smuggled in and are being bred to adapt. Its many islands remain unmapped, a perfect place to hide artifacts, treasures, and atrocities of the old world. \nIt is widely believed that half or more of Sapphire's population are Anim, as seen on any ship or in any port.\n\nSnow never falls in Sapphire.",
+      "color": "#4d6bff",
+      "geometry": {"type":"Polygon","coordinates":[[[1571,2203],[1564,2217],[1562,2247],[1580,2348],[1638,2446],[1927,2890],[2019,3092],[2121,3271],[2270,3456],[2483,3665],[2559,3731],[2689,3811],[2918,3930],[3131,4012],[3366,4060],[3555,4040],[3579,4055],[3624,4102],[3672,4110],[3842,4096],[4007,4092],[4021,4085],[4042,4054],[4044,4004],[4096,3930],[4096,3897],[4101,3887],[4133,3867],[4168,3830],[4194,3822],[4238,3786],[4252,3758],[4252,3728],[4219,3675],[4230,3633],[4214,3566],[4222,3533],[4220,3472],[4198,3429],[4179,3363],[4147,3169],[4131,3114],[4073,3003],[4015,2919],[3988,2900],[3952,2900],[3913,2924],[3788,2900],[3716,2824],[3706,2790],[3649,2723],[3652,2697],[3639,2665],[3509,2555],[3410,2495],[3383,2486],[3362,2487],[3368,2463],[3369,2412],[3350,2394],[3315,2403],[3176,2367],[3136,2369],[3109,2381],[3119,2430],[3157,2504],[3191,2525],[3232,2534],[3261,2518],[3269,2519],[3276,2605],[3283,2619],[3307,2639],[3310,2673],[3317,2687],[3371,2722],[3463,2799],[3481,2835],[3501,2936],[3464,2942],[3448,2950],[3380,3042],[3336,3050],[3302,3072],[3292,3101],[3302,3156],[3296,3231],[3230,3292],[3208,3322],[3136,3354],[3114,3370],[2860,3386],[2749,3363],[2728,3353],[2593,3332],[2400,3275],[2358,3258],[2315,3221],[2281,3176],[2262,3132],[2146,3034],[2094,2927],[2083,2806],[2072,2770],[2001,2689],[1943,2655],[1921,2633],[1821,2494],[1765,2339],[1743,2297],[1698,2242],[1642,2192],[1598,2184]]]}
+    },
+    {
+      "id": "topaz",
+      "type": "region",
+      "name": "Topaz",
+      "summary": "Home of the Topazians. Capital: Top.",
+      "description": "The wonderful makers of this map hail from this very place! \nTopaz is the most powerful kingdom economically and militarily, with the first and most mage academies. The crests of its knights enforce its fair and magnanimous rule across the continent. The bravest of them venture out during the dead of winter to ensure law and order and justice and taxes are executed according to the will of the Queen of Many Faces. Top invented the elite variant of Common, which is touted as the de fact way our ancestors spoke Common!\n\nThe capital -Top- grew into a megacity of over 100 million people. The centre around Top is elevated, with rings of walls built as the kingdom expanded outward. Low Town is unwalled and hums between two major mountain-fed rivers. \nTopaz welcomes any and all, and engage in active efforts of integration! Anim and Hume live equally in harmony, with strict regulations on household diversity distribution!\n\nTopaz is among the snowiest regions, yet summers bring a week or more of 40C heat, moist with minimal wind. Topaz prides itself on being the one region with the most clearly defined seasons, ledning to its peoples being the most whole out of all other regions! \nThe West Isles belong to Topaz, and are made home by the royal family during the pinnacle of summer and for the most of winter.",
+      "color": "#ffe81a",
+      "geometry": {"type":"Polygon","coordinates":[[[4640,1880],[4604,1866],[4486,1860],[4380,1886],[4356,1876],[4332,1818],[4316,1802],[4298,1794],[4230,1796],[4212,1806],[4174,1846],[4144,1894],[4112,1986],[4084,2014],[4056,2018],[4026,2006],[3940,1934],[3918,1922],[3890,1922],[3848,1942],[3816,1980],[3776,2050],[3766,2078],[3754,2180],[3742,2192],[3702,2206],[3616,2224],[3552,2256],[3528,2278],[3504,2286],[3486,2312],[3486,2340],[3496,2364],[3438,2418],[3430,2434],[3430,2464],[3444,2494],[3480,2520],[3566,2560],[3662,2650],[3694,2686],[3692,2742],[3706,2768],[3728,2788],[3742,2820],[3788,2870],[3836,2900],[3890,2908],[3988,2884],[4004,2876],[4026,2850],[4054,2852],[4082,2884],[4114,2900],[4142,2900],[4172,2878],[4228,2782],[4238,2786],[4278,2844],[4294,2852],[4322,2852],[4372,2822],[4416,2814],[4458,2796],[4496,2734],[4502,2694],[4514,2666],[4544,2666],[4574,2708],[4606,2730],[4670,2728],[4720,2736],[4750,2726],[4768,2700],[4764,2658],[4772,2650],[4788,2650],[4820,2668],[4886,2640],[4904,2640],[4918,2628],[4926,2612],[4926,2584],[4906,2538],[4918,2502],[4922,2452],[4900,2398],[4816,2314],[4814,2192],[4808,2170],[4736,2058],[4652,1892]]]}
+    },
+    {
+      "id": "garnet",
+      "type": "region",
+      "name": "Garnet",
+      "summary": "Home of the Garnetians (Granato). Capital: Granatius.",
+      "description": "Garnetians speak Common with a Latin-origin and many loanwords.\n\nThe foothills of the Grand Cascades, with mineral-rich lakes and rivers, let Garnet grow almost anything. It can mostly sustain itself but yearns for luxuries found in other lands. Its species of green tea and matcha are reputed to be inferior to Amethyst's, but you'll find not a single citizen who'd admit such a thing. Garnet has usurped Ruby as the continent's breadbasket. Although due to wars fought between Topaz' Queen of Many Faces and her daughters, Garnet anr Ruby's rivalry in food production has re-ignited. \nA civil war was narrowly avoided by Queen Garnet demanding unity as Garnetians against a common foe. While there may be clashes in the divides of towns, to their last breath both Hume and Anim would defend one another's blood as Granato.\n\nSummers bring a week or more of dry heat around 40C. Its people are famous for their daily two-hour midday respite.",
+      "color": "#ff5a1f",
+      "geometry": {"type":"Polygon","coordinates":[[[4718,1086],[4700,1112],[4696,1138],[4618,1222],[4584,1272],[4566,1324],[4546,1340],[4534,1360],[4534,1384],[4546,1410],[4540,1430],[4542,1462],[4592,1538],[4616,1554],[4644,1554],[4660,1546],[4696,1508],[4704,1508],[4720,1524],[4742,1574],[4754,1586],[4794,1600],[4836,1642],[4842,1676],[4834,1696],[4834,1732],[4842,1752],[4814,1812],[4836,1844],[4852,1852],[4894,1856],[4908,1930],[4940,1984],[4980,2008],[4988,2038],[5034,2118],[5060,2136],[5096,2176],[5122,2186],[5138,2208],[5172,2230],[5202,2230],[5212,2224],[5234,2230],[5292,2226],[5320,2214],[5346,2212],[5414,2182],[5432,2182],[5448,2200],[5490,2212],[5602,2320],[5602,2356],[5626,2396],[5634,2430],[5632,2484],[5652,2512],[5650,2520],[5746,2624],[5812,2672],[5854,2728],[5882,2736],[5906,2734],[5938,2748],[5976,2796],[5990,2824],[6018,2844],[6036,2846],[6076,2832],[6136,2838],[6208,2792],[6220,2776],[6228,2732],[6240,2488],[6232,2426],[6128,1996],[6114,1962],[6044,1874],[5994,1778],[5938,1704],[5918,1684],[5814,1640],[5770,1644],[5730,1662],[5684,1652],[5660,1620],[5636,1606],[5500,1560],[5378,1554],[5352,1558],[5316,1550],[5260,1550],[5174,1572],[5164,1558],[5194,1546],[5216,1506],[5204,1454],[5168,1438],[5136,1450],[5114,1420],[5090,1408],[5078,1376],[5058,1358],[5058,1318],[5026,1254],[5022,1212],[4998,1162],[4976,1144],[4942,1134],[4914,1108],[4866,1084],[4824,1084],[4788,1076],[4736,1078]]]}
+    },
+    {
+      "id": "amethyst",
+      "type": "region",
+      "name": "Amethyst",
+      "summary": "Home of the Amyrian folk (shoujin). Capital: Amyr (Shougan).",
+      "description": "Amyrs speak a Japanese-origin language, reformed in later years. Abroad, Amyrs are forbidden from speaking their mother tongue, even to each other. Amethyst built the Whitewall, which bars all entry.\n\nIt grows green tea, matcha and medicinal plants. Amethyst traders carry dawnbloom tinctures, rumoured to be the most potent, across Halsefa to protect travellers from moonworm infection. It is the second-highest rice producer, and its superior rice is traded for gold and resources. \nThe region has closed itself off and guards its borders from any who dare tread near. Few can recall if this isolation began before or after the fall of the Jade Empire...\nOnly Humes have ever been seen on missions to outward kingdoms. When asked, Amyrians do not speak on their peoples demographics.\n\nAmethyst is among the snowiest regions, with her other seasons being much more pleasant.",
+      "color": "#b84dff",
+      "geometry": {"type":"Polygon","coordinates":[[[3044,532],[3042,568],[3072,640],[3136,692],[3184,720],[3378,724],[3412,712],[3488,664],[3538,662],[3554,654],[3578,624],[3620,604],[3636,584],[3644,552],[3702,500],[3794,458],[3888,440],[3956,440],[4060,470],[4088,484],[4110,508],[4130,518],[4160,522],[4208,556],[4256,564],[4336,606],[4376,612],[4418,638],[4450,638],[4470,628],[4508,646],[4550,680],[4578,680],[4618,660],[4652,710],[4744,790],[4778,804],[4828,802],[4846,824],[4870,880],[4892,896],[4898,908],[4856,950],[4824,970],[4816,986],[4816,1018],[4826,1042],[4858,1064],[4908,1076],[4932,1102],[4980,1118],[5024,1150],[5038,1182],[5058,1208],[5054,1234],[5062,1278],[5094,1336],[5110,1350],[5132,1408],[5142,1418],[5200,1442],[5218,1500],[5236,1526],[5266,1536],[5302,1534],[5390,1546],[5490,1540],[5572,1570],[5656,1588],[5672,1600],[5690,1628],[5720,1638],[5746,1634],[5774,1614],[5858,1492],[5872,1426],[5886,1246],[5838,1030],[5822,978],[5750,816],[5726,780],[5638,682],[5562,632],[5462,620],[5316,560],[5120,494],[4924,410],[4832,378],[4578,262],[4364,174],[4190,142],[3990,118],[3634,136],[3494,148],[3444,158],[3242,236],[3224,260],[3214,340],[3204,360],[3096,446],[3080,464]]]}
+    },
+    {
+      "id": "citrine",
+      "type": "region",
+      "name": "Citrine",
+      "summary": "Home of the Citrinians. Capital: Citrinea.",
+      "description": "Citrinians love art, music and plays. Common is spoken alongside heritage franco languages reserved for schools, the political elite and royals. The people have a European, Greek and Italian appearance, although many a refugee (particularly those from Emerald) may find themself a home in Citrine.\n\nA huge river splits the kingdom. The west and south are desert, with the Hinterlin-Gauul Mines; Gauul is a reserve near the Topaz border that historically provided Topaz with the resources to grow into the sprawling megacity it is today. \nAs the most expansive kingdom, they've become a home for all walks of Anim folk. \nThe north is a rich delta (Mivinium) and the east is fertile, with some self-sustaining crops and livestock, especially chickens. Frost and snow north of the river sweeten the apples of Oergrove and other fruit.\n\nCitrine and Sapphire grow chocolate and coffee. It never snows in the South Sands of Citrine.",
+      "color": "#e8791c",
+      "geometry": {"type":"Polygon","coordinates":[[[5556,2298],[5408,2234],[5376,2240],[5352,2254],[5306,2256],[5270,2270],[5254,2266],[5230,2274],[5162,2274],[5136,2292],[5128,2308],[5128,2332],[5110,2362],[4982,2388],[4958,2404],[4948,2434],[4952,2470],[4938,2492],[4936,2518],[4946,2548],[4974,2578],[4988,2620],[4980,2628],[4918,2646],[4886,2642],[4822,2668],[4804,2694],[4808,2736],[4798,2758],[4756,2762],[4628,2744],[4588,2746],[4578,2752],[4540,2748],[4514,2766],[4496,2806],[4454,2810],[4430,2822],[4410,2824],[4320,2876],[4292,2880],[4264,2894],[4230,2894],[4196,2918],[4188,2934],[4190,2990],[4204,3022],[4206,3052],[4218,3074],[4230,3164],[4236,3174],[4238,3230],[4274,3348],[4274,3394],[4292,3430],[4296,3462],[4310,3498],[4336,3516],[4354,3518],[4378,3542],[4388,3568],[4362,3570],[4346,3578],[4328,3604],[4328,3640],[4338,3672],[4334,3782],[4316,3824],[4254,3856],[4212,3870],[4182,3890],[4160,3918],[4116,3922],[4100,3930],[4072,3970],[4072,3998],[4092,4026],[4144,4046],[4272,4052],[4518,4098],[4626,4092],[4692,4116],[4722,4106],[4772,4064],[4788,4058],[4908,4072],[4954,4066],[5184,3998],[5242,3956],[5350,3916],[5524,3758],[5640,3638],[5680,3502],[5768,3282],[5832,3194],[5910,3164],[5944,3140],[6022,3002],[6028,2968],[6012,2888],[5964,2786],[5944,2760],[5916,2742],[5852,2730],[5788,2656],[5706,2596],[5708,2582],[5626,2506],[5606,2474],[5606,2434],[5596,2380],[5582,2356],[5576,2326]]]}
+    },
+    {
+      "id": "calleyway",
+      "type": "region",
+      "name": "Calleyway",
+      "summary": "A region of obscure founding: anarchist and communist, and home of the Ogres.",
+      "description": "Calleyway lies in the hills and mountains bordering several regions. It is a desolate no-where's land: the soil is terrible except where it meets the mountains, and it is hot and dry, with only the far north beside the mountains cold and snowy. Crops are hard to grow and living is difficult. It has become a place for self-exile, and taken on a culture of its own. There are no records kept of its peoples, just that they eschew most forms of government and maintain their way of life via communal, cooperative living. Some choose more isolated means of survival. As it is rarely traversed by the Knights of Topaz, you should be wary and tread lightly, as there will be no justice for you.\n\nOn the Dusk Plains, special soil makes the day's heat and light linger around dusk. Plants and wildlife use that window before it ends abruptly in sudden darkness and cold, when other creatures spring into action.\n\nLocals tell of Dreck, an ogre who rose from the dead and haunts the region tirelessly. The great Ogres are known to occasionally hunt Dreck down, dismember him, and bury the bits far and wide. Of course he will always rise once more, this just slows things down a bit.",
+      "color": "#f2f2f2",
+      "geometry": {"type":"Polygon","coordinates":[[[3398,724],[3388,760],[3402,798],[3468,842],[3558,880],[3706,968],[3768,1018],[3816,1088],[3832,1228],[3822,1438],[3826,1888],[3844,1914],[3874,1924],[3916,1914],[4026,2004],[4070,2016],[4090,2008],[4110,1986],[4154,1870],[4194,1822],[4230,1794],[4298,1792],[4316,1800],[4334,1818],[4356,1870],[4380,1884],[4486,1858],[4624,1868],[4654,1892],[4738,2058],[4810,2170],[4816,2192],[4818,2314],[4894,2392],[4920,2400],[5022,2376],[5056,2374],[5092,2364],[5110,2350],[5118,2334],[5118,2274],[5128,2242],[5128,2212],[5120,2196],[5032,2118],[4994,2056],[4980,2020],[4936,1982],[4900,1920],[4890,1888],[4862,1868],[4832,1864],[4826,1840],[4806,1808],[4838,1754],[4832,1732],[4838,1658],[4832,1640],[4794,1602],[4764,1598],[4728,1560],[4712,1552],[4684,1552],[4668,1560],[4652,1584],[4628,1602],[4612,1588],[4596,1544],[4540,1462],[4540,1402],[4524,1370],[4530,1354],[4566,1318],[4582,1272],[4616,1222],[4690,1142],[4700,1086],[4714,1076],[4766,1076],[4796,1066],[4814,1040],[4816,968],[4856,946],[4874,920],[4874,892],[4844,824],[4816,804],[4768,806],[4750,796],[4654,714],[4632,686],[4616,678],[4588,678],[4558,690],[4540,684],[4498,644],[4478,640],[4450,650],[4426,646],[4374,614],[4336,608],[4266,570],[4208,558],[4160,524],[4130,520],[4110,510],[4088,486],[4060,472],[3956,442],[3862,446],[3794,460],[3702,502],[3646,552],[3634,598],[3582,630],[3568,668],[3494,664]]]}
+    },
+    {
+      "id": "west-isles",
+      "type": "region",
+      "name": "The West Isles",
+      "summary": "Islands owned by Topaz.",
+      "description": "The West Isles belong to Topaz. Its royals and political elite vacation there during all of winter and the peak summer days, and use the islands for religious and ceremonial rites. The consistent travel between the Isles helps keep Topaz and Ruby culturally aligned. The surrounding sea teeming with life and biodiversity, seconded only by Sapphirean waters. Accept any invite to visit the Isles, as you may never receive another so long as you live.",
+      "color": "#ffe45c",
+      "geometry": {"type":"MultiPolygon","coordinates":[[[[2759,1308],[2751,1320],[2748,1348],[2755,1361],[2763,1402],[2778,1419],[2801,1461],[2821,1482],[2846,1500],[2860,1504],[2878,1520],[2909,1559],[2920,1613],[2912,1629],[2916,1649],[2927,1659],[2943,1662],[2971,1679],[2987,1679],[3021,1668],[3031,1651],[3027,1605],[3033,1593],[3032,1581],[3055,1561],[3062,1547],[3049,1488],[3031,1448],[3031,1423],[3041,1406],[3037,1386],[3026,1376],[2974,1366],[2941,1349],[2924,1347],[2885,1327],[2856,1322],[2823,1306],[2780,1300]]],[[[2874,1660],[2855,1667],[2845,1681],[2837,1738],[2841,1758],[2830,1779],[2829,1794],[2836,1808],[2847,1817],[2886,1823],[2911,1816],[2944,1798],[2972,1751],[2973,1735],[2941,1689],[2900,1665]]],[[[2631,1735],[2618,1754],[2618,1773],[2634,1805],[2635,1820],[2666,1871],[2675,1878],[2727,1895],[2762,1884],[2781,1857],[2779,1824],[2768,1794],[2711,1756],[2680,1724],[2659,1722]]]]}
+    },
+    {
+      "id": "tsweyshan",
+      "type": "location",
+      "name": "Tswey'Shan",
+      "summary": "Capital of Emerald.",
+      "description": "Capital of the Emeraldians (Lyu'ren). If you do not die from the ruins themself, you may be put to death for having trespassed in the forbidden lands of Emerald.",
+      "parent": "emerald",
+      "color": "#3df03d",
+      "geometry": {"type":"Point","coordinates":[2638,2212]}
+    },
+    {
+      "id": "rubis",
+      "type": "location",
+      "name": "Rubis",
+      "summary": "Capital of Ruby.",
+      "description": "Capital of the Rubites (rubois). A peaceful place where one can live and die without much strife (and with even less education!). Known for their sense of humour and strange compliments, Rubian folk are fondly remembered by most. \nHome of the Stormcrow Taverns and Inns, found ubiquitously across all of Halsefa!",
+      "parent": "ruby",
+      "color": "#ff3d85",
+      "geometry": {"type":"Point","coordinates":[3101,1872]}
+    },
+    {
+      "id": "zaffiro",
+      "type": "location",
+      "name": "Zaffiro",
+      "summary": "Capital of Sapphire.",
+      "description": "Capital of the Sapphirians (Zaffi, Zaffiri). The city sits in its own pocket of the Sapphire region, beside the Riverbane Jungle. A dull place where the politics of the region lives and dies. If a disgression arises with Topaz, criminals ought be brought here to meet their justice.",
+      "parent": "sapphire",
+      "color": "#4d6bff",
+      "geometry": {"type":"Point","coordinates":[3240,2450]}
+    },
+    {
+      "id": "top",
+      "type": "location",
+      "name": "Top",
+      "summary": "Capital of Topaz.",
+      "description": "Capital of Topaz and a megacity of over 100 million people. Walled rings spread outward from an elevated centre; unwalled Low Town lies below it. The greatest place in all of Halsefa!",
+      "parent": "topaz",
+      "color": "#ffe81a",
+      "geometry": {"type":"Point","coordinates":[4210,2242]}
+    },
+    {
+      "id": "granatius",
+      "type": "location",
+      "name": "Granatius",
+      "summary": "Capital of Garnet.",
+      "description": "Capital of the Garnetians (Granato). At odds with Topaz, the Garnet Queen seeks to unite her sisters ruling in Citrine and Ruby against their mother. With the Grand Cascades at her back, the capital is known for its abrupt nightfall in the lower parts.",
+      "parent": "garnet",
+      "color": "#ff5a1f",
+      "geometry": {"type":"Point","coordinates":[5083,1798]}
+    },
+    {
+      "id": "shougan",
+      "type": "location",
+      "name": "Shougan",
+      "summary": "Capital of Amethyst.",
+      "description": "Capital of the Amyrian folks (shoujin), Amyr (Shougan) is a mysterious place. As the entire kingdom engages in isolation, save for the trade with Calleyway Ogres, we can only imagine their capital as it was known by older maps...",
+      "parent": "amethyst",
+      "color": "#b84dff",
+      "geometry": {"type":"Point","coordinates":[4800,611]}
+    },
+    {
+      "id": "citrinea",
+      "type": "location",
+      "name": "Citrinea",
+      "summary": "Capital of Citrine.",
+      "description": "Capital of the Citrinians. The castle has a unique design, with the women of the ruling royal family and their all-women staff living most of their lives along the top floor. Queen Citrine is known to be quite kind and very bright, she abhors the feud between her mother and sisters.",
+      "parent": "citrine",
+      "color": "#e8791c",
+      "geometry": {"type":"Point","coordinates":[5605,2975]}
+    },
+    {
+      "id": "the-island",
+      "type": "location",
+      "name": "The Island",
+      "summary": "A holding zone turned exile colony, in the forbidden lands of old Emerald.",
+      "description": "The Island was formerly a holding zone for processing mass immigration and offloaded resources fron the First Harbour. It first housed endless tanks and massive containers of resources and materials, before being flooded with immigrants and refugees. The first railway on the I.R.O.N. ran from the First Harbour around the peninsula to a bridge to the Island, then was extended inland to move both resources and people elsewhere across the continent.\n\nToday it lies in the forbidden lands of old Emerald, forbidden since the fall of the Jade Empire. Topaz and others abandon exiles and criminals here, and it has developed its own culture. The bridge is guarded and managed by Topaz, the only people allowed to enter old Emerald's borders.",
+      "parent": "topaz",
+      "color": "#ffe81a",
+      "geometry": {"type":"Point","coordinates":[1850,1590]}
+    },
+        {
+      "id": "first-harbour",
+      "type": "location",
+      "name": "First Harbour",
+      "summary": "A massive, extensive harbour and port system, ruined beyond repair, strewn with remnants.",
+      "description": "The First Harbour is remembered by very few, with even fewer records remaining. It was built and used before any kingdom or even the new calendar. The legacy of the old world crumbles into the surrounding ocean currents, as do the memories and sins of the past. What ships could be repurposed have long been stolen, along with anything else half as useful. \nThose who've laid eyes upon this place hold the memory in silence, as grave as the place itself.\n\nDo not come here.\n\nDo not look back.",
+      "parent": "emerald",
+      "color": "#f2f2f2",
+      "geometry": {"type":"Point","coordinates":[1530,835]}
+    },
+        {
+      "id": "old-distillery",
+      "type": "location",
+      "name": "Decommissioned Distillery",
+      "summary": "An old soulgem distillery retrofitted for experiments...",
+      "description": "Known to a handful of the most powerful, operations began years and years ago to rebuild this facility. Its purpose was to push the limits of understanding regarding soulgem creation. The cataclysmic destruction was, perhaps, no accident. However, incited events following said disaster were definitely not foreseen...",
+      "parent": "topaz",
+      "color": "#ffe81a",
+      "geometry": {"type":"Point","coordinates":[1482,966]}
+    },
+    {
+      "id": "outer-halsefa",
+      "type": "other",
+      "name": "Outer Halsefa",
+      "summary": "The peninsula of north-western Emerald.",
+      "description": "The railway along the east side can no longer be traveled by the I.R.O.N., and the west side can only be traversed via train from the east gate station up to the Island station. Traveling across the peninsula is difficult and dangerous, with knights refusing any call to action during winter. This has allowed the peninsula to become overgrown and infested with all manner of beasts and rare fauna. Outer Halsefa receives a heap of snow during winter, so much so that it is a common pastime for the royals and elites wintering on the West Isles sail out to take in the sights. During the day, at certain angles, the railway line can be seen glinting behind foliage.",
+      "geometry": {"type":"Point","coordinates":[2100,1220]}
+    },
+    {
+      "id": "east-gate",
+      "type": "location",
+      "name": "East Gate",
+      "summary": "A gate in the east of old Emerald.",
+      "description": "The massive, unbelieavable structure was once a symbol of welcoming, denoting the embarkment of folks into the brand new continent. Now, what remains is a symbol of lost hope: those venturing through its maw are bound for the Island, where doomed criminals and exiles meet the end of their days. Knights escorting said doomed persons are forbidden from approaching or investigating the East Gate in any way. Rumours escaped the mouths of some knights resting in Nevermoore that under certain circumstances, the East Gate activates in some fashion...",
+      "parent": "emerald",
+      "color": "#ffe81a",
+      "geometry": {"type":"Point","coordinates":[2325,1690]}
+    },
+    {
+      "id": "westemer",
+      "type": "other",
+      "name": "Westemer",
+      "summary": "West Emerald.",
+      "description": "Colloquially referred to as Westemer. Westemer is known to receive half as much snow as seen in Outer Halsefa. From the outskirts of its borders, old fields of rice and other crops can be seen beneath new, unrelenting forests. It is widely believed to now be Darkwood, as few brave enough or crazy enough to venture inward from Nevermoore, or some escapees from the Island, have told tales of finding themselves in Calleyway soon after losing sight of the forest's edge.",
+      "parent": "emerald",
+      "color": "#3df03d",
+     "geometry": {"type":"Point","coordinates":[2155,2285]}
+    },
+    {
+      "id": "estemer",
+      "type": "other",
+      "name": "Estemer",
+      "summary": "East Emerald.",
+      "description": "Colloquially referred to as Estemer. Picked clean by Saphhirean lawbreakers, what remains of Estemer are few whispers of settlements, roads, and other great structures. In fact, a Sapphirean city-to-be grows steadily in the pilfered ruins of an old Emerald outpost on the southern tip of Estemer.",
+      "parent": "emerald",
+      "color": "#3df03d",
+      "geometry": {"type":"Point","coordinates":[3000,2715]}
+    },
+    {
+      "id": "nevermoore",
+      "type": "location",
+      "name": "Nevermoore",
+      "summary": "A town on the Emerald-Ruby border.",
+      "description": "Managed by Topaz, this town was first meant as a respite before making the hard trek north to the East Gate station, escorting prisoners and exiles. Over time, labourers were brought to perform seasonal mining or harvesting around the neighbouring Emeraldian lands. Although many a tale and tavern song are sung of Nevermoore, you'll find none of them alive in the town itself. Incoming knights have sometimes spilled both their drink and their secrets, sights of strange things just over yonder in Emerald lands. This has made for a subtle economy of looters and adventurers looking to turn these rumours into coin, so long as they can evade being seen in the forbidden lands...",
+      "parent": "ruby",
+      "color": "#ffe81a",
+      "geometry": {"type":"Point","coordinates":[2605,2040]}
+    },
+    {
+      "id": "zephyr",
+      "type": "location",
+      "name": "Zephyr",
+      "summary": "A village nestled in the valley along southern Ruby's mountains.",
+      "description": "Kept under close watch by rotating bands of Knights, was originally founded by Emeraldians escaping the fall of the Jade Empire. Caches can still be found in the nearby mountains, full of old Jadian technology. Without a Jadian hand, however, their use is often impossible. In addition, the beasts and abominations crawling the forbidden Emerald lands often meander through Zephyr, putting the knights to work. Still, if one happens to find themselves stumbling through the border patrol, a great bounty may be had, if only you could survive long enough along the short journey to the ruined capital...",
+      "parent": "ruby",
+      "color": "#ff3d85",
+      "geometry": {"type":"Point","coordinates":[2945,2195]}
+    },
+    {
+      "id": "the-meadows",
+      "type": "location",
+      "name": "The Meadows",
+      "summary": "Farming district in Ruby.",
+      "description": "Known for the breathtaking views of colourful flowers used in medicines, residences cluster in small pockets, never quite reaching the title of village. Despite this, knights are known to collect taxes going door-to-door, making collections take weeks. In more recent times, folks have agreed to consolidate tax payments and trade markets in exchange for limiting both to only take place during Spring and Fall. Farm families here are quite defensive of their trades.",
+      "parent": "ruby",
+      "color": "#ff3d85",
+      "geometry": {"type":"Point","coordinates":[3380,1555]}
+    },
+    {
+      "id": "havenar",
+      "type": "location",
+      "name": "Havenar",
+      "summary": "A town in Ruby comprised of Topazian hopefuls.",
+      "description": "As many await their approval to immigrate into Topaz, some yield to the oppression of time itself and settle at the bustling crossroads on Ruby: Havenar. With many choosing to move further out into Ruby after staying a while in Havenar, its houses are never quite full of life as they ought to be. So, those who call it home welcome others into theirs. Havenarians love gossip, and are among the first to know when the royal convoys set out for the islands. Knights caravans are fond of Havenar and are known to be quite soft toward folks here.",
+      "parent": "ruby",
+      "color": "#ff3d85",
+      "geometry": {"type":"Point","coordinates":[3595,1985]}
+    },
+    {
+      "id": "darkwood",
+      "type": "other",
+      "name": "Darkwood",
+      "summary": "Forest haunted by beasts, ghosts, and bees.",
+      "description": "Shared between the folks of both Ruby and Calleyway, the Darkwood remains a strange and mysterious place. Best to heed to the roads, as losing sight of them can leave you wandering into somewhere much, much farther than you think. Still, there are a few families making a living here, harnessing the plentiful bees one can find buzzing about. Beware if you should find yourself lost in the Darkwood at night, know ye shall never find solace upon any house: none will open their door, for they alone know the horrors afoot when the sun sets. Rubian folk respect the Darkwood where others fear it, and this makes for a salient cultural distinction.",
+      "geometry": {"type":"Point","coordinates":[3845,1255]}
+    },
+    {
+      "id": "the-nexus",
+      "type": "location",
+      "name": "The Nexus",
+      "summary": "Unaffiliated micro-city responsible for maintaining the trains.",
+      "description": "The Nexus prides itself on its autonomy and economic power relative to the kingdoms that surround it. Within its walls of old decommissioned metal and spokes, its inhabitants live an egalitarian, bohemian lifestyle. When many speak of Calleyway, many envision what they know of the Nexus as being the norm. When the automated trains found on the I.R.O.N. head toward the Nexus, they will stop and indicate points for maintenance. As thanks for performing this task, as it benefits the continent, Topaz sends caravans of goods and silver. Prior to arrest or conviction, some may flee to the Nexus before disappearing forever: either never setting foot outside again, or finding themselves cast out into Calleyway.",
+      "parent": "calleyway",
+      "color": "#f2f2f2",
+      "geometry": {"type":"Point","coordinates":[4070,1865]}
+    },
+    {
+      "id": "dusk-plains",
+      "type": "other",
+      "name": "Dusk Plains",
+      "summary": "Plains in Calleyway.",
+      "description": "A desolate, albeit breathtaking place. The lands here do not lend themselves to cultivation of, well, anything. The fauna have adapted, taking advantage of the strange lingering sunlight seen glowing beneath the surface for the minutes after sunfall. This makes the night so much more abrupt, and dangerous. As some beasts and other creatures take advantage of this night blindness, predators may strike swiftly and unseen. Still, few have learned to live in these lands. You should never take them as a friend, for one day you may no longer be useful...",
+      "geometry": {"type":"Point","coordinates":[4270,1487]}
+    },
+    {
+      "id": "freeheart-sea",
+      "type": "other",
+      "name": "Freeheart Sea",
+      "summary": "Inland sea beside Top with a fortified passage to the Sapphirean Sea.",
+      "description": "Teeming with aquatic life, Freeheart Sea is beloved by all Topazian peoples. It is tradition to swim in its waters at least once every summer. Ships sail through an intricate mountain passage that gives way to the Sapphirean Sea.",
+      "parent": "topaz",
+      "color": "#ffe81a",
+      "geometry": {"type":"Point","coordinates":[3945,2270]}
+    },
+    {
+      "id": "low-town",
+      "type": "location",
+      "name": "Low Town",
+      "summary": "The unwalled lower city of Top.",
+      "description": "Low Town is unwalled and hums between two major mountain-fed rivers. With crowded residences fighting for breathing room, folks use what little soil is left to grow morsels of food to help ease the pressure on their coinpurse. While comparisons are made with Havenar, Low Town folks are almost too proud to boast of their citizenship to Topaz. Their pride is perhaps the major reason they abide by the taxes levied on their communities. While Stormcrow Taverns are far fewer here, you can find more local, bespoke Inns and Taverns instead.",
+      "parent": "topaz",
+      "color": "#ffe81a",
+      "geometry": {"type":"Point","coordinates":[4870,2630]}
+    },
+    {
+      "id": "grand-cascades",
+      "type": "other",
+      "name": "Grand Cascades",
+      "summary": "Mountain range at the back of Garnet.",
+      "description": "The foothills of the Grand Cascades, with mineral-rich lakes and rivers, let Garnet grow almost anything. They are named after their uniformity in height and shapes, which gradually shrink and flatten the farther east from Topaz you look. After the thaw of winter, springs and lakes form from the slinking of waters flowing through the mountain valleys. With these temporal rivers and lakes at their lowest in the heat of summer, it makes traversal across the Grand Cascades difficult and dangerous for most of the year. This provides a natural wall between the feuding kingdoms of Topaz and Garnet.",
+      "parent": "garnet",
+      "color": "#ff5a1f",
+      "geometry": {"type":"Point","coordinates":[4850,1740]}
+    },
+    {
+      "id": "great-lake-garnet",
+      "type": "other",
+      "name": "Great Lake Garnet",
+      "summary": "A great lake.",
+      "description": "The smallest of the Great Lakes, it hides the greatest treasures: tonnes of oldworld items sleep beneath the surface. To the northwest, just before the border with Amethyst, lay the ruins of some ancient place. While most of it has been recycled by Amethyst, Garnet sends research groups across the lake often in search of treasures and weapons that may aid her in her plight against Topaz. Locked doors stand, indestructible, leading to some unknowable abyss beneath the ruins beside the lake. Close to the east side, a gap in the White Wall of Amethyst taunts Garnet's adventurers. Eons ago, it is thought some would disembark from the Garnet Lakeside station and ferry over to Amethyst. If so, perhaps the wall was built alongside the construction of the I.R.O.N., unless...",
+      "parent": "garnet",
+      "geometry": {"type":"Point","coordinates":[5177,1495]}
+    },
+    {
+      "id": "the-prairies",
+      "type": "location",
+      "name": "The Prairies",
+      "summary": "Grasslands and farmlands in Garnet.",
+      "description": "Flat as far as the eye can see, the Prairies has been the undesputed breadbasket of Halsefa. Taking from all the lessons learned by her older sister of Ruby, Garnet plotted and planned and perfected the mass production of foods, intermingling plantlife to promote the eternal health and viritlity of soil. It is said farm families school their own children by necessity: any time spent learning anything else would otherwise require a lifetime to learn. Moreso, should any be born with talent for magicks, they are more often put to work on farms instead of sent to academies. This has changed in recent times, as Garnet moves from defender to aggressor in its battles with Topaz. Whispers of talented children being taken in the night, with piles of gold left in their place.",
+      "parent": "garnet",
+      "color": "#ff5a1f",
+      "geometry": {"type":"Point","coordinates":[5740,2155]}
+    },
+    {
+      "id": "mivinium",
+      "type": "location",
+      "name": "Mivinium",
+      "summary": "The rich river delta of northern Citrine.",
+      "description": "Known as a place of great revelry, where travelers from all over convene to take part in festivals. This reputation is undoubtably earned by the quality of fruits and the cheapness of chicken, which Citrine itself is equally famous for. As the West Isles are to Topaz and Ruby, the royal and elite families of Citrine attend the spring and fall festivals in Mivinium without fail. An invitation is sent by the queen to her mother and sisters for each of these annual events. Sadly, times have flown by with these letters unanswered.",
+      "parent": "citrine",
+      "color": "#e8791c",
+      "geometry": {"type":"Point","coordinates":[5146,2498]}
+    },
+    {
+      "id": "great-lake-citrine",
+      "type": "other",
+      "name": "Great Lake Citrine",
+      "summary": "A great lake.",
+      "description": "Although officially of Citrinean rule, Garnet holds a well-maintained port with military presence along the edge of this lake, and frequents the rivers north and south moreso than the lake of her own namesake. Indeed, this lake is used more as a show of power, that Garnet is both ready to defend herself from her sister in the south as she is ready to welcome her in unification.",
+      "parent": "citrine",
+      "geometry": {"type":"Point","coordinates":[5640,2565]}
+    },
+    {
+      "id": "oergrove",
+      "type": "location",
+      "name": "Oergrove",
+      "summary": "Apple-growing countryside in Citrine.",
+      "description": "Frost and snow north of the river sweeten the apples of Oergrove, among other fruit. Oergrove is emblematic of Citrines unspoken ambivalence to the feud she finds herself sat between. The folks here live routine lives, raising livestock and tending to mixed groves and plantations, bringing in well enough coin to support the kingdom on their own. Unlike their counterparts in other regions, they are proud to send their children to academies and political schools.",
+      "parent": "citrine",
+      "color": "#e8791c",
+      "geometry": {"type":"Point","coordinates":[5490,2780]}
+    },
+    {
+      "id": "gauul",
+      "type": "location",
+      "name": "Gauul",
+      "summary": "Mining foretress near the Topazian border.",
+      "description": "Gauul is a reserve near the Topaz border that historically provided Topaz with the resources to grow into the sprawling megacity it is today. Now, it is poised as a tacit defense against Topaz' expansion into the southern sands. While much of its equipment has been untouched in decades due to the infestation of monsters and horrors in the mines, the gunnery and other long-range weapons sit in pristine condition, should they ever be needed.",
+      "parent": "citrine",
+      "color": "#e8791c",
+      "geometry": {"type":"Point","coordinates":[4640,2950]}
+    },
+    {
+      "id": "hinterlin-gauul-mines",
+      "type": "other",
+      "name": "Hinterlin Gauul Mines",
+      "summary": "Mines in the Citrine desert.",
+      "description": "The west and south of Citrine are desert, home to the Hinterlin-Gauul Mines. If you can make it past the creatures whom've taken up roost in the upper floors, treasures await those who can survive deep into the darkness below. Tales tell of caches and crates ready for the taking, as the mines are thought to have been abandoned during their pinnacle fo production. The reason for the abandonment is far less important than the money to be made upon reaching these riches.",
+      "geometry": {"type":"Point","coordinates":[4870,3180]}
+    },
+    {
+      "id": "south-sands-of-citrine",
+      "type": "other",
+      "name": "South Sands of Citrine",
+      "summary": "Desert in southern Citrine.",
+      "description": "The climate is strange enough to allow berries, cacao, and coffee to grow across certain slices of the deslote wastes. While lightning storms leave behind strange glass with many uses, it is the rainstorms and morning mists that one need be more careful of: where one may wash you away into the Citrine Sea, the other provides such an explosive growth of green vines and their rainbow inferno you may die of bedazzlement.",
+      "parent": "topaz",
+      "geometry": {"type":"Point","coordinates":[4705,3435]}
+    },
+    {
+      "id": "citrine-sea",
+      "type": "other",
+      "name": "Citrine Sea",
+      "summary": "Inland sea in Citrine.",
+      "description": "Its beautiful beaches are envied by all, but beware the swelling with rainstorms across the vast desert farther north of the Sea. The slow, sporradic pulse of the tide left Citrine no choice but to move its major port to the southernmost tip of its coast. The only safe site is the Citrine Lakeside station, built high enough that it is never submerged beneath the deceptive behemoth this like hides. Annually, gold and silver and other rare mineral deposits are sifted from around the beach of the lake, making it a necessary undertaking to brave for the sake of producing more and more currency.",
+      "parent": "citrine",
+      "geometry": {"type":"Point","coordinates":[4630,3820]}
+    },
+    {
+      "id": "riverbane-jungle",
+      "type": "location",
+      "name": "Riverbane Jungle",
+      "summary": "Jungle beside Zaffiro. ",
+      "description": "History's attempts at various cultivars remain strewn about the jungle to this day, although not as plentiful nor as safe-to-harvest as those grown across the many islands in the Sapphirean Sea. Provides a steady minimum supply for trade with Topaz, although of noticeable lack in quality.",
+      "parent": "sapphire",
+      "color": "#4d6bff",
+      "geometry": {"type":"Point","coordinates":[3460,2625]}
+    },
+    {
+      "id": "zidor",
+      "type": "other",
+      "name": "Zidor",
+      "summary": "A collection of five major checkpoints at the mouth of the river leading to Zaffiro.",
+      "description": "Carefully guarded by the fragile ruling families of Sapphire. Passage in or around this area requires an escort vessel approved by any of the families. Island communities lacking resources to survive the year may venture upriver into the capital in order to make trade with Zaffiro.",
+      "parent": "sapphire",
+      "color": "#4d6bff",
+      "geometry": {"type":"Point","coordinates":[3540,3142]}
+    },
+    {
+      "id": "the-straits",
+      "type": "other",
+      "name": "The Straits",
+      "summary": "Waters across the southern isles of Sapphire.",
+      "description": "It is of utmost importance the status of the Straits be communicated across Sapphire, if not all of Halsefa. The currents dictate the safety of trade across the coast of the entire continent. If the waters be unwell, ships sailing toward the Straits' Lighthouse will be ushered seaward, trading risk of death for risks of piracy. Some may gamble and ride the torrents out into the ocean, hoping to cut both losses and travel time... Although they may well lose everything...",
+      "parent": "sapphire",
+      "color": "#4d6bff",
+      "geometry": {"type":"Point","coordinates":[3850,3930]}
+    },
+    {
+      "id": "road-outer-halsefa",
+      "type": "road",
+      "name": "Outer Halsefa Road",
+      "summary": "A difficult coastal road following the Outer Halsefa peninsula and connecting the Island and East Gate approaches.",
+      "description": "A difficult coastal road following the Outer Halsefa peninsula and connecting the Island and East Gate approaches.",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[1500,806],[1519,994],[1612,1181],[1800,1312],[1988,1406],[2138,1575],[2212,1744],[2250,1875],[2400,1950],[2625,1969],[2850,1988],[3056,1988]]
+      }
+    },
+    {
+      "id": "road-island-east-gate",
+      "type": "road",
+      "name": "Island–East Gate Road",
+      "summary": "A short route linking the Island approach with East Gate.",
+      "description": "A short route linking the Island approach with East Gate.",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[1350,1444],[1462,1500],[1575,1594],[1706,1669],[1819,1762],[1950,1819]]
+      }
+    },
+    {
+      "id": "road-east-gate-nevermoore",
+      "type": "road",
+      "name": "East Gate–Nevermoore Road",
+      "summary": "A road from East Gate toward Nevermoore and the western Emerald border.",
+      "description": "A road from East Gate toward Nevermoore and the western Emerald border.",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[1950,1819],[1894,1912],[1819,1988],[1838,2081],[1950,2138],[2100,2138],[2250,2100],[2400,2081]]
+      }
+    },
+    {
+      "id": "road-nevermoore-rubis",
+      "type": "road",
+      "name": "Nevermoore–Rubis Road",
+      "summary": "A cross-country road connecting Nevermoore with Rubis.",
+      "description": "A cross-country road connecting Nevermoore with Rubis.",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[1950,2138],[2138,2081],[2325,2062],[2531,2081],[2719,2081],[2888,2119],[3075,2156],[3262,2156]]
+      }
+    },
+    {
+      "id": "road-rubis-havenar",
+      "type": "road",
+      "name": "Rubis–Havenar Road",
+      "summary": "A road across Ruby connecting Rubis and Havenar.",
+      "description": "A road across Ruby connecting Rubis and Havenar.",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[3262,2156],[3450,2119],[3638,2081],[3806,2062],[3975,2081],[4125,2119]]
+      }
+    },
+    {
+      "id": "road-havenar-nexus",
+      "type": "road",
+      "name": "Havenar–Nexus Road",
+      "summary": "A route through the central plains toward the Nexus.",
+      "description": "A route through the central plains toward the Nexus.",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[3806,2062],[3938,1969],[4050,1875],[4181,1819],[4312,1781],[4462,1762]]
+      }
+    },
+    {
+      "id": "road-ruby-meadows",
+      "type": "road",
+      "name": "Ruby Meadows Road",
+      "summary": "A northbound road through the Ruby Meadows district.",
+      "description": "A northbound road through the Ruby Meadows district.",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[3262,2156],[3244,2006],[3262,1856],[3319,1706],[3375,1575],[3356,1462],[3281,1369],[3188,1312]]
+      }
+    },
+    {
+      "id": "road-darkwood-west",
+      "type": "road",
+      "name": "Darkwood Western Track",
+      "summary": "A winding track through the western edge of Darkwood.",
+      "description": "A winding track through the western edge of Darkwood.",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[3188,1312],[3094,1219],[3000,1162],[2906,1125],[2812,1162],[2756,1238],[2794,1312],[2888,1369],[2981,1388]]
+      }
+    },
+    {
+      "id": "road-darkwood-east",
+      "type": "road",
+      "name": "Darkwood–Dusk Plains Track",
+      "summary": "A cross-woodland track running east from Darkwood toward the Dusk Plains.",
+      "description": "A cross-woodland track running east from Darkwood toward the Dusk Plains.",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[2981,1388],[3131,1331],[3281,1275],[3431,1238],[3581,1181],[3731,1125]]
+      }
+    },
+    {
+      "id": "road-calleyway-north",
+      "type": "road",
+      "name": "Northern Calleyway Track",
+      "summary": "A remote track crossing the northern Calleyway uplands.",
+      "description": "A remote track crossing the northern Calleyway uplands.",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[2775,581],[2812,675],[2888,769],[2962,862],[3038,956],[3112,1050],[3188,1144],[3262,1238]]
+      }
+    },
+    {
+      "id": "road-calleyway-west",
+      "type": "road",
+      "name": "Calleyway Western Track",
+      "summary": "A winding route through the western Calleyway hills.",
+      "description": "A winding route through the western Calleyway hills.",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[2588,938],[2662,1012],[2719,1088],[2756,1181],[2738,1275],[2681,1369],[2625,1462],[2625,1575],[2662,1688]]
+      }
+    },
+    {
+      "id": "road-calleyway-central",
+      "type": "road",
+      "name": "Calleyway Central Track",
+      "summary": "A central track descending from the northern hills toward the Nexus.",
+      "description": "A central track descending from the northern hills toward the Nexus.",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[3038,956],[3131,1031],[3206,1125],[3281,1219],[3375,1312],[3450,1406],[3544,1500],[3638,1575]]
+      }
+    },
+    {
+      "id": "road-calleyway-east",
+      "type": "road",
+      "name": "Calleyway–Amethyst Track",
+      "summary": "A track crossing the eastern Calleyway approaches toward Amethyst.",
+      "description": "A track crossing the eastern Calleyway approaches toward Amethyst.",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[3731,1125],[3806,1050],[3900,975],[3994,919],[4088,862],[4181,806]]
+      }
+    },
+    {
+      "id": "road-dusk-garnet",
+      "type": "road",
+      "name": "Dusk Plains–Granatius Road",
+      "summary": "A route from the Dusk Plains toward Granatius and the Garnet foothills.",
+      "description": "A route from the Dusk Plains toward Granatius and the Garnet foothills.",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[3638,1575],[3750,1612],[3881,1631],[4012,1631],[4125,1594],[4238,1556],[4350,1538],[4462,1556]]
+      }
+    },
+    {
+      "id": "road-nexus-garnet",
+      "type": "road",
+      "name": "Nexus–Garnet Road",
+      "summary": "A major eastbound road from the Nexus through the Garnet region.",
+      "description": "A major eastbound road from the Nexus through the Garnet region.",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4462,1762],[4575,1706],[4688,1650],[4800,1612],[4912,1594],[5025,1612],[5138,1669],[5250,1706],[5362,1725],[5475,1706],[5588,1669]]
+      }
+    },
+    {
+      "id": "road-granatius-prairies",
+      "type": "road",
+      "name": "Granatius–Prairies Road",
+      "summary": "A route linking Granatius with the Prairies.",
+      "description": "A route linking Granatius with the Prairies.",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[5250,1706],[5362,1800],[5475,1894],[5550,2006],[5588,2119],[5569,2231],[5512,2325]]
+      }
+    },
+    {
+      "id": "road-topaz-north",
+      "type": "road",
+      "name": "Topaz Northern Road",
+      "summary": "A road approaching Top from the north-west.",
+      "description": "A road approaching Top from the north-west.",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4125,2119],[4200,2025],[4275,1931],[4350,1856],[4444,1781],[4538,1706]]
+      }
+    },
+    {
+      "id": "road-topaz-east",
+      "type": "road",
+      "name": "Top–Prairies Road",
+      "summary": "A broad eastbound route across Topaz toward the Prairies and Garnet border.",
+      "description": "A broad eastbound route across Topaz toward the Prairies and Garnet border.",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4462,2156],[4650,2156],[4838,2156],[5025,2175],[5212,2212],[5400,2250],[5588,2269]]
+      }
+    },
+    {
+      "id": "road-topaz-south",
+      "type": "road",
+      "name": "Top–Citrine Road",
+      "summary": "A southbound route from Top through the southern highlands toward Citrine.",
+      "description": "A southbound route from Top through the southern highlands toward Citrine.",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4462,2156],[4500,2325],[4556,2494],[4612,2662],[4688,2831],[4762,3000],[4838,3169]]
+      }
+    },
+    {
+      "id": "road-low-town",
+      "type": "road",
+      "name": "Low Town Road",
+      "summary": "A local route through Low Town and the northern Citrine settlements.",
+      "description": "A local route through Low Town and the northern Citrine settlements.",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4725,2325],[4800,2438],[4875,2550],[4969,2644],[5062,2719],[5138,2812]]
+      }
+    },
+    {
+      "id": "road-mivinium-oergrove",
+      "type": "road",
+      "name": "Mivinium–Oergrove Road",
+      "summary": "A route connecting Mivinium and Oergrove.",
+      "description": "A route connecting Mivinium and Oergrove.",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4950,2325],[5100,2362],[5250,2419],[5400,2494],[5512,2588],[5588,2700],[5625,2812]]
+      }
+    },
+    {
+      "id": "road-citrinea-east",
+      "type": "road",
+      "name": "Citrinea Eastern Road",
+      "summary": "A road running south-east toward Citrinea.",
+      "description": "A road running south-east toward Citrinea.",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[5588,2700],[5625,2831],[5625,2962],[5588,3075],[5512,3169]]
+      }
+    },
+    {
+      "id": "road-gauul-mines",
+      "type": "road",
+      "name": "Gauul–Hinterlin Road",
+      "summary": "A desert road serving Gauul and the Hinterlin-Gauul Mines.",
+      "description": "A desert road serving Gauul and the Hinterlin-Gauul Mines.",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4650,2831],[4762,2906],[4875,3000],[4950,3094],[4988,3188],[4950,3300],[4875,3375]]
+      }
+    },
+    {
+      "id": "road-south-sands",
+      "type": "road",
+      "name": "Hinterlin–South Sands Road",
+      "summary": "A southern route across the South Sands of Citrine.",
+      "description": "A southern route across the South Sands of Citrine.",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4950,3188],[5062,3281],[5175,3375],[5250,3469],[5288,3562],[5250,3675]]
+      }
+    },
+    {
+      "id": "road-sapphire-coast",
+      "type": "road",
+      "name": "Sapphire Coastal Road",
+      "summary": "A coastal road serving the northern Sapphirean settlements and island approaches.",
+      "description": "A coastal road serving the northern Sapphirean settlements and island approaches.",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[3450,2850],[3562,2962],[3638,3075],[3712,3188],[3788,3300],[3862,3412]]
+      }
+    },
+    {
+      "id": "rail-outer-halsefa",
+      "type": "railway",
+      "name": "I.R.O.N. Outer Halsefa Line",
+      "summary": "The northern peninsula branch of the I.R.O.N.; parts of the route are abandoned or inaccessible.",
+      "description": "The northern peninsula branch of the I.R.O.N.; parts of the route are abandoned or inaccessible.",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[1500,806],[1519,994],[1612,1181],[1800,1312],[1988,1406],[2138,1575],[2212,1744],[2250,1875],[2325,1950]]
+      }
+    },
+    {
+      "id": "rail-island-branch",
+      "type": "railway",
+      "name": "I.R.O.N. Island Branch",
+      "summary": "The historic branch serving the Island and First Harbour approaches.",
+      "description": "The historic branch serving the Island and First Harbour approaches.",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[1350,1444],[1462,1500],[1575,1594],[1706,1669],[1819,1762],[1950,1819]]
+      }
+    },
+    {
+      "id": "rail-western-emerald",
+      "type": "railway",
+      "name": "I.R.O.N. Western Emerald Line",
+      "summary": "A broad loop through western Emerald, linking the border settlements with the southern route.",
+      "description": "A broad loop through western Emerald, linking the border settlements with the southern route.",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[1950,1819],[1875,2006],[1838,2212],[1875,2438],[2006,2625],[2212,2756],[2438,2812],[2625,2775],[2738,2662],[2719,2531],[2625,2419],[2475,2325]]
+      }
+    },
+    {
+      "id": "rail-rubis-nexus",
+      "type": "railway",
+      "name": "I.R.O.N. Ruby–Nexus Line",
+      "summary": "The principal cross-country railway connecting Rubis, Ruby's settlements and the Nexus.",
+      "description": "The principal cross-country railway connecting Rubis, Ruby's settlements and the Nexus.",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[2325,1950],[2625,1969],[2925,1988],[3188,2006],[3450,2006],[3675,1988],[3862,1950],[4012,1894],[4125,1819],[4200,1706],[4275,1594],[4350,1500]]
+      }
+    },
+    {
+      "id": "rail-nexus-amethyst",
+      "type": "railway",
+      "name": "I.R.O.N. Northern Line",
+      "summary": "The northern I.R.O.N. alignment from the Nexus toward the Amethyst border.",
+      "description": "The northern I.R.O.N. alignment from the Nexus toward the Amethyst border.",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4350,1500],[4312,1350],[4275,1200],[4238,1050],[4162,900],[4088,769],[4012,638],[3938,525]]
+      }
+    },
+    {
+      "id": "rail-nexus-garnet",
+      "type": "railway",
+      "name": "I.R.O.N. Garnet Line",
+      "summary": "The eastern railway serving the Garnet region and Great Lake Garnet.",
+      "description": "The eastern railway serving the Garnet region and Great Lake Garnet.",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4350,1500],[4500,1425],[4650,1350],[4800,1312],[4950,1312],[5100,1369],[5250,1462],[5400,1575],[5550,1706],[5662,1875]]
+      }
+    },
+    {
+      "id": "rail-topaz-main",
+      "type": "railway",
+      "name": "I.R.O.N. Central Main Line",
+      "summary": "The central trunk line passing through the Nexus and Top.",
+      "description": "The central trunk line passing through the Nexus and Top.",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4350,1500],[4369,1650],[4388,1800],[4388,1950],[4388,2100],[4425,2250],[4500,2381],[4575,2512],[4650,2662]]
+      }
+    },
+    {
+      "id": "rail-topaz-east",
+      "type": "railway",
+      "name": "I.R.O.N. Topaz–Citrine Line",
+      "summary": "The eastern trunk connecting Topaz with Mivinium and the Citrine settlements.",
+      "description": "The eastern trunk connecting Topaz with Mivinium and the Citrine settlements.",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4425,2250],[4612,2250],[4800,2269],[4988,2288],[5175,2325],[5362,2381],[5512,2456],[5625,2550],[5700,2662]]
+      }
+    },
+    {
+      "id": "rail-citrine-south",
+      "type": "railway",
+      "name": "I.R.O.N. Southern Citrine Line",
+      "summary": "The southern railway serving the mines and Citrine Sea approaches.",
+      "description": "The southern railway serving the mines and Citrine Sea approaches.",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[4650,2662],[4725,2812],[4800,2962],[4875,3112],[4950,3262],[5025,3412],[5100,3562],[5175,3694],[5250,3788]]
+      }
+    },
+    {
+      "id": "rail-sapphire-branch",
+      "type": "railway",
+      "name": "I.R.O.N. Sapphire Branch",
+      "summary": "A southern branch serving Sapphire's river mouth and island checkpoints.",
+      "description": "A southern branch serving Sapphire's river mouth and island checkpoints.",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [[3450,2850],[3600,2925],[3712,3038],[3825,3150],[3900,3281],[3975,3412],[4050,3562],[4125,3712]]
+      }
+    },
+    {
+      "id": "station-outer-north",
+      "type": "location",
+      "name": "Outer Halsefa North Station",
+      "summary": "A remote station at the northern end of the Outer Halsefa railway.",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [1519,806]
+      },
+      "subtype": "station"
+    },
+    {
+      "id": "station-island",
+      "type": "location",
+      "name": "Island Station",
+      "summary": "The station serving the Island and its guarded rail connection.",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [1350,1444]
+      },
+      "subtype": "station"
+    },
+    {
+      "id": "station-east-gate",
+      "type": "location",
+      "name": "East Gate Station",
+      "summary": "A guarded station at the East Gate, the limit of permitted rail travel into old Emerald.",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [1950,1819]
+      },
+      "subtype": "station"
+    },
+    {
+      "id": "station-nevermoore",
+      "type": "location",
+      "name": "Nevermoore Station",
+      "summary": "A station serving the border town of Nevermoore.",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [2438,1950]
+      },
+      "subtype": "station"
+    },
+    {
+      "id": "station-rubis",
+      "type": "location",
+      "name": "Rubis Station",
+      "summary": "The railway station serving Rubis.",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [3262,2156]
+      },
+      "subtype": "station"
+    },
+    {
+      "id": "station-havenar",
+      "type": "location",
+      "name": "Havenar Station",
+      "summary": "A station at the Ruby crossroads of Havenar.",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [3806,2062]
+      },
+      "subtype": "station"
+    },
+    {
+      "id": "station-nexus",
+      "type": "location",
+      "name": "Nexus Central Station",
+      "summary": "The central I.R.O.N. interchange and maintenance stop at the Nexus.",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4350,1500]
+      },
+      "subtype": "station"
+    },
+    {
+      "id": "station-amethyst-gate",
+      "type": "location",
+      "name": "Amethyst Border Station",
+      "summary": "A station near the northern Amethyst border.",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [3938,525]
+      },
+      "subtype": "station"
+    },
+    {
+      "id": "station-great-lake-garnet",
+      "type": "location",
+      "name": "Great Lake Garnet Station",
+      "summary": "A lakeside station on the Garnet line.",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [5550,1706]
+      },
+      "subtype": "station"
+    },
+    {
+      "id": "station-granatius",
+      "type": "location",
+      "name": "Granatius Station",
+      "summary": "A station serving the Garnet capital.",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [5250,1706]
+      },
+      "subtype": "station"
+    },
+    {
+      "id": "station-top",
+      "type": "location",
+      "name": "Top Central Station",
+      "summary": "The principal station serving the megacity of Top.",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4425,2250]
+      },
+      "subtype": "station"
+    },
+    {
+      "id": "station-low-town",
+      "type": "location",
+      "name": "Low Town Station",
+      "summary": "A station serving Low Town.",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4725,2325]
+      },
+      "subtype": "station"
+    },
+    {
+      "id": "station-mivinium",
+      "type": "location",
+      "name": "Mivinium Station",
+      "summary": "A station serving the Mivinium delta.",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [5250,2419]
+      },
+      "subtype": "station"
+    },
+    {
+      "id": "station-great-lake-citrine",
+      "type": "location",
+      "name": "Great Lake Citrine Station",
+      "summary": "A lakeside station serving Great Lake Citrine.",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [5625,2550]
+      },
+      "subtype": "station"
+    },
+    {
+      "id": "station-citrinea",
+      "type": "location",
+      "name": "Citrinea Station",
+      "summary": "The station serving the Citrine capital.",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [5625,2962]
+      },
+      "subtype": "station"
+    },
+    {
+      "id": "station-gauul",
+      "type": "location",
+      "name": "Gauul Station",
+      "summary": "A station serving the Gauul mining fortress.",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4650,2831]
+      },
+      "subtype": "station"
+    },
+    {
+      "id": "station-hinterlin",
+      "type": "location",
+      "name": "Hinterlin Station",
+      "summary": "A station serving the Hinterlin-Gauul mining district.",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4950,3188]
+      },
+      "subtype": "station"
+    },
+    {
+      "id": "station-citrine-lakeside",
+      "type": "location",
+      "name": "Citrine Lakeside Station",
+      "summary": "A high-ground station above the Citrine Sea, built beyond the reach of its flooding.",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [5250,3788]
+      },
+      "subtype": "station"
+    },
+    {
+      "id": "poi-island-west",
+      "type": "location",
+      "name": "Island Anchorage",
+      "summary": "A marked point of interest on the Island.",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [1312,1556]
+      },
+      "subtype": "point-of-interest"
+    },
+    {
+      "id": "poi-island-east",
+      "type": "location",
+      "name": "Island Eastern Point",
+      "summary": "A marked point of interest on the eastern side of the Island.",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [1744,1575]
+      },
+      "subtype": "point-of-interest"
+    },
+    {
+      "id": "poi-calleyway-highlands",
+      "type": "location",
+      "name": "Calleyway Highlands",
+      "summary": "A prominent point of interest in the northern Calleyway uplands.",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [2550,581]
+      },
+      "subtype": "point-of-interest"
+    },
+    {
+      "id": "poi-ruby-meadows",
+      "type": "location",
+      "name": "Ruby Meadows Landmark",
+      "summary": "A prominent point of interest in the Ruby Meadows district.",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [2344,1406]
+      },
+      "subtype": "point-of-interest"
+    },
+    {
+      "id": "poi-west-isles",
+      "type": "location",
+      "name": "West Isles Landing",
+      "summary": "A marked point of interest among the West Isles.",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [2006,1519]
+      },
+      "subtype": "point-of-interest"
+    },
+    {
+      "id": "poi-nexus-approach",
+      "type": "location",
+      "name": "Nexus Western Approach",
+      "summary": "A prominent point of interest on the approach to the Nexus.",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4050,2156]
+      },
+      "subtype": "point-of-interest"
+    },
+    {
+      "id": "poi-garnet-east",
+      "type": "location",
+      "name": "Garnet Eastern Landmark",
+      "summary": "A prominent point of interest in eastern Garnet.",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [5662,1706]
+      },
+      "subtype": "point-of-interest"
+    },
+    {
+      "id": "poi-sapphire-island",
+      "type": "location",
+      "name": "Sapphire Island Landmark",
+      "summary": "A marked point of interest among the northern Sapphire islands.",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [3975,2850]
+      },
+      "subtype": "point-of-interest"
+    },
+    {
+      "id": "port-outer-halsefa",
+      "type": "location",
+      "name": "Outer Halsefa Port",
+      "summary": "A coastal port serving the Outer Halsefa peninsula.",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [1500,844]
+      },
+      "subtype": "port"
+    },
+    {
+      "id": "port-first-harbour",
+      "type": "location",
+      "name": "First Harbour",
+      "summary": "The ruined First Harbour, once the continent's extensive harbour and port system.",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [1462,1462]
+      },
+      "subtype": "port"
+    },
+    {
+      "id": "port-west-isles",
+      "type": "location",
+      "name": "West Isles Port",
+      "summary": "A port serving the West Isles.",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [2006,1519]
+      },
+      "subtype": "port"
+    },
+    {
+      "id": "port-amethyst",
+      "type": "location",
+      "name": "Amethyst Northern Port",
+      "summary": "A northern coastal port in Amethyst.",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [4200,412]
+      },
+      "subtype": "port"
+    },
+    {
+      "id": "port-amyr",
+      "type": "location",
+      "name": "Amyr Port",
+      "summary": "A coastal port serving the Amyr region.",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [5081,919]
+      },
+      "subtype": "port"
+    },
+    {
+      "id": "port-garnet",
+      "type": "location",
+      "name": "Garnet Eastern Port",
+      "summary": "A coastal port on Garnet's eastern shore.",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [5756,1612]
+      },
+      "subtype": "port"
+    },
+    {
+      "id": "port-sapphire",
+      "type": "location",
+      "name": "Sapphire Southern Port",
+      "summary": "A southern port serving the Sapphirean Sea and Straits.",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [3750,3900]
+      },
+      "subtype": "port"
+    }
+
+  ]
+}
