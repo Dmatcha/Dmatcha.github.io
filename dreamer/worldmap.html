@@ -106,6 +106,8 @@
   :root:lang(ja) { font-family: system-ui, "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic UI", Meiryo, sans-serif; }
   .en-name { display: block; color: var(--muted); font-size: 13px; font-weight: normal; }
   .item .en-name { display: inline; margin-left: 2px; }
+  /* no text selection or callout while the badge is held */
+  .badge.hold { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; }
   @media (prefers-reduced-motion: reduce) { .panel, .bar { transition: none; } #loading { animation: none; } }
 </style>
 </head>
@@ -157,7 +159,7 @@ const CFG = {
   liteSuffix: '-low',            // data saver folders: worldmap-regions-web-low, worldmap-generic-web-low
   liteTiles: true,               // set false if you did not generate the -low tile folders
   featuresUrl: 'worldmap/features.json',
-  featuresExtendedUrl: 'worldmap/features-extended.json'   // secret: click the word "Index" in the Index panel to switch
+  featuresExtendedUrl: 'worldmap/features-extended.json'   // secret: press and hold the "Index" badge in the Index panel to switch
 };
 
 /* Feature types: add your own here. Colour is used for highlights and badges. */
@@ -308,7 +310,7 @@ map.on('resize', updateMinZoom);
 
 /* ---------- features ---------- */
 const all = [];                 // built feature objects
-let extended = store.get('ext') === '1';   // secret extended feature set (toggle: click "Index" in the Index panel)
+let extended = store.get('ext') === '1';   // secret extended feature set (toggle: press and hold the "Index" badge in the Index panel)
 let hovered = null, armed = null, selected = null;   // armed = touch: first tap done
 let lastPointer = 'mouse';
 for (const ev of ['pointerdown', 'pointermove']) {
@@ -461,9 +463,24 @@ function renderFeature(F) {
   body.replaceChildren(...nodes);
   body.scrollTop = 0;
 }
+// Runs fn only after a deliberate press: held for ms, without lifting or sliding away.
+function onHold(node, ms, fn) {
+  let timer = 0, x = 0, y = 0;
+  const cancel = () => { clearTimeout(timer); timer = 0; };
+  node.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || !e.isPrimary) return;
+    cancel(); x = e.clientX; y = e.clientY;
+    timer = setTimeout(() => { timer = 0; if (node.isConnected) fn(); }, ms);
+  });
+  node.addEventListener('pointermove', e => { if (timer && Math.hypot(e.clientX - x, e.clientY - y) > 10) cancel(); });
+  for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) node.addEventListener(ev, cancel);
+  node.addEventListener('contextmenu', e => e.preventDefault());      // long-press menu on phones
+}
 function renderIndex() {
   const flip = () => { extended = !extended; store.set('ext', extended ? '1' : '0'); loadFeatures(); };
-  kicker.replaceChildren(el('span', { class: 'badge', style: '--c:#888', text: tr('Index'), onclick: flip }));
+  const badge = el('span', { class: 'badge hold', style: '--c:#888', text: tr('Index') });
+  onHold(badge, 800, flip);
+  kicker.replaceChildren(badge);
   const input = el('input', { type: 'search', placeholder: tr('Search places, roads, regions\u2026'), 'aria-label': tr('Search') });
   const list = el('div');
   const fill = () => {
@@ -486,7 +503,7 @@ function renderIndex() {
   input.value = indexQuery;
   input.addEventListener('input', () => { indexQuery = input.value; fill(); });
   fill();
-  body.replaceChildren(el('h2', { id: 'panel-title', tabindex: '-1', text: tr('Index'), onclick: flip }), input, list);
+  body.replaceChildren(el('h2', { id: 'panel-title', tabindex: '-1', text: tr('Index') }), input, list);
   body.scrollTop = 0;
 }
 
