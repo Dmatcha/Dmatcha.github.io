@@ -7,7 +7,7 @@
 
   const PAGES = ['index.html', 'projecty.html', 'dreamer.html',
     'dreamer/the-day.html', 'dreamer/the-night.html', 'dreamer/the-scenes.html', 'dreamer/the-rules.html'];
-  // One file for both languages: the page reads <html lang> and swaps its own text. Button bottom-left.
+  // One file for both languages: the page reads <html lang> and swaps its own text.
   const IN_PLACE = ['dreamer/worldmap.html'];
   const KEY = 'deansand-lang';
 
@@ -73,9 +73,9 @@
     const style = document.createElement('style');
     style.textContent = `
       .lang{position:fixed;z-index:2147483000;
-        right:calc(12px + env(safe-area-inset-right,0px));
+        left:calc(12px + env(safe-area-inset-left,0px));
         bottom:calc(12px + env(safe-area-inset-bottom,0px));
-        display:flex;flex-direction:column;align-items:flex-end;gap:8px;
+        display:flex;flex-direction:column;align-items:flex-start;gap:8px;
         font:bold 14px/1 system-ui,sans-serif}
       .lang svg{width:30px;height:20px;display:block;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
       .lang button,.lang a{display:flex;align-items:center;justify-content:center;gap:8px;
@@ -90,7 +90,6 @@
 
     const box = document.createElement('div');
     box.className = 'lang';
-    if (inPlace) Object.assign(box.style, { right: 'auto', left: 'calc(12px + env(safe-area-inset-left,0px))', alignItems: 'flex-start' });
 
     const tray = document.createElement('div');
     tray.className = 'lang-tray';
