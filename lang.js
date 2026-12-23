@@ -7,6 +7,8 @@
 
   const PAGES = ['index.html', 'projecty.html', 'dreamer.html',
     'dreamer/the-day.html', 'dreamer/the-night.html', 'dreamer/the-scenes.html', 'dreamer/the-rules.html'];
+  // One file for both languages: the page reads <html lang> and swaps its own text. Button bottom-left.
+  const IN_PLACE = ['dreamer/worldmap.html'];
   const KEY = 'deansand-lang';
 
   // Flags are inline SVG because Windows does not draw flag emoji.
@@ -26,13 +28,19 @@
   let path = location.pathname.slice(root.pathname.length);
   if (path === '' || path.endsWith('/')) path += 'index.html';
   if (!path.endsWith('.html')) path += '.html';                 // hosts that drop ".html"
-  const current = path.startsWith('ja/') ? 'ja' : 'en';
-  const page = current === 'ja' ? path.slice(3) : path;
-  if (!PAGES.includes(page)) return;
+  const inPlace = IN_PLACE.includes(path);
+  let current = path.startsWith('ja/') ? 'ja' : 'en';
+  const page = path.startsWith('ja/') ? path.slice(3) : path;
+  if (!inPlace && !PAGES.includes(page)) return;
 
   const save = (l) => { try { localStorage.setItem(KEY, l); } catch (e) {} };
   const load = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
-  const urlFor = (l) => new URL(LANGS[l].dir + page, root).href;
+  const urlFor = (l) => {
+    if (!inPlace) return new URL(LANGS[l].dir + page, root).href;
+    const u = new URL(location.href);
+    u.searchParams.set('lang', l);
+    return u.href;
+  };
 
   // ?lang=en / ?lang=ja sets the choice explicitly
   const params = new URLSearchParams(location.search);
@@ -44,15 +52,20 @@
     try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash); } catch (e) {}
   }
 
-  // Visiting a /ja/ page counts as choosing Japanese. An English page sends Japanese
-  // readers to the twin, except when they arrived with the Back button.
-  if (current === 'ja') {
-    save('ja');
-  } else if (load() === 'ja' && asked !== 'en') {
-    const nav = performance.getEntriesByType('navigation')[0];
-    if (!nav || nav.type !== 'back_forward') {
-      location.replace(urlFor('ja') + location.hash);
-      return;
+  if (inPlace) {
+    current = LANGS[asked] ? asked : (LANGS[load()] ? load() : 'en');
+    document.documentElement.lang = current;
+  } else {
+    // Visiting a /ja/ page counts as choosing Japanese. An English page sends Japanese
+    // readers to the twin, except when they arrived with the Back button.
+    if (current === 'ja') {
+      save('ja');
+    } else if (load() === 'ja' && asked !== 'en') {
+      const nav = performance.getEntriesByType('navigation')[0];
+      if (!nav || nav.type !== 'back_forward') {
+        location.replace(urlFor('ja') + location.hash);
+        return;
+      }
     }
   }
 
@@ -77,6 +90,7 @@
 
     const box = document.createElement('div');
     box.className = 'lang';
+    if (inPlace) Object.assign(box.style, { right: 'auto', left: 'calc(12px + env(safe-area-inset-left,0px))', alignItems: 'flex-start' });
 
     const tray = document.createElement('div');
     tray.className = 'lang-tray';
@@ -90,7 +104,7 @@
       a.title = info.name;
       a.innerHTML = info.flag + '<span>' + info.code + '</span>';
       if (l === current) a.setAttribute('aria-current', 'true');
-      a.addEventListener('click', () => save(l));
+      a.addEventListener('click', () => { save(l); if (inPlace) a.href = urlFor(l); });   // keeps the #place
       tray.append(a);
     }
 

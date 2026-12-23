@@ -6,6 +6,7 @@
 <title>World Map</title>
 <meta name="description" content="Interactive world map: hover or tap regions, roads, railways and locations for details.">
 <link rel="stylesheet" href="worldmap/lib/leaflet.css">
+<script src="../lang.js"></script>
 <style>
   :root {
     --ui: #11151d; --ui2: #1b2230; --fg: #ece7da; --muted: #9aa3b2;
@@ -99,6 +100,12 @@
     #panel-body { padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
     .hint { bottom: calc(10px + env(safe-area-inset-bottom)); }
   }
+  /* language button sits bottom-left: keep the hint beside it, and clear of the phone bottom sheet */
+  .hint { left: 76px; max-width: calc(100% - 96px); bottom: calc(16px + env(safe-area-inset-bottom)); }
+  @media (max-width: 640px) { body.panel-open .lang { display: none; } }
+  :root:lang(ja) { font-family: system-ui, "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP", "Yu Gothic UI", Meiryo, sans-serif; }
+  .en-name { display: block; color: var(--muted); font-size: 13px; font-weight: normal; }
+  .item .en-name { display: inline; margin-left: 2px; }
   @media (prefers-reduced-motion: reduce) { .panel, .bar { transition: none; } #loading { animation: none; } }
 </style>
 </head>
@@ -167,6 +174,31 @@ const TYPES = {
   other:    { label: 'Other',    color: '#e0e0e0' }
 };
 
+/* ---------- language (set by ../lang.js) ---------- */
+const JA = document.documentElement.lang === 'ja';
+const JA_UI = {
+  'World Map': 'ワールドマップ',
+  'Interactive world map': 'インタラクティブ世界地図',
+  'Map style': '地図の表示',
+  'With borders': '国境あり',
+  'Plain': '国境なし',
+  'Data saver': 'データ節約',
+  'Loads lower-quality map tiles to save data': '画質を下げて通信量を節約します',
+  'Index': '索引',
+  'Close panel': 'パネルを閉じる',
+  'Hover to highlight · click for details': 'カーソルで強調表示・クリックで詳細',
+  'Tap to highlight · tap again for details': 'タップで強調表示・もう一度タップで詳細',
+  'Tap again for details': 'もう一度タップで詳細',
+  'Links': 'リンク',
+  'Search places, roads, regions\u2026': '地名・街道・地域を検索…',
+  'Search': '検索',
+  'No matches.': '該当なし。',
+  'No features loaded.': 'データを読み込めませんでした。',
+  'Region': '地域', 'Road': '街道', 'Path': '小道', 'Railway': '鉄道', 'Location': '場所', 'Ruin': '遺跡',
+  'Station': '駅', 'Point of Interest': '名所', 'Port': '港', 'Other': 'その他'
+};
+const tr = s => (JA && JA_UI[s]) || s;
+
 /* ================================================================== */
 const $ = s => document.querySelector(s);
 const el = (tag, props = {}, ...kids) => {
@@ -184,6 +216,16 @@ const store = {
   get(k) { try { return localStorage.getItem('wm_' + k); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem('wm_' + k, v); } catch (e) {} }
 };
+if (JA) {                                       // translate the fixed text in the page
+  document.title = tr(document.title);
+  for (const n of document.querySelectorAll('#stage [aria-label], #stage [title]')) {
+    for (const a of ['aria-label', 'title']) if (n.hasAttribute(a)) n.setAttribute(a, tr(n.getAttribute(a)));
+  }
+  for (const n of document.querySelectorAll('#stage .btn, .hint span')) n.textContent = tr(n.textContent);
+}
+// English name under the Japanese one, so readers can match it to the labels on the map
+const enName = d => (d.nameEn && d.nameEn !== d.name ? [el('small', { class: 'en-name', lang: 'en', text: d.nameEn })] : []);
+
 const PICK = new URLSearchParams(location.search).has('pick');
 const mqMobile = matchMedia('(max-width: 640px)');
 const coarse = matchMedia('(pointer: coarse)').matches;
@@ -346,8 +388,8 @@ function refresh() {
 /* ---------- tooltip ---------- */
 const tip = $('#tip');
 function showTip(F, pt, touch) {
-  tip.replaceChildren(el('b', { text: F.data.name }));
-  if (touch) tip.append(el('span', { text: 'Tap again for details' }));
+  tip.replaceChildren(el('b', { text: F.data.name }), ...enName(F.data));
+  if (touch) tip.append(el('span', { text: tr('Tap again for details') }));
   tip.hidden = false;
   placeTip(pt, touch);
 }
@@ -377,7 +419,7 @@ function closePanel() {
   document.body.classList.remove('panel-open');
   $('#btn-index').setAttribute('aria-expanded', 'false');
   panelMode = null; selected = null; armed = null;
-  document.title = 'World Map';
+  document.title = tr('World Map');
   refresh(); syncHash();
 }
 $('#panel-close').addEventListener('click', closePanel);
@@ -390,14 +432,14 @@ function safeUrl(u) {
 }
 function renderFeature(F) {
   const d = F.data;
-  kicker.replaceChildren(el('span', { class: 'badge', style: `--c:${F.t.color}`, text: F.t.label }));
-  const nodes = [el('h2', { id: 'panel-title', tabindex: '-1', text: d.name })];
+  kicker.replaceChildren(el('span', { class: 'badge', style: `--c:${F.t.color}`, text: tr(F.t.label) }));
+  const nodes = [el('h2', { id: 'panel-title', tabindex: '-1', text: d.name }, ...enName(d))];
   if (d.summary) nodes.push(el('p', { class: 'sum', text: d.summary }));
   if (d.image && safeUrl(d.image)) nodes.push(el('img', { src: d.image, alt: '', style: 'max-width:100%;border-radius:8px;margin:0 0 12px', loading: 'lazy' }));
   for (const para of String(d.description || '').split(/\n\s*\n/)) if (para.trim()) nodes.push(el('p', { text: para.trim() }));
   const links = (d.links || []).filter(l => l && safeUrl(l.url));
   if (links.length) {
-    nodes.push(el('h3', { text: 'Links' }));
+    nodes.push(el('h3', { text: tr('Links') }));
     nodes.push(el('ul', {}, ...links.map(l => el('li', {}, el('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer', text: l.label || l.url })))));
   }
   body.replaceChildren(...nodes);
@@ -405,8 +447,8 @@ function renderFeature(F) {
 }
 function renderIndex() {
   const flip = () => { extended = !extended; store.set('ext', extended ? '1' : '0'); loadFeatures(); };
-  kicker.replaceChildren(el('span', { class: 'badge', style: '--c:#888', text: 'Index', onclick: flip }));
-  const input = el('input', { type: 'search', placeholder: 'Search places, roads, regions\u2026', 'aria-label': 'Search' });
+  kicker.replaceChildren(el('span', { class: 'badge', style: '--c:#888', text: tr('Index'), onclick: flip }));
+  const input = el('input', { type: 'search', placeholder: tr('Search places, roads, regions\u2026'), 'aria-label': tr('Search') });
   const list = el('div');
   const fill = () => {
     const q = input.value.trim().toLowerCase();
@@ -414,19 +456,19 @@ function renderIndex() {
     let n = 0;
     for (const key of Object.keys(TYPES)) {
       const items = all.filter(F => (TYPES[F.data.type] ? F.data.type : 'other') === key &&
-        (!q || (F.data.name + ' ' + (F.data.summary || '') + ' ' + F.t.label).toLowerCase().includes(q)))
-        .sort((a, b) => a.data.name.localeCompare(b.data.name));
+        (!q || (F.data.name + ' ' + (F.data.nameEn || '') + ' ' + (F.data.summary || '') + ' ' + tr(F.t.label)).toLowerCase().includes(q)))
+        .sort((a, b) => a.data.name.localeCompare(b.data.name, JA ? 'ja' : 'en'));
       if (!items.length) continue;
       n += items.length;
-      list.append(el('h3', { text: TYPES[key].plural || TYPES[key].label + 's' }));
+      list.append(el('h3', { text: JA ? tr(TYPES[key].label) : TYPES[key].plural || TYPES[key].label + 's' }));
       for (const F of items) list.append(el('button', { class: 'item', style: `--c:${F.t.color}`, onclick: () => openFeature(F, { fly: true }) },
-        el('i'), el('span', { text: F.data.name })));
+        el('i'), el('span', { text: F.data.name }, ...enName(F.data))));
     }
-    if (!n) list.append(el('p', { class: 'empty', text: all.length ? 'No matches.' : 'No features loaded.' }));
+    if (!n) list.append(el('p', { class: 'empty', text: tr(all.length ? 'No matches.' : 'No features loaded.') }));
   };
   input.addEventListener('input', fill);
   fill();
-  body.replaceChildren(el('h2', { id: 'panel-title', tabindex: '-1', text: 'Index', onclick: flip }), input, list);
+  body.replaceChildren(el('h2', { id: 'panel-title', tabindex: '-1', text: tr('Index'), onclick: flip }), input, list);
   body.scrollTop = 0;
 }
 
@@ -450,7 +492,7 @@ function flyTo(F) {
 function openFeature(F, opts = {}) {
   selected = F; armed = null; hovered = null; hideTip();
   renderFeature(F); showPanel('feature'); refresh();
-  document.title = F.data.name + ' \u00b7 World Map';
+  document.title = F.data.name + ' \u00b7 ' + tr('World Map');
   if (opts.fly) flyTo(F); else ensureVisible(F);
   syncHash();
   $('#panel-title').focus({ preventScroll: true });
@@ -497,13 +539,21 @@ if (PICK) {
   let first = true;
   window.loadFeatures = function () {
     const url = extended ? CFG.featuresExtendedUrl : CFG.featuresUrl;
-    return fetch(url, { cache: 'no-cache' })
-      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(json => {
+    const getJson = u => fetch(u, { cache: 'no-cache' })
+      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+    // Japanese text is laid over features.json by id. Anything untranslated stays in English.
+    const overlay = JA && !extended
+      ? getJson(url.replace(/\.json$/, '.ja.json')).catch(err => { console.warn('No Japanese text:', err.message); return {}; })
+      : Promise.resolve({});
+    return Promise.all([getJson(url), overlay])
+      .then(([json, ja]) => {
         hovered = armed = selected = null; hideTip();
         layer.clearLayers(); all.length = 0;
-        for (const d of json.features || []) {
+        for (let d of json.features || []) {
           try {
+            const j = ja[d.id];
+            if (j) d = { ...d, nameEn: d.name, name: j.name || d.name, summary: j.summary || d.summary,
+              description: j.description || d.description };
             if (!d.id || !d.name || !d.geometry) throw new Error('needs id, name and geometry');
             const F = build(d);
             all.push(F);
