@@ -186,6 +186,7 @@ const JA_UI = {
   'Loads lower-quality map tiles to save data': '画質を下げて通信量を節約します',
   'Index': '索引',
   'Close panel': 'パネルを閉じる',
+  'Back to index': '索引に戻る',
   'Hover to highlight · click for details': 'カーソルで強調表示・クリックで詳細',
   'Tap to highlight · tap again for details': 'タップで強調表示・もう一度タップで詳細',
   'Tap again for details': 'もう一度タップで詳細',
@@ -408,8 +409,13 @@ map.on('movestart zoomstart', hideTip);
 /* ---------- panel ---------- */
 const panel = $('#panel'), body = $('#panel-body'), kicker = $('#panel-kicker');
 let panelMode = null;
+// An entry opened while browsing the index gets a back arrow instead of the X.
+let fromIndex = false, indexQuery = '', indexScroll = 0;
 function showPanel(mode) {
   panelMode = mode;
+  const back = mode === 'feature' && fromIndex, x = $('#panel-close'), label = tr(back ? 'Back to index' : 'Close panel');
+  x.textContent = back ? '\u2190' : '\u00d7';
+  x.title = label; x.setAttribute('aria-label', label);
   panel.classList.add('open'); panel.setAttribute('aria-hidden', 'false');
   document.body.classList.add('panel-open');
   $('#btn-index').setAttribute('aria-expanded', mode === 'index');
@@ -419,11 +425,21 @@ function closePanel() {
   document.body.classList.remove('panel-open');
   $('#btn-index').setAttribute('aria-expanded', 'false');
   panelMode = null; selected = null; armed = null;
+  fromIndex = false; indexQuery = ''; indexScroll = 0;
   document.title = tr('World Map');
   refresh(); syncHash();
 }
-$('#panel-close').addEventListener('click', closePanel);
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && panelMode) closePanel(); });
+function backToIndex() {
+  const id = selected && selected.data.id;
+  openIndex();
+  body.scrollTop = indexScroll;                       // return to the same place in the list
+  const item = [...body.querySelectorAll('.item')].find(b => b.dataset.id === id);
+  (item || $('#panel-title')).focus({ preventScroll: true });
+}
+// the panel's corner button and the Esc key: entry -> list -> closed
+const dismiss = () => (panelMode === 'feature' && fromIndex ? backToIndex() : closePanel());
+$('#panel-close').addEventListener('click', e => { e.stopPropagation(); dismiss(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && panelMode) dismiss(); });
 map.on('click', () => { hovered = null; armed = null; hideTip(); if (panelMode) closePanel(); else refresh(); });
 
 function safeUrl(u) {
@@ -462,12 +478,13 @@ function renderIndex() {
       if (!items.length) continue;
       n += items.length;
       list.append(el('h3', { text: JA ? tr(TYPES[key].label) : TYPES[key].plural || TYPES[key].label + 's' }));
-      for (const F of items) list.append(el('button', { class: 'item', style: `--c:${F.t.color}`, onclick: () => openFeature(F, { fly: true }) },
+      for (const F of items) list.append(el('button', { class: 'item', 'data-id': F.data.id, style: `--c:${F.t.color}`, onclick: () => openFeature(F, { fly: true }) },
         el('i'), el('span', { text: F.data.name }, ...enName(F.data))));
     }
     if (!n) list.append(el('p', { class: 'empty', text: tr(all.length ? 'No matches.' : 'No features loaded.') }));
   };
-  input.addEventListener('input', fill);
+  input.value = indexQuery;
+  input.addEventListener('input', () => { indexQuery = input.value; fill(); });
   fill();
   body.replaceChildren(el('h2', { id: 'panel-title', tabindex: '-1', text: tr('Index'), onclick: flip }), input, list);
   body.scrollTop = 0;
@@ -492,6 +509,8 @@ function flyTo(F) {
 }
 function openFeature(F, opts = {}) {
   selected = F; armed = null; hovered = null; hideTip();
+  if (panelMode === 'index') { fromIndex = true; indexScroll = body.scrollTop; }
+  else if (panelMode !== 'feature') fromIndex = false;
   renderFeature(F); showPanel('feature'); refresh();
   document.title = F.data.name + ' \u00b7 ' + tr('World Map');
   if (opts.fly) flyTo(F); else ensureVisible(F);
