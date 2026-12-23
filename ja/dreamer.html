@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DEANSand</title>
+  <link rel="icon" type="image/png" href="/icons/potency8.png">
+  <link rel="apple-touch-icon" href="/icons/potency8.png">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="ja.css">
+  <script src="../lang.js"></script>
+</head>
+<body>
+
+  <!-- 🔁 VIDEO BACKGROUND -->
+  <div class="video-wrapper">
+    <video class="video-bg" autoplay muted loop playsinline>
+      <source src="../media/138556-769988117_medium.mp4" type="video/mp4" />
+      お使いのブラウザは動画タグに対応していません。
+    </video>
+  </div>
+
+  <!-- 🖼️ FADE-IN BACKGROUND OVERLAY -->
+  <div class="background-fade"></div>
+
+  <!-- 🔷 HEXAGON GRID -->
+  <div class="hex-grid main-content">
+    <div class="hex-container outer-container hex-NORTHEAST">
+      <a href="dreamer/the-day.html" class="hex-inner outer-inner">昼</a>
+    </div>
+    <div class="hex-container outer-container hex-SOUTHEAST">
+      <a href="dreamer/the-night.html" class="hex-inner outer-inner">夜</a>
+    </div>
+    <div class="hex-container outer-container hex-SOUTHWEST">
+      <a href="dreamer/the-rules.html" class="hex-inner outer-inner">ルール</a>
+    </div>
+    <div class="hex-container outer-container hex-NORTHWEST">
+      <a href="../dreamer/the-library.html" class="hex-inner outer-inner">図書館</a>
+    </div>
+    <div class="hex-container outer-container hex-SOUTH">
+      <a href="dreamer/the-scenes.html" class="hex-inner outer-inner">シーン</a>
+    </div>
+    <div class="hex-container outer-container hex-NORTH">
+      <a href="../dreamer/worldmap.html" class="hex-inner outer-inner">世界</a>
+    </div>
+    <div class="hex-container main-container main">
+      <a href="projecty.html" class="hex-inner main-inner">戻る</a>
+    </div>
+  </div>
+
+<script src="../script.js"></script>
+
+<!-- Preload videos for faster navigation -->
+<script>
+// Preload other videos for faster navigation
+function preloadVideos(videoUrls) {
+  videoUrls.forEach(url => {
+    const link = document.createElement('link');
+    link.rel = 'preload';
+    link.as = 'video';
+    link.href = url;
+    link.type = 'video/mp4';
+    document.head.appendChild(link);
+  });
+}
+
+// Preload videos after page load
+document.addEventListener('DOMContentLoaded', function() {
+  preloadVideos([
+    '../media/background.mp4',
+    '../media/12530-239934669_medium.mp4'
+  ]);
+});
+</script>
+
+<script src="../site-meta.js"></script>
+</body>
+</html>

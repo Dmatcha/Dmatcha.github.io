@@ -130,7 +130,6 @@
 </noscript>
 
 <script src="worldmap/lib/leaflet.js"></script>
-<script src="../ICONZ/icons.js"></script>
 <script>
 (() => {
 'use strict';
@@ -150,7 +149,8 @@ const CFG = {
   layers: { borders: 'worldmap-regions-web', plain: 'worldmap-generic-web' },
   liteSuffix: '-low',            // data saver folders: worldmap-regions-web-low, worldmap-generic-web-low
   liteTiles: true,               // set false if you did not generate the -low tile folders
-  featuresUrl: 'worldmap/features.json'
+  featuresUrl: 'worldmap/features.json',
+  featuresExtendedUrl: 'worldmap/features-extended.json'   // secret: click the word "Index" in the Index panel to switch
 };
 
 /* Feature types: add your own here. Colour is used for highlights and badges. */
@@ -160,6 +160,10 @@ const TYPES = {
   path:     { label: 'Path',     color: '#c9e7a0' },
   railway:  { label: 'Railway',  color: '#8fd3ff' },
   location: { label: 'Location', color: '#ff9a76' },
+  ruin:     { label: 'Ruin',     color: '#d9c9a8' },
+  station:  { label: 'Station',  color: '#b8c4d6' },
+  poi:      { label: 'Point of Interest', plural: 'Points of Interest', color: '#fff3b0' },
+  port:     { label: 'Port',     color: '#7fd6e8' },
   other:    { label: 'Other',    color: '#e0e0e0' }
 };
 
@@ -261,6 +265,7 @@ map.on('resize', updateMinZoom);
 
 /* ---------- features ---------- */
 const all = [];                 // built feature objects
+let extended = store.get('ext') === '1';   // secret extended feature set (toggle: click "Index" in the Index panel)
 let hovered = null, armed = null, selected = null;   // armed = touch: first tap done
 let lastPointer = 'mouse';
 for (const ev of ['pointerdown', 'pointermove']) {
@@ -399,7 +404,8 @@ function renderFeature(F) {
   body.scrollTop = 0;
 }
 function renderIndex() {
-  kicker.replaceChildren(el('span', { class: 'badge', style: '--c:#888', text: 'Index' }));
+  const flip = () => { extended = !extended; store.set('ext', extended ? '1' : '0'); loadFeatures(); };
+  kicker.replaceChildren(el('span', { class: 'badge', style: '--c:#888', text: 'Index', onclick: flip }));
   const input = el('input', { type: 'search', placeholder: 'Search places, roads, regions\u2026', 'aria-label': 'Search' });
   const list = el('div');
   const fill = () => {
@@ -412,7 +418,7 @@ function renderIndex() {
         .sort((a, b) => a.data.name.localeCompare(b.data.name));
       if (!items.length) continue;
       n += items.length;
-      list.append(el('h3', { text: TYPES[key].label + 's' }));
+      list.append(el('h3', { text: TYPES[key].plural || TYPES[key].label + 's' }));
       for (const F of items) list.append(el('button', { class: 'item', style: `--c:${F.t.color}`, onclick: () => openFeature(F, { fly: true }) },
         el('i'), el('span', { text: F.data.name })));
     }
@@ -420,7 +426,7 @@ function renderIndex() {
   };
   input.addEventListener('input', fill);
   fill();
-  body.replaceChildren(el('h2', { id: 'panel-title', tabindex: '-1', text: 'Index' }), input, list);
+  body.replaceChildren(el('h2', { id: 'panel-title', tabindex: '-1', text: 'Index', onclick: flip }), input, list);
   body.scrollTop = 0;
 }
 
@@ -487,24 +493,35 @@ if (PICK) {
     box.textContent = 'copied ' + s;
   });
 } else {
-  fetch(CFG.featuresUrl, { cache: 'no-cache' })
-    .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(json => {
-      const layer = L.featureGroup().addTo(map);
-      for (const d of json.features || []) {
-        try {
-          if (!d.id || !d.name || !d.geometry) throw new Error('needs id, name and geometry');
-          const F = build(d);
-          all.push(F);
-          F.layers.forEach(l => l.addTo(layer));
-        } catch (err) { console.warn('Skipping feature', d && d.id, err.message); }
-      }
-      // optional "parent": id of a feature that should light up together with this one
-      for (const F of all) if (F.data.parent) F.parent = all.find(x => x.data.id === F.data.parent) || null;
-      const want = hash.get('f') && all.find(F => F.data.id === hash.get('f'));
-      if (want) openFeature(want, { fly: true });
-    })
-    .catch(err => console.warn('Could not load features:', err.message));
+  const layer = L.featureGroup().addTo(map);
+  let first = true;
+  window.loadFeatures = function () {
+    const url = extended ? CFG.featuresExtendedUrl : CFG.featuresUrl;
+    return fetch(url, { cache: 'no-cache' })
+      .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(json => {
+        hovered = armed = selected = null; hideTip();
+        layer.clearLayers(); all.length = 0;
+        for (const d of json.features || []) {
+          try {
+            if (!d.id || !d.name || !d.geometry) throw new Error('needs id, name and geometry');
+            const F = build(d);
+            all.push(F);
+            F.layers.forEach(l => l.addTo(layer));
+          } catch (err) { console.warn('Skipping feature', d && d.id, err.message); }
+        }
+        // optional "parent": id of a feature that should light up together with this one
+        for (const F of all) if (F.data.parent) F.parent = all.find(x => x.data.id === F.data.parent) || null;
+        if (first) {
+          first = false;
+          const want = hash.get('f') && all.find(F => F.data.id === hash.get('f'));
+          if (want) openFeature(want, { fly: true });
+        } else if (panelMode === 'index') renderIndex();
+        else if (panelMode) closePanel();
+      })
+      .catch(err => console.warn('Could not load features:', err.message));
+  };
+  loadFeatures();
 }
 })();
 </script>

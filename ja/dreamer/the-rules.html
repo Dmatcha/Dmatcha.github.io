@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ルール</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'Georgia', serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            position: relative;
+        }
+
+        /* VIDEO BACKGROUND - Matching gallery.html and dreamer.html approach */
+        .video-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .video-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            filter: blur(2px) brightness(0.95) contrast(1.1);
+            opacity: 0.99;
+            pointer-events: none;
+            transition: transform 0.3s ease;
+        }
+        /*
+        Source - https://stackoverflow.com/a
+        Posted by Ahmad Moghazi, modified by community. See post 'Timeline' for change history
+        Retrieved 2025-12-09, License - CC BY-SA 4.0
+        */
+
+        .spoiler{
+          background-color: gray;
+          color: transparent;
+          user-select: none;
+        }
+
+        .spoiler:hover{
+          background-color: inherit;
+          color: inherit;
+        }
+
+        /* Main Content */
+        .main-container {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            padding: 50px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        /* Rules Container */
+        .rules-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            border: 3px solid #3498db;
+            margin: 20px 0;
+        }
+
+        /* Header */
+        .rules-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .rules-header h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .rules-header p {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+        /* Rules Sections */
+        .rules-section {
+            margin-bottom: 30px;
+        }
+
+        .rules-section h2 {
+            color: #2980b9;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+
+        .rules-section h3 {
+            color: #34495e;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            margin-top: 20px;
+        }
+
+        .rules-section p {
+            color: #2c3e50;
+            line-height: 1.6;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .rules-section ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .rules-section li {
+            color: #2c3e50;
+            line-height: 1.6;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #3498db;
+        }
+
+        .highlight strong {
+            color: #2980b9;
+        }
+
+        /* Feature Box */
+        .feature-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .feature-box h3 {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .feature-box p {
+            color: rgba(255,255,255,0.9);
+        }
+
+        /* Navigation */
+        .nav-container {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            z-index: 3;
+        }
+
+        .back-btn {
+            padding: 12px 24px;
+            background: rgba(52, 152, 219, 0.9);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: 2px solid #2980b9;
+        }
+
+        .back-btn:hover {
+            background: rgba(52, 152, 219, 1);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.5);
+        }
+
+        /* Decorative Elements */
+        .rule-number {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .rules-header h1 { font-size: 2rem; }
+            .rules-container {
+                padding: 25px;
+                margin: 10px;
+            }
+            .rules-section h2 { font-size: 1.3rem; }
+            .rules-section p, .rules-section li { font-size: 1rem; }
+            .nav-container {
+                top: 20px;
+                left: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .rules-header h1 { font-size: 1.8rem; }
+            .rules-container {
+                padding: 20px;
+            }
+            .rules-section h2 { font-size: 1.2rem; }
+        }
+    </style>
+  <link rel="stylesheet" href="../story.css">
+  <script src="../../lang.js"></script>
+</head>
+<body>
+    <!-- 🔁 VIDEO BACKGROUND -->
+    <div class="video-wrapper">
+        <video class="video-bg" autoplay muted loop playsinline>
+            <source src="../../media/138556-769988117_medium.mp4" type="video/mp4" />
+            お使いのブラウザは動画タグに対応していません。
+        </video>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-container">
+        <a href="../dreamer.html" class="back-btn">← 夢へ戻る</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <div class="rules-container">
+            <!-- Header -->
+            <div class="rules-header">
+                <h1>ルール</h1>
+                <p>この世界を旅する「夢見る者」のための手引き…</p>
+            </div>
+
+            <!-- Welcome Section -->
+            <div class="rules-section">
+                <h2>ようこそ、夢見る者よ</h2>
+                <div class="highlight">
+                    <p><strong>はじめに：</strong>これは、選択と交流を通じて<span class="spoiler">アヌファラス</span>の世界を探索する、インタラクティブな物語体験です。間違った答えはありません。あるのは、発見へと続くさまざまな道だけです。</p>
+                </div>
+            </div>
+
+            <!-- How to Play -->
+            <div class="rules-section">
+                <h2><span class="rule-number">1</span>遊び方</h2>
+                <h3>旅路</h3>
+                <p><em>旅は塔から始まる</em>：月の詮索するような視線の下、あなたは高い塔の頂上で目を覚ます。本の壁に閉じ込められ、唯一の慰めは部屋の中央にぽつんと置かれた机だけ。冷たい月明かりの中、机の上にはいくつもの球体が並び、あなたを手招きしている。ひとつ、またひとつと手に取るたび、中で何かが不思議にうごめく。どこで見たのか思い出せない品々だ。そのうちのひとつが魂の奥底に響いた時、ガラスの球は静かに砕け、中の品がおずおずとあなたのもとへやって来る。灯りがふっと消え、あなたは疲れ果て、力が抜けていく。崩れ落ちるあなたの視線は、大きく開いた窓に吸い寄せられる。月そのものが塔へと突進してくる。逃れようのない破滅。せめて、目を開けていられたなら… <br><br>あなたは再び目を覚ます。ああ、この場所。この場所を覚えている。世界が焦点を結び、すべてが一気によみがえる…<br>この世界の中には：</p>
+                <ul>
+                    <li><strong>盟友：</strong>旅を助けてくれるかもしれない味方と出会おう。</li>
+                    <li><strong>曲者：</strong>あなたの覚悟を試す敵と相対しよう。</li>
+                    <li><strong>昼：</strong>明るく、心躍る世界を探索しよう。</li>
+                    <li><strong>夜：</strong>深い影と謎の中を生き延びよう。</li>
+                    <li><strong>世界：</strong>この世界の歴史と伝承を解き明かそう。</li>
+                    <li><strong>ルール：</strong>まさにこのページ！ 理解を助ける道しるべ。</li>
+                </ul>
+
+                <h3>進み方</h3>
+                <p>この世界は、横向きのカードを使って進んでいく。これは<em>マップカード</em>、<em>シーンカード</em>、または<em>ワールドカード</em>とも呼ばれ、冒険・勇気・挑戦の3つに大別される。特定のカードを<em>必ず</em>出さねばならない時もあれば、3種類のうちどれかひとつを自由に出せる時もある。カードが一度<em>「公開」</em>されたら、プレイヤーはそれを解決しなければならない。ここでいう<em>「解決」</em>とは、カードに示された選択肢のひとつを選ぶか、すべての条件を満たすことで、そのカードの効果を終わらせることを指す。解決の方法に迷ったら、<em>語り手</em>の判断に従う。プレイヤーはマップカードの公開に加えて、自由に<em>行動</em>することもできる。「行動」には、ロールプレイ、仲間との交流、今の世界の状況への反応などが含まれる。公開と行動はどちらを先にしてもよいが、それぞれ1ターンに1回まで。つまり、行動してからマップカードを公開しても、公開してから行動してもよい。なお、マップカードは公開したら直ちに終わらせなければならず、そのカードが終わる（「解決」される）まで行動はできない。</p>
+                <ul>
+                    <li><strong>カードの選択：</strong>冒険・勇気・挑戦の3つから選ぶ。賢く選ぼう！</li>
+                    <li><strong>プレイヤーのターン：</strong>1ターンに1回ずつ、好きな順番で「行動」と「公開」ができる。</li>
+                    <li><strong>行動：</strong>仲間や語り手と合意した範囲で、自由に、制限なく行動できる。特別なアクションや出来事が起こったり、下準備ができたり、物語と遊びが交わる楽しいひとときが生まれることもある。</li>
+                    <li><strong>公開：</strong>マップカードを1枚選び、全員に見せて効果を説明する。その後、どう解決するかを決める。</li>
+                    <li><strong>手番の順：</strong>自分のターンが終わったら、左隣のプレイヤーのターンが始まる。時計回りに進む。</li>
+                    <li><strong>読み上げと語り：</strong>声に出して読むことを強くおすすめする。語り手が読むのが望ましいが、手番のプレイヤーが代わりに引き受けてもよい。</li>
+                </ul>
+            </div>
+
+            <!-- Game Mechanics -->
+            <div class="rules-section">
+                <h2><span class="rule-number">2</span>ゲームの仕組み</h2>
+                
+                <div class="feature-box">
+                    <h3>理念</h3>
+                    <p>探索と発見を大切にする。どの選択からも、新しい情報、人物、可能性が現れる。ゲームオーバーはない！ 死んでも大丈夫！ このゲームは難しく作られているので、戦いで倒れても心配はいらない。すぐにまた立ち上がれるかもしれない。</p>
+                </div>
+
+                <h3>基本</h3>
+                <ul>
+                    <li>
+                        まず、汎用のプレイヤー能力表を<a target="_blank" href="https://dmatcha.github.io/P986/player.html">オンライン</a>で使うか、<em>紙</em>の専用シートを用意する。 
+                    </li>
+                    <li>
+                        キャラクターが完成したら、<em>魂縛の遺物</em>を選ぶことができる。魂縛カードを裏向きにして、円形か格子状に並べる。各プレイヤーはカードを1枚ずつ表にする。全員が1枚ずつめくったら、最初のプレイヤーに戻る。そのプレイヤーはもう1枚めくってから、表向きのカードの中から選ぶ。次のプレイヤーも同じように、裏向きのカードをもう1枚めくり、表向きのカードだけから選ぶ。選べる魂縛の品は、各プレイヤー<strong>ひとつ</strong>だけ。この品は交換できない。変えられるのは死んで蘇った時だけで、その際は魂ポイントを1消費する。
+                    </li>
+                    <li>
+                        次に、同じような方法で<em>虹彩の色</em>を選ぶ。虹彩カードをすべて裏向きに置き、各プレイヤーが1枚ずつ表にする。最初のプレイヤーに戻り、もう1枚めくってから、自分の虹彩の色を選んで保持する。人数によっては、最初の一巡で2枚めくってもよい。<em>虹彩を選ぶ手番は、パスも飛ばすこともできない。</em>虹彩の色を変えられるのは死んで蘇った時だけで、その際は魂ポイントを1消費する。
+                    </li>
+                    <li>
+                        キャラクターの特性を仕上げ、自分の星座、星、または予兆を見つけることもできる。なお現時点では、キャラクターを作り直さない限り変更できないので注意。
+                    </li>
+                    <li>
+                        最後に、ゲームを始める前に解決すべき効果や行動がある場合もある。カードをよく確認し、疑問があれば語り手に確かめよう。たとえば、全プレイヤーはレベル1の時点を含め、レベルごとにレベルアップポイントを1つ使える。使えるポイントがある間は、レベルの表示が点滅する。<em>備考</em>：語り手は各プレイヤーに伏せられた情報を持っており、開始前に何かをするよう求めることがある。
+                    </li>
+                </ul>
+
+                <h3>探索の要素</h3>
+                <ul>
+                    <li><strong>周回：</strong>場には、時計の文字盤のように12のエリアをはっきりと区切って用意する。これを<em>一日</em>と呼ぶ。マップカードは、各プレイヤーのターンにこれらのエリアへ置いていく。12時のエリアは<em>「夜明け」</em>であることがはっきり分かるようにする。1時のエリアは「朝」、11時のエリアは<em>「夕暮れ」</em>と呼ぶ。夜明けはプレイヤーのマスではないため、誰も夜明けで手番を行わない。代わりに、語り手の進行で、全プレイヤーに関わるいくつかの処理が行われる。したがって、一日にマップカードを置けるエリアは11か所。
+                    </li>
+                    <li> <em>備考</em>：「冒険」カードは夕暮れには出せない…</li>
+                    <li><strong>マップカード</strong> 
+                        <li><strong>冒険：</strong>非常に低リスク・低リターンのカード。</li>
+                        <li><strong>勇気カード：</strong>リスクとリターンのバランスがより良いカード。</li>
+                        <li><strong>挑戦カード：</strong>ほかにはないリスクと報酬を持つカード。</li>
+                    </li>
+                    
+                </ul>
+            </div>
+
+            <!-- Story Elements -->
+            <div class="rules-section">
+                <h2><span class="rule-number">3</span>物語の要素</h2>
+                
+                <h3>盟友と協力者</h3>
+                <p><strong>盟友</strong>として出会う人物（「NPC」）は、旅の道連れになるかもしれない存在。カードで登場するNPCに出会ったら、手番のプレイヤーは交流することも、<em>あるいは</em>仲間に誘うこともできる。NPCと関わる時、<i>NPC</i>はカードに示されたダイスを使う。プレイヤーが使うダイスは語り手の指定に従う。NPCはそれぞれ次のものを持つ：</p>
+                <ul>
+                    <li>個性的な性格と動機。</li>
+                    <li>それぞれの恐れと願い。</li>
+                    <li>特別な技能。</li>
+                    <li>叶えたいメインクエスト。</li>
+                    <li>人間関係のやりとり。</li>
+                    <li> <em>備考</em>：各NPCに記されたダイス記号は、仲間にする難しさと、仲間になった時に得られるダイスをそのまま表している。</li>
+                </ul>
+                <h3>交流</h3>
+                <p>プレイヤー自身が世界を体験することを重視する。</p>
+                <ul>
+                    <li>自分だけの発見をどんどんしていこう。</li>
+                    <li> <em>備考</em>：語り手は、プレイヤーに伏せられた情報が載った伝承書を持っていることがある。</li>
+                </ul>
+                <h3>曲者と試練</h3>
+                <p>プレイヤーはこの世界にとって異例の波乱だが、旅の途中でさらに大きな物語や脅威に出会うこともある。</p>
+                <ul>
+                    <li>基本的に、次の曲者に進むには、ひとりの曲者の物語を終えなければならない。</li>
+                    <li>どの曲者も、特定のNPCと独自の関わりを持つ。</li>
+                    <li>敵でさえ、秘密と隠れた深みを抱えている…</li>
+                </ul>
+
+                <h3>昼と夜</h3>
+                <p>昼と夜は巡る：</p>
+                <ul>
+                    <li><strong>昼</strong>：11エリア。</li>
+                    <li><strong>夜</strong>：6エリア。</li>
+                    <li>サイクルと季節によって、さまざまな可能性が加わる。季節を使わない標準プレイでは、昼を11枠、夜を6枠とする。それ以外の場合：</li>
+                    <li>夏（2か月）：昼13枠、夜4枠。</li>
+                    <li>秋（4か月）：昼11枠、夜6枠。</li>
+                    <li>冬（3か月）：昼7枠、夜10枠（夜明けのレベルアップはなし。夜明けの回復は半分）。</li>
+                    <li>春（4か月）：昼11枠、夜6枠。この季節が始まる時、一度だけ追加でレベルアップする。</li>
+                </ul>
+            </div>
+
+            <!-- Progression -->
+            <div class="rules-section">
+                <h2><span class="rule-number">4</span>死</h2>
+                
+                <div class="highlight">
+                    <p><strong>これは現実なのか、それとも？</strong>このゲームの難しさゆえ、死は常に隣にある。何度も死ぬかもしれない。プレイヤーが死ぬと、語り手は、その魂のかけらがこの世界に囚われるかどうかを決めることがある。<br> 死はすべてを失うことを意味し、<em>魂のひとかけらさえこの世界に呑み込まれる。</em>それでも、顕現したあなたは、より強く融合しているかもしれない…</p>
+                </div>
+
+                <h3>死亡</h3>
+                <ul>
+                    <li>キャラクターが死ぬと、カード、お金、その他の持ち物をすべて失う。</li>
+                    <li>キャラクターが死ぬと、語り手は、そのプレイヤーの魂がさらに囚われたと告げることがある。</li>
+                    <li>キャラクターが死ぬと、語り手は、狂気や恐怖などの異常に抵抗するよう全プレイヤーに求めることがある。</li>
+                    <li>プレイヤーの亡骸は、やがて魂塵となる。風にたやすく吹き散らされる。</li>
+                    <li>プレイヤーの死は、何らかの形で記録しなければならない。</li>
+                </ul>
+
+                <h3>帰還</h3>
+                <p>
+                    プレイヤーは、虹色にきらめくレンガが地平線の彼方まで果てしなく敷き詰められた、不思議な次元を体験する。レンガの上を滑るうちに勢いがつき、頭上の青空と雲は溶け合ってかすんでいく。自らの最期の光景が映る一枚のレンガにたどり着くと、プレイヤーはそれを打ち砕き、再びこの世界へと降りていく。
+                </p>
+                <ul>
+                    <li>蘇る前に、あの不思議な塔を思い描き、魂縛の遺物を交換したり、虹彩の色を変えたりできる。
+                    </li>
+                    <li>蘇生したプレイヤーは、この世界に融合した自分の魂の量に応じてレベルを上げる。</li>
+                    <li><em>アークライト</em>のような基本の呪文カードの代わりに、語り手が選んだ3枚の中から1枚を選んでもよい。</li>
+                    <li>ほかのプレイヤーが戦闘中の場合、蘇るにはD20を振らなければならない。20から始め、蘇るにはより小さい目を出し続ける必要がある。毎回、振る前に蘇生カウンターから1を引く。 
+                        <details>
+                            <summary>
+                                <b>例</b>
+                            </summary>
+                        <i>（例：カウンターは20から開始。プレイヤーが11を出し、カウンターは11になる。次のターンに1引いて10。振って18が出たので、10のまま。次のターンに1引いて9。振って1が出たので、次のターンには0になり、蘇る）</i></details></li>
+                </ul>
+            </div>
+           <!-- Progression -->
+            <div class="rules-section">
+                <h2><span class="rule-number">5</span>あなたの旅</h2>
+                
+                <div class="highlight">
+                    <p><strong>最後の目的地はない</strong>。物語は旅そのものに宿る。いつでもゲームに戻ってこよう。探索するたびに、物語の新たな層が見えてくる。</p>
+                </div>
+
+                <h3>創造</h3>
+                <ul>
+                    <li>あなたの選択が、この世界の理解を形づくる。</li>
+                    <li>人との絆は、あなたが望むだけ深い意味を持つ。</li>
+                    <li>発見をほかのプレイヤーと分かち合おう！</li>
+                </ul>
+
+                <h3>探索のコツ</h3>
+                <ul>
+                    <li>時間をかけて文章をすべて読もう。どの人物や伝承にも、意味のある情報が含まれている。</li>
+                    <li>自分に挑戦しよう。次に誰と出くわすかは分からない！</li>
+                    <li>さまざまな人物の物語が、どうつながるのか考えてみよう。</li>
+                    <li>死んでも大丈夫！</li>
+                </ul>
+            </div>
+           <!-- COMBAT -->
+            <div class="rules-section">
+                <h2><span class="rule-number">6</span>戦闘</h2>
+                
+                <div class="highlight">
+                    <p><strong>戦闘は短く、苛烈に</strong>。カードは賢く使おう。</p>
+                </div>
+
+                <h3>指針</h3>
+                <ul>
+                    <li>語り手の指示がない限り、行動順は決めない。プレイヤーと敵のどちらが先でもよい。</li>
+                    <li>プレイヤーの番では、ひとりずつ行っても、協力してもよい。何をするかを宣言し、カードを出す（アクションのコストも支払う）。</li>
+                    <li>行動をまとめて宣言する時、呪文やアクションはそれぞれ<em>1回</em>しか使えず、次の自分のターン開始時に回復する（{t}消耗を持つものを除く！）。</li>
+
+                </ul>
+                <h3>敵カード</h3>
+                <ul>
+                <li>敵カード：右側がライフ、左側がパワー。パワーの横には、ダメージ属性と分類が記されている。ライフの数値の横にあるダイス表記は、特殊行動や能力を決める時に使うダイスを示す。</li>
+                <li>カードの分類： </li>
+                <li>魔法 {mag} </li>
+                <li>物理 {phys} </li>
+                <li>野生 {wild} </li>
+                <li>恐怖／異形 {mad} </li>
+                <li>蟲憑き {worm} </li>
+                <li>元素 {r}{g}{b} </li>
+                <li>秘術 {arcane}</li>
+                <li>備考：{y}を持つ呪文には、条件や制限があることが多い！</li>
+                <li>アーマー {armour}：ダメージを一定量だけ軽減する。</li>
+                <li>シールド {shield}：一時的なライフのように、ダメージを吸収する。</li>
+                <li>名誉 {authority}：攻撃でプレイヤーが死ぬ場合、代わりに捕らえる。</li>
+                <li>ロール {dice}：カードや説明に記されたダイスを振り、効果を決める。</li>
+                </ul>
+
+                <h3>コツ</h3>
+                <ul>
+                    <li>ダメージ量が明記されていない呪文やアクションは、呪文の種類に応じて、現在の<em>効力</em>、<em>彩度</em>、<em>熟練</em>、または<em>秘術</em>の能力値をもとに算出できる。</li>
+                    <li>図書館を訪れて、新しい呪文を覚えよう！</li>
+                    <li>武器を持たない場合は、ダイスを振って攻撃し、自分の最大筋力<em>まで</em>のダメージを与えられる。</li>
+                    <li>武器を装備している場合は、筋力または技量に等しいダメージを自動的に与えられる。</li>
+                </ul>
+            </div>
+            <!-- Closing -->
+            <div class="rules-section">
+                <div class="feature-box">
+                    <h3>結びに</h3>
+                    <p>限界を決めるのは、協力の力だけ。正しい選択も間違った選択もない。あるのは、紡がれるのを待つ物語だけ。旅の神秘を受け入れ、物語に驚かされよう。</p>
+                    <p><strong>おかえりなさい！</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+<script src="../../site-meta.js"></script>
+<script src="../../ICONZ/icons.js"></script>
+</body>
+</html>

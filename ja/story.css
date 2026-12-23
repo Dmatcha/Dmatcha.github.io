@@ -1,0 +1,6 @@
+/* Japanese overrides for the story pages: keep their serif look, without faux italics */
+html:lang(ja) body {
+  font-family: Georgia, "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", "Noto Serif CJK JP", serif;
+  line-break: strict;
+}
+html:lang(ja) body * { font-style: normal; }

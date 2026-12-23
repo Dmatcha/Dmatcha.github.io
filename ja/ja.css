@@ -1,0 +1,7 @@
+/* Japanese-only adjustments, loaded after style.css */
+html:lang(ja) body {
+  font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Noto Sans CJK JP",
+               "Yu Gothic UI", Meiryo, sans-serif;
+}
+/* never split a word such as プレイヤー mid-way; line breaks come from <br> */
+.hex-inner:lang(ja) { word-break: keep-all; }

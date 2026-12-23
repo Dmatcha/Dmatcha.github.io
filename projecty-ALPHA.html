@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DEANSand</title>
+  <link rel="icon" type="image/png" href="/icons/potency7.png">
+  <link rel="apple-touch-icon" href="/icons/potency7.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 🔁 VIDEO BACKGROUND -->
+  <div class="video-wrapper">
+    <video class="video-bg" autoplay muted loop playsinline>
+      <source src="media/12530-239934669_medium.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+  </div>
+
+  <!-- 🖼️ FADE-IN BACKGROUND OVERLAY -->
+  <div class="background-fade"></div>
+
+  <!-- 🔷 HEXAGON GRID -->
+  <div class="hex-grid main-content">
+    <div class="hex-container outer-container hex-NORTHEAST">
+      <a href="P986/player.html" class="hex-inner outer-inner">
+        PLAYER
+      </a>
+    </div>
+    <div class="hex-container outer-container hex-SOUTHEAST">
+      <a href="P986/host.html" class="hex-inner outer-inner">
+        NARRATOR
+      </a>
+    </div>
+    <div class="hex-container outer-container hex-SOUTHWEST">
+      <a href="P986/walker.html" class="hex-inner outer-inner">
+        World <br>Walker
+      </a>
+    </div>
+    <div class="hex-container outer-container hex-NORTHWEST">
+      <a href="P986/guider.html" class="hex-inner outer-inner">
+        Game <br>Guide
+      </a>
+    </div>
+    <div class="hex-container outer-container hex-SOUTH">
+      <a target="_blank" href="P986/gallery.html" class="hex-inner outer-inner">
+        The <br/>Cards
+      </a>
+    </div>
+    <div class="hex-container outer-container hex-NORTH">
+      <a href="dreamer.html" class="hex-inner outer-inner">Dream<br/>
+        Dream<br/>Dream
+      </a>
+    </div>
+    <div class="hex-container main-container main">
+      <a href="index.html" class="hex-inner main-inner">
+        BACK
+      </a>
+    </div>
+  </div>
+
+<script src="script.js"></script>
+
+<!-- Preload videos for faster navigation -->
+<script>
+// Preload other videos for faster navigation
+function preloadVideos(videoUrls) {
+  videoUrls.forEach(url => {
+    const link = document.createElement('link');
+    link.rel = 'preload';
+    link.as = 'video';
+    link.href = url;
+    link.type = 'video/mp4';
+    document.head.appendChild(link);
+  });
+}
+
+// Preload videos after page load
+document.addEventListener('DOMContentLoaded', function() {
+  preloadVideos([
+    'media/background.mp4',
+    'media/138556-769988117_medium.mp4'
+  ]);
+});
+</script>
+
+<script src="site-meta.js"></script>
+</body>
+</html>
