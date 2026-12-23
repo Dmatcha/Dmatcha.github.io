@@ -84,7 +84,8 @@
         box-shadow:0 4px 12px rgba(0,0,0,.3)}
       .lang-tray{display:flex;flex-direction:column;gap:6px}
       .lang-tray[hidden]{display:none}
-      .lang a[aria-current]{background:#000;color:#fff}
+      .lang a{background:#000;color:#fff}
+      .lang a[aria-current]{background:#fff;color:#000}
       .lang :focus-visible{outline:3px solid #f2c14e;outline-offset:2px}`;
     document.head.append(style);
 

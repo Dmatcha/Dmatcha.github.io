@@ -456,8 +456,9 @@ function renderIndex() {
     let n = 0;
     for (const key of Object.keys(TYPES)) {
       const items = all.filter(F => (TYPES[F.data.type] ? F.data.type : 'other') === key &&
-        (!q || (F.data.name + ' ' + (F.data.nameEn || '') + ' ' + (F.data.summary || '') + ' ' + tr(F.t.label)).toLowerCase().includes(q)))
-        .sort((a, b) => a.data.name.localeCompare(b.data.name, JA ? 'ja' : 'en'));
+        (!q || (F.data.name + ' ' + (F.data.nameEn || '') + ' ' + (F.data.summary || '') + ' ' + tr(F.t.label)).toLowerCase().includes(q)));
+      // main set: listed in features.json order. The much longer extended set stays alphabetical.
+      if (extended) items.sort((a, b) => a.data.name.localeCompare(b.data.name));
       if (!items.length) continue;
       n += items.length;
       list.append(el('h3', { text: JA ? tr(TYPES[key].label) : TYPES[key].plural || TYPES[key].label + 's' }));
