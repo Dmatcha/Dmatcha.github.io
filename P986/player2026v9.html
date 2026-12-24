@@ -3182,28 +3182,20 @@
 /* ─── In-game ACT / REVEAL buttons ─── */
 .ingame-actions {
   display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: 0.75rem;
   margin-top: 0.75rem;
-  justify-content: center;
-  position: relative;
   transition: opacity 0.3s ease;
 }
 
-/* When both actions are checked, move them down as END TURN takes their
-   original position. Keep the wrapper's height stable during the motion. */
-.ingame-actions.end-turn-active {
-  padding-bottom: 3.2rem;
-}
-
-.ingame-actions .act-btn-player,
-.ingame-actions .reveal-btn-player {
-  transform: translateY(0);
-  transition: transform 0.32s ease;
-}
-
-.ingame-actions.end-turn-active .act-btn-player,
-.ingame-actions.end-turn-active .reveal-btn-player {
-  transform: translateY(3.2rem);
+/* ACT + REVEAL sit on the top row; END TURN drops onto its own row below. */
+.ingame-actions-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
 }
 
 /* Dim when it's not this player's turn */
@@ -3265,33 +3257,13 @@
 
 /* End Turn appears only after ACT and REVEAL are both checked. */
 .end-turn-btn {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translate(-50%, -0.65rem);
-  opacity: 0;
-  pointer-events: none;
-  overflow: hidden;
-  isolation: isolate;
-  min-width: 10rem;
-  padding: 0.55rem 1.4rem;
-  border: 2px solid rgba(255,190,80,0.8);
-  border-radius: 0.5rem;
-  background: rgba(120,70,10,0.22);
-  color: #ffd27a;
+  position: relative; overflow: hidden; isolation: isolate;
+  min-width: 10rem; padding: 0.55rem 1.4rem;
+  border: 2px solid rgba(255,190,80,0.8); border-radius: 0.5rem;
+  background: rgba(120,70,10,0.22); color: #ffd27a;
   font: 700 1rem 'Consolas','JetBrains Mono',monospace;
-  letter-spacing: 0.08em;
-  cursor: pointer;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
-  transition: opacity 0.32s ease, transform 0.32s ease;
-}
-
-.ingame-actions.end-turn-active .end-turn-btn {
-  transform: translate(-50%, 0);
-  opacity: 1;
-  pointer-events: auto;
+  letter-spacing: 0.08em; cursor: pointer; touch-action: none;
+  user-select: none; -webkit-user-select: none;
 }
 .end-turn-btn::before {
   content: ''; position: absolute; z-index: -1; inset: 0;
@@ -16969,8 +16941,13 @@ function showInGameActionButtons(code, slotKey) {
   revealBtn.textContent = 'REVEAL';
   revealBtn.onclick = () => togglePlayerReveal();
 
-  wrapper.appendChild(actBtn);
-  wrapper.appendChild(revealBtn);
+  const row = document.createElement('div');
+  row.className = 'ingame-actions-row';
+  row.id = 'ingameActionsRow';
+
+  row.appendChild(actBtn);
+  row.appendChild(revealBtn);
+  wrapper.appendChild(row);
   area.appendChild(wrapper);
   updateEndTurnButton();
 }
@@ -16997,29 +16974,27 @@ function togglePlayerAct() {
 function updateEndTurnButton() {
   const wrapper = document.getElementById('ingameActionsWrapper');
   if (!wrapper) return;
-
-  const shouldShow = playerActState === 1 && playerRevealState === 1;
-  wrapper.classList.toggle('end-turn-active', shouldShow);
-
   let btn = document.getElementById('playerEndTurnBtn');
-  if (!btn) {
-    btn = document.createElement('button');
-    btn.type = 'button';
-    btn.id = 'playerEndTurnBtn';
-    btn.className = 'end-turn-btn';
-    btn.textContent = 'END TURN';
-    btn.setAttribute('aria-label', 'Press and hold for 0.9 seconds to end your turn');
-    btn.addEventListener('pointerdown', startEndTurnHold);
-    btn.addEventListener('pointerup', cancelEndTurnHold);
-    btn.addEventListener('pointerleave', cancelEndTurnHold);
-    btn.addEventListener('pointercancel', cancelEndTurnHold);
-    btn.addEventListener('contextmenu', event => event.preventDefault());
-    wrapper.appendChild(btn);
-  }
-
+  const shouldShow = playerActState === 1 && playerRevealState === 1;
   if (!shouldShow) {
     cancelEndTurnHold();
+    if (btn) btn.remove();
+    return;
   }
+  if (btn) return;
+
+  btn = document.createElement('button');
+  btn.type = 'button';
+  btn.id = 'playerEndTurnBtn';
+  btn.className = 'end-turn-btn';
+  btn.textContent = 'END TURN';
+  btn.setAttribute('aria-label', 'Press and hold for 0.9 seconds to end your turn');
+  btn.addEventListener('pointerdown', startEndTurnHold);
+  btn.addEventListener('pointerup', cancelEndTurnHold);
+  btn.addEventListener('pointerleave', cancelEndTurnHold);
+  btn.addEventListener('pointercancel', cancelEndTurnHold);
+  btn.addEventListener('contextmenu', event => event.preventDefault());
+  wrapper.appendChild(btn);
 }
 
 function startEndTurnHold(event) {

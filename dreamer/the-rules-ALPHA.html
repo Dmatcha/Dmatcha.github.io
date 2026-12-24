@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Rules</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'Georgia', serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            position: relative;
+        }
+
+        /* VIDEO BACKGROUND - Matching gallery.html and dreamer.html approach */
+        .video-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .video-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            filter: blur(2px) brightness(0.95) contrast(1.1);
+            opacity: 0.99;
+            pointer-events: none;
+            transition: transform 0.3s ease;
+        }
+        /*
+        Source - https://stackoverflow.com/a
+        Posted by Ahmad Moghazi, modified by community. See post 'Timeline' for change history
+        Retrieved 2025-12-09, License - CC BY-SA 4.0
+        */
+
+        .spoiler{
+          background-color: gray;
+          color: transparent;
+          user-select: none;
+        }
+
+        .spoiler:hover{
+          background-color: inherit;
+          color: inherit;
+        }
+
+        /* Main Content */
+        .main-container {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            padding: 50px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        /* Rules Container */
+        .rules-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            border: 3px solid #3498db;
+            margin: 20px 0;
+        }
+
+        /* Header */
+        .rules-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .rules-header h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .rules-header p {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+        /* Rules Sections */
+        .rules-section {
+            margin-bottom: 30px;
+        }
+
+        .rules-section h2 {
+            color: #2980b9;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 5px;
+        }
+
+        .rules-section h3 {
+            color: #34495e;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            margin-top: 20px;
+        }
+
+        .rules-section p {
+            color: #2c3e50;
+            line-height: 1.6;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .rules-section ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .rules-section li {
+            color: #2c3e50;
+            line-height: 1.6;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 4px solid #3498db;
+        }
+
+        .highlight strong {
+            color: #2980b9;
+        }
+
+        /* Feature Box */
+        .feature-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .feature-box h3 {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .feature-box p {
+            color: rgba(255,255,255,0.9);
+        }
+
+        /* Navigation */
+        .nav-container {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            z-index: 3;
+        }
+
+        .back-btn {
+            padding: 12px 24px;
+            background: rgba(52, 152, 219, 0.9);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: 2px solid #2980b9;
+        }
+
+        .back-btn:hover {
+            background: rgba(52, 152, 219, 1);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.5);
+        }
+
+        /* Decorative Elements */
+        .rule-number {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .rules-header h1 { font-size: 2rem; }
+            .rules-container {
+                padding: 25px;
+                margin: 10px;
+            }
+            .rules-section h2 { font-size: 1.3rem; }
+            .rules-section p, .rules-section li { font-size: 1rem; }
+            .nav-container {
+                top: 20px;
+                left: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .rules-header h1 { font-size: 1.8rem; }
+            .rules-container {
+                padding: 20px;
+            }
+            .rules-section h2 { font-size: 1.2rem; }
+        }
+    </style>
+  <script src="../lang.js"></script>
+</head>
+<body>
+    <!-- 🔁 VIDEO BACKGROUND -->
+    <div class="video-wrapper">
+        <video class="video-bg" autoplay muted loop playsinline>
+            <source src="../media/138556-769988117_medium.mp4" type="video/mp4" />
+            Your browser does not support the VIDEO tag.
+        </video>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-container">
+        <a href="../dreamer.html" class="back-btn">← Back to Dream</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <div class="rules-container">
+            <!-- Header -->
+            <div class="rules-header">
+                <h1>The Rules</h1>
+                <p>A dreamer's guide to navigating the realm...</p>
+            </div>
+
+            <!-- Welcome Section -->
+            <div class="rules-section">
+                <h2>Welcome, Dreamer</h2>
+                <div class="highlight">
+                    <p><strong>PREFACE:</strong> This is an interactive narrative experience where you explore the realm of <span class="spoiler">Anufallas</span> through choices and interactions. There are no wrong answers, only different paths to discover.</p>
+                </div>
+            </div>
+
+            <!-- How to Play -->
+            <div class="rules-section">
+                <h2><span class="rule-number">1</span>How To Play</h2>
+                <h3>The Journey</h3>
+                <p><em>Begin your journey at the tower</em>: Under the prying eye of the moon, you awaken at the top of a tall tower. Trapped between walls of books, your only reprieve is the lonely table in the center of the room. Coolly lit by moonlight, several spheres lay upon the table. They beckon to you. As you grasp each orb, something strange stirs within them: objects from somewhere you can't remember. When one of them strikes a chord wihin your very soul, the glass orb shatters peacefully, and the object finds you sheepishly. The lights snuff out, and you find yourself weary, weak. As you collapse, your vision snaps to the gaping window, as the moon itself barrels toward the tower. Certain doom, if only you could keep your eyes open... <br><br>You awake once more. Ah, this place. You remember this place. The world comes into focus, and it all comes rushing back to you...<br>The realm within:</p>
+                <ul>
+                    <li><strong>Friends:</strong> Meet potential allies who may aid you on your journey.</li>
+                    <li><strong>Villains:</strong> Encounter adversaries who challenge your resolve.</li>
+                    <li><strong>The Day:</strong> Explore the realm's bright, inspiring world.</li>
+                    <li><strong>The Night:</strong> Survive the depths of shadow and mystery</li>
+                    <li><strong>The World:</strong> Uncover the history and lore of the realm.</li>
+                    <li><strong>The Rules:</strong> This very page! Your guide to understanding.</li>
+                </ul>
+
+                <h3>Navigation</h3>
+                <p>We progress through the world using horizontal cards you may refer to as <em>map</em> or <em>scene</em> or <em>world</em> cards. They are divided into three major categories: Adventure, Bravery, and Challenge. At times certain cards <em>must</em> be played, and at other times one of the three categories may be played freely. Once a card has been <em>"revealed"</em>, it must be resolved by the players. <em>"Resolving"</em> in this case refers to concluding the effects of the card, either by choosing one of several choices presented by the card or satsifying all the requirements. When in doubt, defer to the <em>narrator</em> for how the card should be resolved. In addition to revealing a map card, players may also freely <em>act</em>. "Acting" can refer to roleplay, interacting with their friends, or reacting to the current world setting. Players may reveal or act in any order, but each can only be done once per turn. Meaning players may act and then reveal a map card, or reveal a map card then act. Reminder that once a map card has been revealed, it must be concluded immediately, barring players from acting until the map card is finished or "resolved".</p>
+                <ul>
+                    <li><strong>Card Selection:</strong> Choose from three options: Adventure, Bravery, Challenge - pick wisely!</li>
+                    <li><strong>Player's Turn:</strong> You may ACT and REVEAL once per turn, in any order.</li>
+                    <li><strong>ACT:</strong> You may ACT in a free and unrestricted way, as agreed upon with your friends and the narrator. This can enable special actions or other events to occur, preparations to take place, or fun ludonarrative moments.</li>
+                    <li><strong>REVEAL:</strong> You must choose one map card, show it to all players and explain the effects. Then, decide how to resolve the card.</li>
+                    <li><strong>Turn Order:</strong> After one player has finished their turn, the player to their left begins their turn. We proceed in a clockwise manner.</li>
+                    <li><strong>Reading & Orating:</strong> Reading aloud is highly encouraged. While the narrator is encouraged to do so, the current player may volunteer their services instead.</li>
+                </ul>
+            </div>
+
+            <!-- Game Mechanics -->
+            <div class="rules-section">
+                <h2><span class="rule-number">2</span>Mechanisms Of Play</h2>
+                
+                <div class="feature-box">
+                    <h3>The Philosophy</h3>
+                    <p>We emphasize exploration and discovery. Every choice reveals new information, characters, and possibilities. There are no game-over states! It is okay to die! The game is meant to be difficult, so do not worry over falling in battle, as you may soon rise again.</p>
+                </div>
+
+                <h3>The Basics</h3>
+                <ul>
+                    <li>
+                        Players begin by either using a generic player-stat table <a target="_blank" href="https://dmatcha.github.io/P986/player.html">online</a> or a <em>physical</em> custom sheet. 
+                    </li>
+                    <li>
+                        After the player has finalized their character, they may choose a <em>souldbound artefact</em>. This is done by laying the soulbound cards face-down in a circle or grid. Each player flips one card face-up. Once all players have flipped just one card, return to the first player: they may flip one more card, then must pick from among the face-up cards. The next player does the same: flips one more face-down card, then picks only from the face-up cards. Each player may only pick <strong>one</strong> soulbound item. They may not trade this item. They can only change their item if they die and revive, but it costs one soul point to do so.
+                    </li>
+                    <li>
+                        Next, players will engage in picking an <em>iris colour</em> using a similar manner. Place all Iris cards face-down. Then, each player flips one card face-up. Return to the first player and they may flip one more, then choose an irirs colour to keep. Depending on the number of players, you may allow them to flip two cards on their first round instead. <em>Players cannot pass nor skip their turn to pick an Iris.</em> They can only change their iris colour if they die and revive, but it costs one soul point to do so.
+                    </li>
+                    <li>
+                        You may also complete your character traits and discover your constellation, star, or omen. Please be aware that as of writing this cannot be changed without a character reset.
+                    </li>
+                    <li>
+                        Lastly, prior to beginning play, there may be effects or other actions to resolve, so please check your cards carefully and confirm with the narrator if you have any questions. For example, all players will have one level-up point to spend per level, including at level one. Your level will be flashing whenever you have a point to spend. <em>Note</em>: the narrator has access to some information hidden to each player and may ask players to do things prior to beginning.
+                    </li>
+                </ul>
+
+                <h3>Exploration Elements</h3>
+                <ul>
+                    <li><strong>The Loop:</strong> The play area should be set up with twelve clearly marked zones similar to a clock-face. This is known as <em>the day</em>. Map cards will be placed in these zones during a player's turn. The zone representing 12 o'clock is to be clearly indicated as being <em>"dawn"</em>. With the zone at 1 o'clock being referred to as "morning" and the zone corresponding to 11 o'clock being <em>"dusk"</em>. Dawn is not a player space, and thus no player takes their turn at dawn. Instead, a number of actions take place for all players, as conducted by the narrator. Thus, in a given day, there are 11 zones to play map cards.
+                    </li>
+                    <li> <em>Note</em>: "Adventure" cards cannot be played at dusk...</li>
+                    <li><strong>Map Cards</strong> 
+                        <li><strong>Adventure:</strong> These cards are very low-risk, low-reward.</li>
+                        <li><strong>Bravery Cards:</strong> These cards have a better risk-reward balance.</li>
+                        <li><strong>Challenge Cards:</strong> These cards have more unique risks and rewards.</li>
+                    </li>
+                    
+                </ul>
+            </div>
+
+            <!-- Story Elements -->
+            <div class="rules-section">
+                <h2><span class="rule-number">3</span>Story Elements</h2>
+                
+                <h3>Friends & Allies</h3>
+                <p>The characters you meet as <strong>friends</strong> ("NPCs") represent potential companions for your journey. When encountering a card-based NPC, the current player may interact with them <em>or</em> attempt to have them join the group. When engaging with the NPC, <i>the NPC</i> use dice as labeled on their card. The player will use dice according to whatever the narrator decides. Each has:</p>
+                <ul>
+                    <li>Unique personalities and motivations.</li>
+                    <li>Individual fears and desires.</li>
+                    <li>Special skills.</li>
+                    <li>Main quests they hope to accomplish.</li>
+                    <li>Relationship interactions.</li>
+                    <li> <em>Note</em>: the dice-symbol found on each NPC directly shows their recruitment difficulty, as well as the dice you receive should they join you.</li>
+                </ul>
+                <h3>Interactions</h3>
+                <p>Emphasis is placed on players experiencing the world.</p>
+                <ul>
+                    <li>You are encouraged make your own discoveries.</li>
+                    <li> <em>Note</em>: the narrator may have a lorebook with information hidden from the players.</li>
+                </ul>
+                <h3>Villains & Challenges</h3>
+                <p>While the players pose a unique upset to the world, they may find greater stories and threats along their journey.</p>
+                <ul>
+                    <li>Typically you must complete the story of one villain to move on to another.</li>
+                    <li>All have unique interactions with certain NPCs.</li>
+                    <li>Even antagonists harbor secrets and hidden depths...</li>
+                </ul>
+
+                <h3>Day & Night</h3>
+                <p>The cyclical nature of day and night:</p>
+                <ul>
+                    <li><strong>Day</strong>: 11 zones.</li>
+                    <li><strong>Night</strong>: 6 zones.</li>
+                    <li>Cycle and seasons add different possibilities. In standard, non-seasonal play, use 11 and 6 day and night slots, respectively. Otherwise:</li>
+                    <li>Summer (2 months): 13 day slots and 4 night.</li>
+                    <li>Fall (4 months): 11 day and 6 night.</li>
+                    <li>Winter (3 months): 7 day and 10 night (remove the level-up at dawn, recover half at dawn).</li>
+                    <li>Spring (4 months): 11 day and 6 night. Level up an additional time only once when this season starts.</li>
+                </ul>
+            </div>
+
+            <!-- Progression -->
+            <div class="rules-section">
+                <h2><span class="rule-number">4</span>Death</h2>
+                
+                <div class="highlight">
+                    <p><strong>Is any of this for real, or not?</strong> The difficulty of the game presents death as a constant. You may die a lot. If a player dies, the narrator may determine if a little piece of their soul becomes trapped within the realm.<br> While death means losing everything, <em>even a piece of your very soul being swallowed up by the realm,</em> you may find your manifested state more coalesced...</p>
+                </div>
+
+                <h3>Dying</h3>
+                <ul>
+                    <li>When any character dies, they lose all their cards, money, and other things.</li>
+                    <li>When any character dies, the narrator may state more of that player's soul has become trapped in the realm.</li>
+                    <li>When any character dies, the narrator may announce that all players must attempt to resist madness, terror, or any other affliction.</li>
+                    <li>The player's corpse soon turns to souldust. Easily blown away by the wind.</li>
+                    <li>The player's death must be recorded in some way.</li>
+                </ul>
+
+                <h3>Returning</h3>
+                <p>
+                    A player experiences a plane of existence entirely comprised of iridescent rainbow bricks laid out before them stretching infinitely into the horizon. Skating across the bricks builds momentum until the blue sky and clouds above become a blended blur. Upon reaching a specific brick with the reflection of the scene of their own demise, the player shatters the brick and descends once again into the world.
+                </p>
+                <ul>
+                    <li>Prior to reviving, players may envision the strange tower and exchange their soulbound artefact or change their iris colour.
+                    </li>
+                    <li>Upon revival, players should increase their level based on their amount of soul coalesced into the world.</li>
+                    <li>Instead of a basic spell card like <em>Arclight</em>, a player may pick from one of three cards as chosen by the narrator.</li>
+                    <li>If the other players are in-combat, the player must roll a D20 to revive: starting at 20, the player must roll a smaller and smaller number to revive; before they roll each time, subtract 1 from the revival counter. 
+                        <details>
+                            <summary>
+                                <b>example</b>
+                            </summary>
+                        <i>(example: the counter starts at 20, player rolls an 11, the counter is now 11; on their next turn the counter gets -1 so it is at 10, they roll and get an 18 so the counter remains at 10; on their next turn the counter gets -1 so it is at 9, they roll and get a 1 so on their next turn it will be 0 and they revive)</i></details></li>
+                </ul>
+            </div>
+           <!-- Progression -->
+            <div class="rules-section">
+                <h2><span class="rule-number">5</span>Your Journey</h2>
+                
+                <div class="highlight">
+                    <p><strong>There is no final destination</strong> - the story lives in the journey itself. Return to the game at any time. Each exploration reveals new layers of the story.</p>
+                </div>
+
+                <h3>Creation</h3>
+                <ul>
+                    <li>Your choices shape your understanding of the realm.</li>
+                    <li>Your relationships are as meaningful as you want them to be.</li>
+                    <li>Share your discoveries with other players!</li>
+                </ul>
+
+                <h3>Exploration Tips</h3>
+                <ul>
+                    <li>Take time to read all text - each character and lore piece contains meaningful information.</li>
+                    <li>Challenge yourself, you never know who you will run into next!</li>
+                    <li>Consider how different characters' stories might connect.</li>
+                    <li>It is okay to die!</li>
+                </ul>
+            </div>
+           <!-- COMBAT -->
+            <div class="rules-section">
+                <h2><span class="rule-number">6</span>COMBAT</h2>
+                
+                <div class="highlight">
+                    <p><strong>Combat should be short and brutal</strong> - play your cards wisely.</p>
+                </div>
+
+                <h3>Guidelines</h3>
+                <ul>
+                    <li>Unless asked by the narrator, there is no initiative: players or enemy goes first.</li>
+                    <li>On player's turns, you may play one at a time or cooperate, just declare what you're doing and play down your cards (and pay costs for actions).</li>
+                    <li>When declaring your set of actions, spells and actions can only be performed <em>once</em>, then refresh at the start of your next turn (unless they have {t} exhaust!).</li>
+
+                </ul>
+                <h3>Enemy Cards</h3>
+                <ul>
+                <li>Enemy cards: on the right is life, on the left is power. Enemy cards have a set of damage types and classification types beside their power. beside their life number is a dice-roll indicating what dice should be used to determine their special actions or abilities.</li>
+                <li>Card classifications: </li>
+                <li>Magical {mag}, </li>
+                <li>Physical {phys}, </li>
+                <li>Wild {wild}, </li>
+                <li>Horror/Abomination {mad}, </li>
+                <li>Wormridden {worm}, </li>
+                <li>Elemental {r}{g}{b}, </li>
+                <li>Arcane {arcane}.</li>
+                <li>Note: spells with {y} often have conditions or restrictions on them!</li>
+                <li>Armour {armour} reduces damage by a flat amount.</li>
+                <li>Shield {shield} absorbs damage, similar to temporary life.</li>
+                <li>Honour {authority} if an attack would kill a player, instead capture them.</li>
+                <li>Roll {dice}, use dice listed on the card or description to determine an effect.</li>
+                </ul>
+
+                <h3>Tips</h3>
+                <ul>
+                    <li>Spells and actions that do not explicitly state damage amounts can be instead calculated on your current <em>Potency</em> or <em>Tinge</em> or <em>Mastery</em> or <em>Arcane</em> attribute, depending on the spell type.</li>
+                    <li>Visit libraries to learn new spells!</li>
+                    <li>If unarmed, you may attack via dice-roll and deal <em>up to</em> your maximum strength.</li>
+                    <li>If you are armed with a weapon: you can automatically deal damage equal to your strength or skill.</li>
+                </ul>
+            </div>
+            <!-- Closing -->
+            <div class="rules-section">
+                <div class="feature-box">
+                    <h3>Sincerely</h3>
+                    <p>We are only limited by cooperation. There are no right or wrong choices - only stories waiting to unfold. Embrace the mystery of the journey, and let the story surprise you.</p>
+                    <p><strong>Welcome back!</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+<script src="../site-meta.js"></script>
+<script src="../ICONZ/icons.js"></script>
+</body>
+</html>
