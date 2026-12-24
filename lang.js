@@ -8,7 +8,7 @@
   const PAGES = ['index.html', 'projecty.html', 'dreamer.html',
     'dreamer/the-day.html', 'dreamer/the-night.html', 'dreamer/the-scenes.html', 'dreamer/the-rules.html'];
   // One file for both languages: the page reads <html lang> and swaps its own text.
-  const IN_PLACE = ['dreamer/worldmap.html'];
+  const IN_PLACE = ['dreamer/worldmap.html', 'P986/player.html'];
   const KEY = 'deansand-lang';
 
   // Flags are inline SVG because Windows does not draw flag emoji.
