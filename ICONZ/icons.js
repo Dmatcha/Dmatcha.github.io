@@ -25,6 +25,7 @@
     strength: 'str.png',
     empower: 'empower1.png',
     madness: 'madness.png',
+    mad2: 'B-inline2.svg',
     potency: 'potency7.png',
     mastery: 'mastery4.png',
     cash: 'cash.svg',
@@ -71,8 +72,15 @@
     k: 'TCG/6-black.png',
     r: 'TCG/7-red.png',
     wheel: 'TCG/OYGBIVKR_2x.webp',
-    bmad: 'TCG/badge-madness.png'
-   };
+    bmad: 'TCG/badge-madness.png',
+    n1: '1.png',
+    n2: '2.png',
+    n3: '3.png',
+    n4: '4.png',
+    n5: '5.png',
+    n6: '6.png',
+    nx: 'v-X.png',
+  };
 
   const base = new URL(ICON_DIR, document.currentScript ? document.currentScript.src : location.href).href;
 

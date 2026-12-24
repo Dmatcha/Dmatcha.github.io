@@ -100,7 +100,7 @@
    "typeLine": "Hume — Tactician",
    "cost": [],
    "costText": "",
-   "rules": "Legendary warmaster and tactician.\nOnce per cycle, you may show current Adventure, Bravery, and Challenge cards.\n{t}: End negotiation peacefully.",
+   "rules": "Legendary warmaster and tactician.\nOnce per cycle, you may show current Adventure, Bravery, and Challenge cards.\n{exhaust}: End negotiation peacefully.",
    "flavor": "Something surprising lay behind those eyes...\nA laugh said to enchant all."
   },
   {
@@ -115,7 +115,7 @@
    "typeLine": "Hume — Wayward Rogue",
    "cost": [],
    "costText": "",
-   "rules": "Freedom fighter. Expert thief; skilled in keys and traps. Send {t} out to steal an item; returns {q} after {dur} equal to {d}6.",
+   "rules": "Freedom fighter. Expert thief; skilled in keys and traps. Send {exhaust} out to steal an item; returns {ready} after {dur} equal to {dice}6.",
    "flavor": "...And what does she do? Her best."
   },
   {
@@ -145,7 +145,7 @@
    "typeLine": "Hume — Sorceress",
    "cost": [],
    "costText": "",
-   "rules": "Knowledge of nature, blood, moon and worm sorcery. Politician. Enables blood-magic and rituals.\n{t}: Double patience and interest gains.",
+   "rules": "Knowledge of nature, blood, moon and worm sorcery. Politician. Enables blood-magic and rituals.\n{exhaust}: Double patience and interest gains.",
    "flavor": "Determined to carve her legacy across the world."
   },
   {
@@ -160,7 +160,7 @@
    "typeLine": "Hume — Mageknight",
    "cost": [],
    "costText": "",
-   "rules": "Knowledge of religious stories.\nMasterful in combat and sorcery.\nCan abate a friend's madness.\n{t}: Gain favour if negotiating.",
+   "rules": "Knowledge of religious stories.\nMasterful in combat and sorcery.\nCan abate a friend's madness.\n{exhaust}: Gain favour if negotiating.",
    "flavor": "Her smile is as powerful as she is."
   },
   {
@@ -190,7 +190,7 @@
    "typeLine": "Hume — Diplomat",
    "cost": [],
    "costText": "",
-   "rules": "Cult-leader. Acquire coins after any successful negotiation. Start negotiations with 1 more patience.\n{t}: Discard once during the night.",
+   "rules": "Cult-leader. Acquire coins after any successful negotiation. Start negotiations with 1 more patience.\n{exhaust}: Discard once during the night.",
    "flavor": "Charmed by your eyes, the ears fail to hear the nature behind his words..."
   },
   {
@@ -205,7 +205,7 @@
    "typeLine": "Hume — Trader",
    "cost": [],
    "costText": "",
-   "rules": "Knowledge of many things; exchanges information for coin. During negotiation, can pay once to improve patience or interest. {t}: Pay for specific cards.",
+   "rules": "Knowledge of many things; exchanges information for coin. During negotiation, can pay once to improve patience or interest. {exhaust}: Pay for specific cards.",
    "flavor": "She'll break out of the endless stone cities one day. Then, she'll be free."
   },
   {
@@ -220,7 +220,7 @@
    "typeLine": "Hume — Hunter",
    "cost": [],
    "costText": "",
-   "rules": "Dauntless. Loyal contract killer.\nClose-quarters-combat specialist, skilled marksman. {t}: Call a number and resolve {d}: Slay target.",
+   "rules": "Dauntless. Loyal contract killer.\nClose-quarters-combat specialist, skilled marksman. {exhaust}: Call a number and resolve {dice}: Slay target.",
    "flavor": "Great shot. Terrible diction."
   },
   {
@@ -235,7 +235,7 @@
    "typeLine": "Hume — Scoundrel",
    "cost": [],
    "costText": "",
-   "rules": "Knowledge of rumours, fables and fairytales. Hedonist. Coward.\n{t}: Flee, avoid fight, distract, burgle.\n{q}: Get into trouble.",
+   "rules": "Knowledge of rumours, fables and fairytales. Hedonist. Coward.\n{exhaust}: Flee, avoid fight, distract, burgle.\n{ready}: Get into trouble.",
    "flavor": "\"Marco, Marco, Marco... What trouble have you gotten yourself into now, Marco?\""
   },
   {
@@ -250,7 +250,7 @@
    "typeLine": "Hume — Scholar",
    "cost": [],
    "costText": "",
-   "rules": "Knowledge of history, spells. Stoic.\n{t}: Forget one spell, learn another spell.\n{t}: Swap patience and interest.\n{q}: Visit a library or camp.",
+   "rules": "Knowledge of history, spells. Stoic.\n{exhaust}: Forget one spell, learn another spell.\n{exhaust}: Swap patience and interest.\n{ready}: Visit a library or camp.",
    "flavor": "Knowledgeable when he cares to be."
   },
   {
@@ -280,7 +280,7 @@
    "typeLine": "Anim — Politician",
    "cost": [],
    "costText": "",
-   "rules": "Often styles her hair with accessories.\nAs negotiator: conclude via {d} resolve; choose only one result. Wants to expand Opal Cities. Adept lawyer and diplomat.",
+   "rules": "Often styles her hair with accessories.\nAs negotiator: conclude via {dice} resolve; choose only one result. Wants to expand Opal Cities. Adept lawyer and diplomat.",
    "flavor": "Eloquent, as is written in papers."
   },
   {
@@ -355,7 +355,7 @@
    "typeLine": "Anim — Seafarer",
    "cost": [],
    "costText": "",
-   "rules": "Courageous, adorable.\nCan sail any ship. Excellent navigator, famous and welcomed at any port.\n{t}: Replay any day card in the night.",
+   "rules": "Courageous, adorable.\nCan sail any ship. Excellent navigator, famous and welcomed at any port.\n{exhaust}: Replay any day card in the night.",
    "flavor": "\"Put 'er there and welcome aboard!\""
   },
   {
@@ -370,7 +370,7 @@
    "typeLine": "Anim — Porter",
    "cost": [],
    "costText": "",
-   "rules": "Truly ambivalent, neutral entity.\nMust be paid for all services.\n{t}: Delivers anything, anywhere.\nNo matter what.",
+   "rules": "Truly ambivalent, neutral entity.\nMust be paid for all services.\n{exhaust}: Delivers anything, anywhere.\nNo matter what.",
    "flavor": "\"Sign here please.\""
   },
   {
@@ -402,7 +402,7 @@
    "typeLine": "Hume — Commander",
    "cost": [],
    "costText": "",
-   "rules": "Commander of mageknight legion.\nDelusions of grandeur. Paranoid.\n{flag} Knights inflict dread, gain favour.\n{flag} Lose {w} for each night phase.",
+   "rules": "Commander of mageknight legion.\nDelusions of grandeur. Paranoid.\n{flag} Knights inflict dread, gain favour.\n{flag} Lose {m} for each night phase.",
    "flavor": "\"We will have peace, order, justice in my lifetime. I'll raise that sun myself.\"",
    "power": 2,
    "life": 11
@@ -419,7 +419,7 @@
    "typeLine": "Hume — Artifice Scholar",
    "cost": [],
    "costText": "",
-   "rules": "Martial arts. Jade Empire supremacist.\n{flag} Actions cost {u}{u}{u} out of combat.\n{flag} Gain {B} for each equipment when entering the night.",
+   "rules": "Martial arts. Jade Empire supremacist.\n{flag} Actions cost {stamina}{stamina}{stamina} out of combat.\n{flag} Gain {mad2} for each equipment when entering the night.",
    "flavor": "\"Technology is our salvation. The answers, the truth of it all.\"",
    "power": 3,
    "life": 12
@@ -538,7 +538,7 @@
    "typeLine": "Hume — Boss",
    "cost": [],
    "costText": "",
-   "rules": "Power increases as health decreases.\nEach hit triggers strike, pierce, crush.\n{flag} Lose empower after combat.\n{flag} If revealed card is not a story, fight, or quest: lose coins and {u}.",
+   "rules": "Power increases as health decreases.\nEach hit triggers strike, pierce, crush.\n{flag} Lose empower after combat.\n{flag} If revealed card is not a story, fight, or quest: lose coins and {stamina}.",
    "flavor": "\"Bizarre? Golden.\"",
    "power": 9,
    "life": 20
@@ -589,7 +589,7 @@
    "typeLine": "Hume — Commander",
    "cost": [],
    "costText": "",
-   "rules": "Commander of a Crimson Faction.\nExpert in devilarms; firearms. Draconic.\n{flag} Double infamy every dawn.\n{flag} At dawn, suffer damage equal to Light spells or {B}.",
+   "rules": "Commander of a Crimson Faction.\nExpert in devilarms; firearms. Draconic.\n{flag} Double infamy every dawn.\n{flag} At dawn, suffer damage equal to Light spells or {mad2}.",
    "flavor": "\"We rise, we go, we paint the world anew. That is the Crimson Cause\"",
    "power": 15,
    "life": 20
@@ -623,7 +623,7 @@
    "typeLine": "Hume — Herald",
    "cost": [],
    "costText": "",
-   "rules": "Wanders the lands, aligning sub-religions to one religion.\nAdept in lightning and fire magicks.\n{flag} At the end of a cycle, lose {g} for each different card subtype revealed.",
+   "rules": "Wanders the lands, aligning sub-religions to one religion.\nAdept in lightning and fire magicks.\n{flag} At the end of a cycle, lose {life} for each different card subtype revealed.",
    "flavor": "\"Extend. Consume. Extinguish.\"",
    "power": 7,
    "life": 20
@@ -691,7 +691,7 @@
    "typeLine": "Hume — Gallant Fencer",
    "cost": [],
    "costText": "",
-   "rules": "Summons and empowers Kyth.\n{flag} Increased risk of infection in day and night.\n{flag} Wormridden things inflict terror.\n{flag} Whenever you don't complete the night, sustain {B} damage.",
+   "rules": "Summons and empowers Kyth.\n{flag} Increased risk of infection in day and night.\n{flag} Wormridden things inflict terror.\n{flag} Whenever you don't complete the night, sustain {mad2} damage.",
    "flavor": "\"As you see, we think quite differently.\"",
    "power": "X",
    "life": 20
@@ -725,7 +725,7 @@
    "typeLine": "Eyes — Iris",
    "cost": [],
    "costText": "",
-   "rules": "When affected by any real or artificial light, regain one {w} and gain favour after casting.",
+   "rules": "When affected by any real or artificial light, regain one {m} and gain favour after casting.",
    "flavor": "I am the sea and sky. Ever present, never still. Endless is my will."
   },
   {
@@ -755,7 +755,7 @@
    "typeLine": "Eyes — Iris",
    "cost": [],
    "costText": "",
-   "rules": "Occasionally, freely {t} or {q}.\nYou may pay {c} instead of {g}.",
+   "rules": "Occasionally, freely {exhaust} or {ready}.\nYou may pay {e} instead of {life}.",
    "flavor": "I wonder about so many things...\nI wonder will I always wonder?"
   },
   {
@@ -785,7 +785,7 @@
    "typeLine": "Eyes — Iris",
    "cost": [],
    "costText": "",
-   "rules": "You may pay {r} instead of {slow}.\nOccasionally, your first {r} spell cast gains quick.",
+   "rules": "You may pay {empower} instead of {slow}.\nOccasionally, your first {empower} spell cast gains quick.",
    "flavor": "Be unnatural and refuse the chains of nature. I am what I dream to be."
   },
   {
@@ -800,7 +800,7 @@
    "typeLine": "Eyes — Iris",
    "cost": [],
    "costText": "",
-   "rules": "Resist moon and {worm} effects.\n{t}: Act as if touched by dawn.\n{q}: Trigger a madness effect.",
+   "rules": "Resist moon and {worm} effects.\n{exhaust}: Act as if touched by dawn.\n{ready}: Trigger a madness effect.",
    "flavor": "I can feel the warmth on my skin, granted by the gift of my own eyes."
   },
   {
@@ -830,7 +830,7 @@
    "typeLine": "Eyes — Iris",
    "cost": [],
    "costText": "",
-   "rules": "Stop time:\nGain quick, and act, then {t}.\nAt dawn, forfeit mana or power and then {q}.",
+   "rules": "Stop time:\nGain quick, and act, then {exhaust}.\nAt dawn, forfeit mana or power and then {ready}.",
    "flavor": "One moment please!"
   },
   {
@@ -980,7 +980,7 @@
    "typeLine": "Enchantment — Blessing",
    "cost": [],
    "costText": "",
-   "rules": "Consuming teas, coffees, and other beverages are always pleasant and apply benefits.\nAbate a {B} effect after drinking.",
+   "rules": "Consuming teas, coffees, and other beverages are always pleasant and apply benefits.\nAbate a {mad2} effect after drinking.",
    "flavor": "Wine into water."
   },
   {
@@ -1295,7 +1295,7 @@
    "typeLine": "Enchantment — Curse",
    "cost": [],
    "costText": "",
-   "rules": "Occasionally, when you intend to take an action, {d} resolve: if you fail, take a different action.",
+   "rules": "Occasionally, when you intend to take an action, {dice} resolve: if you fail, take a different action.",
    "flavor": "An unquiet mind unwinds kindness."
   },
   {
@@ -1385,7 +1385,7 @@
    "typeLine": "Enchantment — Curse",
    "cost": [],
    "costText": "",
-   "rules": "Gain {B} whenever you do not execute enemy targets.\nSlay: You may remove one {B}.",
+   "rules": "Gain {mad2} whenever you do not execute enemy targets.\nSlay: You may remove one {mad2}.",
    "flavor": "I am the storm that is approaching."
   },
   {
@@ -1400,7 +1400,7 @@
    "typeLine": "Enchantment — Curse",
    "cost": [],
    "costText": "",
-   "rules": "You are prone to sobbing, you are more susceptible to dread.\nIf {B} is over 10, any negotiations cannot gain interest.",
+   "rules": "You are prone to sobbing, you are more susceptible to dread.\nIf {mad2} is over 10, any negotiations cannot gain interest.",
    "flavor": "Some prefer to hire those afflicted. Streamlines business."
   },
   {
@@ -1415,7 +1415,7 @@
    "typeLine": "Enchantment — Curse",
    "cost": [],
    "costText": "",
-   "rules": "When using any type of ranged ability, spell, or attack: resolve {B}.\nIf you fail, gain {B} and miss; if you succeed, critically hit. You may lose this curse if you score a critical hit.",
+   "rules": "When using any type of ranged ability, spell, or attack: resolve {mad2}.\nIf you fail, gain {mad2} and miss; if you succeed, critically hit. You may lose this curse if you score a critical hit.",
    "flavor": "The reluctant were either very good or very bad at hitting targets."
   },
   {
@@ -1535,7 +1535,7 @@
    "typeLine": "Legendary Hero Artefact — Treasure",
    "cost": [],
    "costText": "",
-   "rules": "Scales with skill {skl}.\nAdd one to skill when resolving.\nThe cloth is immune and impervious.\nMutes sounds made by the bearer.\nGrants the Pair and Half skills. (You may only regain {crys} occasionally. Perhaps something related to the care and maintenance or the experience of the Pair and the Half...)",
+   "rules": "Scales with skill {skill}.\nAdd one to skill when resolving.\nThe cloth is immune and impervious.\nMutes sounds made by the bearer.\nGrants the Pair and Half skills. (You may only regain {crys} occasionally. Perhaps something related to the care and maintenance or the experience of the Pair and the Half...)",
    "flavor": "Strange. Comfy. Fits perfectly. Nice."
   },
   {
@@ -1550,7 +1550,7 @@
    "typeLine": "Legendary Hero Artefact — Treasure",
    "cost": [],
    "costText": "",
-   "rules": "Scales with strength {str}.\nAdd one strength when resolving.\nTruestrike when thrust or thrown.\nGrants blade skills. At night, regain {crys} when any quest is revealed. (The Trickblade grows bold, thirsting for challenge. It may distrust those who refuse the call for adventure.)",
+   "rules": "Scales with strength {strength}.\nAdd one strength when resolving.\nTruestrike when thrust or thrown.\nGrants blade skills. At night, regain {crys} when any quest is revealed. (The Trickblade grows bold, thirsting for challenge. It may distrust those who refuse the call for adventure.)",
    "flavor": "Rubbery to friends, sharp to foes. Good."
   },
   {
@@ -1565,7 +1565,7 @@
    "typeLine": "Legendary Hero Artefact — Treasure",
    "cost": [],
    "costText": "",
-   "rules": "When resolving: add two arcane.\nProduces any substance as poured into the maw. Grants bizarre magic.\nWhen consuming potions, elixirs, and drinks, regain {crys}. (One may need to a proper constitution to survive the amounts the Flask wishes you to imbibe.)",
+   "rules": "When resolving: add two arcane.\nProduces any substance as poured into the maw. Grants bizarre magic.\nWhen consuming potions, elixirs, and drinks, regain {crys}. (One may need a proper constitution to survive the amounts the Flask wishes you to imbibe.)",
    "flavor": "When empty, ocean air wafts out of it."
   },
   {
@@ -1625,7 +1625,7 @@
    "typeLine": "Basic Artefact — Equipment",
    "cost": [],
    "costText": "",
-   "rules": "Equip: Strength {str} 2.\nGain armour {armour} 1.\n(reduce incoming damage by one)",
+   "rules": "Equip: Strength {strength} 2.\nGain armour {armour} 1.\n(reduce incoming damage by one)",
    "flavor": "Small and light, little remains to indicate its former usefulness."
   },
   {
@@ -1640,7 +1640,7 @@
    "typeLine": "Basic Artefact — Equipment",
    "cost": [],
    "costText": "",
-   "rules": "Equip: Strength {str} 1.\nWhen melee attacking using {str}, add 1 to resolves or damage.",
+   "rules": "Equip: Strength {strength} 1.\nWhen melee attacking using {strength}, add 1 to resolves or damage.",
    "flavor": "Unable to be repaired, machine scraps were repurposed to more primitive tools."
   },
   {
@@ -1655,7 +1655,7 @@
    "typeLine": "Basic Artefact — Equipment",
    "cost": [],
    "costText": "",
-   "rules": "Equip: Strength {str} 3.\nPay {u}: Gain shield {mshield} 2.\n(absorb two damage)\nSkill {skl} 3:\nPay {u}: Parry incoming strike or slash.",
+   "rules": "Equip: Strength {strength} 3.\nPay {stamina}: Gain shield {shield} 2.\n(absorb two damage)\nSkill {skill} 3:\nPay {stamina}: Parry incoming strike or slash.",
    "flavor": "Made to absorb sonic speeds, it basks in the glory of the many masters it defended."
   },
   {
@@ -1670,7 +1670,7 @@
    "typeLine": "Basic Artefact — Equipment",
    "cost": [],
    "costText": "",
-   "rules": "Equip: Skill {skl} 1.\nPay {u}: Deal 1 pierce damage.\nSkill {skl} 3: You can shoot three times.",
+   "rules": "Equip: Skill {skill} 1.\nPay {stamina}: Deal 1 pierce damage.\nSkill {skill} 3: You can shoot three times.",
    "flavor": "Hewn from a bygone era.\nShows signs of minimal use."
   },
   {
@@ -1685,7 +1685,7 @@
    "typeLine": "Artefact — Equipment",
    "cost": [],
    "costText": "",
-   "rules": "Equip: Skill {skl} 2.\nPay {u}&{slow}: Deal 2 pierce damage.\nStrength {str} 5:\nDouble damage and range.",
+   "rules": "Equip: Skill {skill} 2.\nPay {stamina}&{slow}: Deal 2 pierce damage.\nStrength {strength} 5:\nDouble damage and range.",
    "flavor": "Used by many, mastered by few."
   },
   {
@@ -1700,7 +1700,7 @@
    "typeLine": "Artefact — Equipment",
    "cost": [],
    "costText": "",
-   "rules": "Equip: Skill {skl} 1.\nPay {u}: After successful attack, prevent target from casting a spell.\nSkill {skl} 3:\nAlso add 3 pierce damage.",
+   "rules": "Equip: Skill {skill} 1.\nPay {stamina}: After successful attack, prevent target from casting a spell.\nSkill {skill} 3:\nAlso add 3 pierce damage.",
    "flavor": "A piece of a blade once used to cut energized plates and dangerous metals."
   },
   {
@@ -1715,7 +1715,7 @@
    "typeLine": "Artefact — Equipment",
    "cost": [],
    "costText": "",
-   "rules": "Equip: Strength {str} 3.\nPay {u}: Gain shield {mshield} 3.\n(absorb three damage)\nSkill {skl} 3:\nPay {u}: Parry incoming magic.",
+   "rules": "Equip: Strength {strength} 3.\nPay {stamina}: Gain shield {shield} 3.\n(absorb three damage)\nSkill {skill} 3:\nPay {stamina}: Parry incoming magic.",
    "flavor": "Thrums quietly, adept at dampening shocks and impacts."
   },
   {
@@ -1730,7 +1730,7 @@
    "typeLine": "Artefact — Equipment",
    "cost": [],
    "costText": "",
-   "rules": "Equip: Skill {skl} 3.\nWhen resolving strength {str}, add 1.\nPay {u}: Griplock an object.",
+   "rules": "Equip: Skill {skill} 3.\nWhen resolving strength {strength}, add 1.\nPay {stamina}: Griplock an object.",
    "flavor": "Temperature resistant. Its role was lost to time, perhaps you can find a new use."
   },
   {
@@ -1745,7 +1745,7 @@
    "typeLine": "Artefact — Equipment",
    "cost": [],
    "costText": "",
-   "rules": "Equip: Skill {skl} 3.\nPay {r}: Electrify and magnetize arm.\nPay {u}: Shock and paralyze attacker.\nResist burn and freeze.",
+   "rules": "Equip: Skill {skill} 3.\nPay {empower}: Electrify and magnetize arm.\nPay {stamina}: Shock and paralyze attacker.\nResist burn and freeze.",
    "flavor": "Beautiful and grotesque. What was it made for? Soft black hairs line the inside."
   },
   {
@@ -1760,7 +1760,7 @@
    "typeLine": "Artefact — Equipment",
    "cost": [],
    "costText": "",
-   "rules": "Equip: Strength {str} 4.\nPay {u}: Deal {str} damage and stun, striking with devastating force.\n{mast} 3: Socket a soulgem.",
+   "rules": "Equip: Strength {strength} 4.\nPay {stamina}: Deal {strength} damage and stun, striking with devastating force.\n{mastery} 3: Socket a soulgem.",
    "flavor": "Unwieldy. Crafted for use in intense labour. Its sister is missing, how lonely..."
   },
   {
@@ -1775,7 +1775,7 @@
    "typeLine": "Artefact — Arcane Equipment",
    "cost": [],
    "costText": "",
-   "rules": "Pay {c}: Shoot a pebble of arcane energy. Activate arcane objects.\n{mast} 3: Deal 1 true damage.",
+   "rules": "Pay {e}: Shoot a pebble of arcane energy. Activate arcane objects.\n{mastery} 3: Deal 1 true damage.",
    "flavor": "A tool for children, a toy for adults."
   },
   {
@@ -1790,7 +1790,7 @@
    "typeLine": "Artefact — Arcane Equipment",
    "cost": [],
    "costText": "",
-   "rules": "Pay {u}{u}{c}{c}{1}:\n{mast} 2: Install a soulgem.\n{mast} 5: Remove a soulgem.\nArcane 20: Carve a soulgem socket.",
+   "rules": "Pay {stamina}{stamina}{e}{e}{1}:\n{mastery} 2: Install a soulgem.\n{mastery} 5: Remove a soulgem.\nArcane 20: Carve a soulgem socket.",
    "flavor": "When pressed upon inorganic matter, the needle vibrates at unfathomable speed."
   },
   {
@@ -1805,7 +1805,7 @@
    "typeLine": "Artefact — Arcane Equipment",
    "cost": [],
    "costText": "",
-   "rules": "When socketed with a soulgem:\nProvide required electricity to power devices, tools, and other equipment.\n{c}: Activate socketed or unsocketed effects of soulgem.",
+   "rules": "When socketed with a soulgem:\nProvide required electricity to power devices, tools, and other equipment.\n{e}: Activate socketed or unsocketed effects of soulgem.",
    "flavor": "The many pins and needles pinching the gem remind you of an unsettling torture."
   },
   {
@@ -1820,7 +1820,7 @@
    "typeLine": "Artefact — Arcane Equipment",
    "cost": [],
    "costText": "",
-   "rules": "{c}{c}{c}: Shoot a bolt of arcane energy. Activate arcane objects, or deal damage equal to your arcane.\nRequires Skill {skl} to aim accurately.",
+   "rules": "{e}{e}{e}: Shoot a bolt of arcane energy. Activate arcane objects, or deal damage equal to your arcane.\nRequires Skill {skill} to aim accurately.",
    "flavor": "The flash and bang renders stealth useless."
   },
   {
@@ -1835,7 +1835,7 @@
    "typeLine": "Artefact — Arcane Equipment",
    "cost": [],
    "costText": "",
-   "rules": "{c}: Deal damage equal to your mastery {mast}; then resolve {d} d6:\nShoot again for each unique result, otherwise {t} exhaust. Pay {ICONS/6.png} to reload {q} and be ready again.\nRequires Strength {str} for the recoil.",
+   "rules": "{e}: Deal damage equal to your mastery {mastery}; then resolve {dice} d6:\nShoot again for each unique result, otherwise {exhaust} exhaust. Pay {n6} to reload {ready} and be ready again.\nRequires Strength {strength} for the recoil.",
    "flavor": "Six shots?\nMore than enough to kill anything."
   },
   {
@@ -1850,7 +1850,7 @@
    "typeLine": "Artefact — Arcane Equipment",
    "cost": [],
    "costText": "",
-   "rules": "{mast} 4: Swings blast seawater.\nStrength {str} 6: All strikes push targets away.",
+   "rules": "{mastery} 4: Swings blast seawater.\nStrength {strength} 6: All strikes push targets away.",
    "flavor": "Each swing crashes with waves of force as if driven by the ocean itself."
   },
   {
@@ -1865,7 +1865,7 @@
    "typeLine": "Artefact — Arcane Equipment",
    "cost": [],
    "costText": "",
-   "rules": "{mast} 2: Strikes gain quick and pierce.\nSkill {skl} 5:\nPay {u}{u}: Parry any strike, slash, or thrust.",
+   "rules": "{mastery} 2: Strikes gain quick and pierce.\nSkill {skill} 5:\nPay {stamina}{stamina}: Parry any strike, slash, or thrust.",
    "flavor": "Sings softly when whipped or thrust in the air, in the manner of a quiet violin."
   },
   {
@@ -1880,7 +1880,7 @@
    "typeLine": "Artefact — Equipment",
    "cost": [],
    "costText": "",
-   "rules": "If target has armour {armour}, gain swift and doublestrike.\nStrength {str} & Skill {skl} 4: Remove and prevent target's shields {mshield}.",
+   "rules": "If target has armour {armour}, gain swift and doublestrike.\nStrength {strength} & Skill {skill} 4: Remove and prevent target's shields {shield}.",
    "flavor": "A joy to wield, especially when swung toward the hardest of targets."
   },
   {
@@ -1895,7 +1895,7 @@
    "typeLine": "Artefact — Equipment",
    "cost": [],
    "costText": "",
-   "rules": "Channel {slow}: Inflict concussive force or break bones instead of inflicting damage.\nSkill {skl} 6: You may counter-attack any melee attack.",
+   "rules": "Channel {slow}: Inflict concussive force or break bones instead of inflicting damage.\nSkill {skill} 6: You may counter-attack any melee attack.",
    "flavor": "Lighter than it looks... and more painful."
   },
   {
@@ -1955,7 +1955,7 @@
    "typeLine": "Artefact — Arcane Equipment",
    "cost": [],
    "costText": "",
-   "rules": "Pay {u}{c}: Allocate items to the device. Do not lose stamina {u} when moving, carrying, or running.\nItems gain indestructible.",
+   "rules": "Pay {stamina}{e}: Allocate items to the device. Do not lose stamina {stamina} when moving, carrying, or running.\nItems gain indestructible.",
    "flavor": "Feels as if floating, lifted by some unknown force. A welcome relief."
   },
   {
@@ -1970,7 +1970,7 @@
    "typeLine": "Artefact — Arcane Equipment",
    "cost": [],
    "costText": "",
-   "rules": "Pay {c}{c}{c}: Switch places with another bearer, you both gain {mshield} 3.\n{mast} 2: Socket a soulgem.",
+   "rules": "Pay {e}{e}{e}: Switch places with another bearer, you both gain {shield} 3.\n{mastery} 2: Socket a soulgem.",
    "flavor": "We are bound by the ethereal ropes of destiny. Might as well put them to good use."
   },
   {
@@ -1985,7 +1985,7 @@
    "typeLine": "Artefact — Arcane Equipment",
    "cost": [],
    "costText": "",
-   "rules": "Pay {c}: Gain favour momentarily.\n{mast} 3: Socket a soulgem.",
+   "rules": "Pay {e}: Gain favour momentarily.\n{mastery} 3: Socket a soulgem.",
    "flavor": "Look closely... Handcrafted. Exactly how far back were soulgems discovered?"
   },
   {
@@ -2240,7 +2240,7 @@
    "typeLine": "Soulgem — Powerstone",
    "cost": [],
    "costText": "",
-   "rules": "Wondrous tendrils of ivory are hewn beneath the skin.\nIf you would lose {B}, you may instead gain 1 of any resource.\nWhen socketed, puppet object freely.",
+   "rules": "Wondrous tendrils of ivory are hewn beneath the skin.\nIf you would lose {mad2}, you may instead gain 1 of any resource.\nWhen socketed, puppet object freely.",
    "flavor": "The effect is witnessed under the skin."
   },
   {
@@ -2255,7 +2255,7 @@
    "typeLine": "Soulgem — Powerstone",
    "cost": [],
    "costText": "",
-   "rules": "Exhaust {t}: Store an amount of {w} or {c}.\n{q}: Release {w} or {c}, then gain {B}.\nWhen socketed, you may command object to return to you.",
+   "rules": "Exhaust {exhaust}: Store an amount of {m} or {e}.\n{ready}: Release {m} or {e}, then gain {mad2}.\nWhen socketed, you may command object to return to you.",
    "flavor": "Light passing through is transformed to unfathomable colours."
   },
   {
@@ -2300,7 +2300,7 @@
    "typeLine": "Soulgem — Powerstone",
    "cost": [],
    "costText": "",
-   "rules": "Repeat any spell cast by another if the cost is less than your {mast}.\nWhen socketed, object whispers warnings and rumours.",
+   "rules": "Repeat any spell cast by another if the cost is less than your {mastery}.\nWhen socketed, object whispers warnings and rumours.",
    "flavor": "Quietly whispers otherworldly words."
   },
   {
@@ -2315,7 +2315,7 @@
    "typeLine": "Soulgem — Powerstone",
    "cost": [],
    "costText": "",
-   "rules": "Exhaust {t}: Whenever you pay exactly two different costs, add 2 to values.\nWhenever you gain or lose {B}, you may {q}. Cannot be socketed.",
+   "rules": "Exhaust {exhaust}: Whenever you pay exactly two different costs, add 2 to values.\nWhenever you gain or lose {mad2}, you may {ready}. Cannot be socketed.",
    "flavor": "Each found is unique.\nWhat causes such a curious composition?"
   },
   {
@@ -2330,7 +2330,7 @@
    "typeLine": "Soulgem — Powerstone",
    "cost": [],
    "costText": "",
-   "rules": "Adheres to surfaces effortlessly. When imbued with {w} or {c}, becomes proportionally heavy. Effect dissipates over time. Socketed object becomes cold and salty.",
+   "rules": "Adheres to surfaces effortlessly. When imbued with {m} or {e}, becomes proportionally heavy. Effect dissipates over time. Socketed object becomes cold and salty.",
    "flavor": "Heavy. Salty. Wet."
   },
   {
@@ -2345,7 +2345,7 @@
    "typeLine": "Soulgem — Powerstone",
    "cost": [],
    "costText": "",
-   "rules": "Can store and release electricity.\nWhen socketed, remove requirements, costs, exhaust {t} effects and ready {q} effects from object.",
+   "rules": "Can store and release electricity.\nWhen socketed, remove requirements, costs, exhaust {exhaust} effects and ready {ready} effects from object.",
    "flavor": "Has been used extensively in machinations."
   },
   {
@@ -2360,7 +2360,7 @@
    "typeLine": "Item — Potion",
    "cost": [],
    "costText": "",
-   "rules": "Regain {g}{g}{g}.\nYou cannot gain beyond maximum.",
+   "rules": "Regain {life}{life}{life}.\nYou cannot gain beyond maximum.",
    "flavor": "Bestows a feeling as if fed by loving elders, although it is physically a liquid."
   },
   {
@@ -2375,7 +2375,7 @@
    "typeLine": "Item — Potion",
    "cost": [],
    "costText": "",
-   "rules": "Regain {u}{u}.\nYou cannot gain beyond maximum.",
+   "rules": "Regain {stamina}{stamina}.\nYou cannot gain beyond maximum.",
    "flavor": "Quenches your bones. Cools your teeth.\nThirst remains."
   },
   {
@@ -2390,7 +2390,7 @@
    "typeLine": "Item — Potion",
    "cost": [],
    "costText": "",
-   "rules": "Regain {r}.\nFragile.\nFlammable.",
+   "rules": "Regain {empower}.\nFragile.\nFlammable.",
    "flavor": "Spicy like cinnamon, but bitter."
   },
   {
@@ -2405,7 +2405,7 @@
    "typeLine": "Item — Potion",
    "cost": [],
    "costText": "",
-   "rules": "Regain {w}. Fragile.\nTinge 5: Regain one more {w}.\nTinge 8: Tastes pleasant, abating any madness {B} effect.",
+   "rules": "Regain {m}. Fragile.\nTinge 5: Regain one more {m}.\nTinge 8: Tastes pleasant, abating any madness {mad2} effect.",
    "flavor": "Unpleasant. Awful.\nMakes some shiver, but many others gag."
   },
   {
@@ -2420,7 +2420,7 @@
    "typeLine": "Item — Potion",
    "cost": [],
    "costText": "",
-   "rules": "Fragile.\nGain Arcane Touch, duration {dur} is equal to your tinge or endurance.\nArcane 3: Regain {c}{c}{c}.",
+   "rules": "Fragile.\nGain Arcane Touch, duration {dur} is equal to your tinge or endurance.\nArcane 3: Regain {e}{e}{e}.",
    "flavor": "An acquired taste."
   },
   {
@@ -2435,7 +2435,7 @@
    "typeLine": "Item — Potion",
    "cost": [],
    "costText": "",
-   "rules": "Fragile. Choose one:\nSleep briefly, then awaken; or\nCalm your nerves, remove {B}{B}{B}.",
+   "rules": "Fragile. Choose one:\nSleep briefly, then awaken; or\nCalm your nerves, remove {mad2}{mad2}{mad2}.",
    "flavor": "Tastes of sweet licorice. Fleeting."
   },
   {
@@ -2495,7 +2495,7 @@
    "typeLine": "Item — Elixir",
    "cost": [],
    "costText": "",
-   "rules": "Duration {dur} is equal to your {B}.\nCombine {str} and {skl}. Cruel energies empower your demeanor.\nActivate one {B} effect.",
+   "rules": "Duration {dur} is equal to your {mad2}.\nCombine {strength} and {skill}. Cruel energies empower your demeanor.\nActivate one {mad2} effect.",
    "flavor": "Distilled in the depths of darkness,\nbrewed by malice, enjoyed by all."
   },
   {
@@ -2510,7 +2510,7 @@
    "typeLine": "Item — Elixir",
    "cost": [],
    "costText": "",
-   "rules": "A wonderful flavour tickles your tongue. Resolve {d} d20: From 1~10, you may regain that much {g} or {u} or one {r}; if you roll 11~20, gain {B}.",
+   "rules": "A wonderful flavour tickles your tongue. Resolve {dice} d20: From 1~10, you may regain that much {life} or {stamina} or one {empower}; if you roll 11~20, gain {mad2}.",
    "flavor": "The Volpe family's secret blend.\nImbibery begets imbibery.\nCommercial-grade addictive."
   },
   {
@@ -2555,7 +2555,7 @@
    "typeLine": "Item — Elixir",
    "cost": [],
    "costText": "",
-   "rules": "Cherry smoke replaces your breath: React calmly to the world around you, act as if your soul has just awoken from a catnap.\nDuration {dur} equals your current {B}.",
+   "rules": "Cherry smoke replaces your breath: React calmly to the world around you, act as if your soul has just awoken from a catnap.\nDuration {dur} equals your current {mad2}.",
    "flavor": "Addictive to those prone to fret and worry."
   },
   {
@@ -2600,7 +2600,7 @@
    "typeLine": "Item — Drink",
    "cost": [],
    "costText": "",
-   "rules": "Prized by brewers and mixers.\nSome report a chilling effect.\nInebriates for a prolonged time, usually as a matter of one's {B}.",
+   "rules": "Prized by brewers and mixers.\nSome report a chilling effect.\nInebriates for a prolonged time, usually as a matter of one's {mad2}.",
    "flavor": "WARNING: SERVE COLD WITH ICE."
   },
   {
@@ -2660,7 +2660,7 @@
    "typeLine": "Creature — Human Knight",
    "cost": [],
    "costText": "",
-   "rules": "Armour {armour}1\nGang 2 (summon two Knights I; defeated if only one remains)\n{d} 5: Lacerate, inflict bleed.",
+   "rules": "Armour {armour}1\nGang 2 (summon two Knights I; defeated if only one remains)\n{dice} 5: Lacerate, inflict bleed.",
    "flavor": "Enforcers paid to hold a blade, but not much else. Intimidation goes both ways.",
    "power": 6,
    "life": 6
@@ -2677,7 +2677,7 @@
    "typeLine": "Creature — Human Knight",
    "cost": [],
    "costText": "",
-   "rules": "Armour {armour}2 & Shield {mshield}2 & Gang 2\nHonour {hon} (arrest weak targets)\n{d} 5: Sword and shield, swiftly strike and regain shield {mshield}.",
+   "rules": "Armour {armour}2 & Shield {shield}2 & Gang 2\nHonour {hon} (arrest weak targets)\n{dice} 5: Sword and shield, swiftly strike and regain shield {shield}.",
    "flavor": "If they have orders, you run.",
    "power": 7,
    "life": 7
@@ -2694,7 +2694,7 @@
    "typeLine": "Creature — Human Juggernaut",
    "cost": [],
    "costText": "",
-   "rules": "{armour}3 & {mshield}3 & {hon} Honour\nSummon six additional Knights III.\n{d} 5: Swiftstrike, knockdown.\n{p2} Activate socketed soulgem.",
+   "rules": "{armour}3 & {shield}3 & {hon} Honour\nSummon six additional Knights III.\n{dice} 5: Swiftstrike, knockdown.\n{innate} Activate socketed soulgem.",
    "flavor": "They only obey their commander.",
    "power": 10,
    "life": 10
@@ -2711,7 +2711,7 @@
    "typeLine": "Creature — Human Mercenary",
    "cost": [],
    "costText": "",
-   "rules": "Life is equal to highest player's life.\nOdd: Shoot, deal double the result.\nEven: Slash and grab, steal coins.\n{p2} Can be bribed.",
+   "rules": "Life is equal to highest player's life.\nOdd: Shoot, deal double the result.\nEven: Slash and grab, steal coins.\n{innate} Can be bribed.",
    "flavor": "Two heads are better than one. Which is especially true for these two.",
    "power": 2,
    "life": "X"
@@ -2728,7 +2728,7 @@
    "typeLine": "Creature — Wormridden",
    "cost": [],
    "costText": "",
-   "rules": "Reduce damage by attacker’s {B}.\n{d} 4: Shed worms in small area.\nSlain: Remove {B} from slayer.",
+   "rules": "Reduce damage by attacker’s {mad2}.\n{dice} 4: Shed worms in small area.\nSlain: Remove {mad2} from slayer.",
    "flavor": "Overtaken by the worm, flesh and bone mutate. Compelled by an unseen master.",
    "power": 1,
    "life": 7
@@ -2745,7 +2745,7 @@
    "typeLine": "Creature — Wormridden",
    "cost": [],
    "costText": "",
-   "rules": "After any action, move closer toward any target based on {B}. Damage restores health. Immune to pierce.\nSlain: Remove {B} from slayer.",
+   "rules": "After any action, move closer toward any target based on {mad2}. Damage restores health. Immune to pierce.\nSlain: Remove {mad2} from slayer.",
    "flavor": "Worms throb under the skin’s surface. Cleverness makes it dangerous.",
    "power": 5,
    "life": 11
@@ -2762,7 +2762,7 @@
    "typeLine": "Creature — Wormridden",
    "cost": [],
    "costText": "",
-   "rules": "Scale with target’s {B}.\n{d} 5: Wormbolt, knockdown & slime.\nSlain: Remove {B} from slayer.",
+   "rules": "Scale with target’s {mad2}.\n{dice} 5: Wormbolt, knockdown & slime.\nSlain: Remove {mad2} from slayer.",
    "flavor": "Mages naturally resist worms— but should they succumb, run away.",
    "power": "x",
    "life": 9
@@ -2779,7 +2779,7 @@
    "typeLine": "Creature — Wormridden Horror",
    "cost": [],
    "costText": "",
-   "rules": "Killing intent.\nAll Kyth abilities. Attacks inflict {B}.\nSummon two random Kyth.\n{d} 6: Deal {B} damage, gain life.",
+   "rules": "Killing intent.\nAll Kyth abilities. Attacks inflict {mad2}.\nSummon two random Kyth.\n{dice} 6: Deal {mad2} damage, gain life.",
    "flavor": "Unafraid of sunlight, empowered by moonlight, but most horrifying of all:\nit has purpose.",
    "power": 6,
    "life": 16
@@ -2796,7 +2796,7 @@
    "typeLine": "Creature — Wormridden Beast",
    "cost": [],
    "costText": "",
-   "rules": "Killing intent.\nBites can inflict bleed.\n{d} 6: Spit Tar, apply slow to target.\nMoonbless: +1 to attacks.",
+   "rules": "Killing intent.\nBites can inflict bleed.\n{dice} 6: Spit Tar, apply slow to target.\nMoonbless: +1 to attacks.",
    "flavor": "Beasts are scary, but have you ever seen one with worms... writhing?",
    "power": 3,
    "life": 6
@@ -2813,7 +2813,7 @@
    "typeLine": "Creature — Wormridden Beast",
    "cost": [],
    "costText": "",
-   "rules": "Killing intent.\nAttempt counterattack after evading.\n{d} 6: Spit Tar, apply slow to target.\nMoonbless: +1 to any evasion.",
+   "rules": "Killing intent.\nAttempt counterattack after evading.\n{dice} 6: Spit Tar, apply slow to target.\nMoonbless: +1 to any evasion.",
    "flavor": "Oh, great, now it has worms? Really!?",
    "power": 4,
    "life": 5
@@ -2830,7 +2830,7 @@
    "typeLine": "Creature — Wormridden Beast",
    "cost": [],
    "costText": "",
-   "rules": "Quick. (Acts first)\n{p2} Summon {d}20 Kyth — Critters.\n{d} 6: Crazy stupid bite, apply poison or bleed for each Kyth — Critters.",
+   "rules": "Quick. (Acts first)\n{innate} Summon {dice}20 Kyth — Critters.\n{dice} 6: Crazy stupid bite, apply poison or bleed for each Kyth — Critters.",
    "flavor": "Terribly cute in any other circumstance. Now? Just terrible.",
    "power": 2,
    "life": 3
@@ -2847,7 +2847,7 @@
    "typeLine": "Creature — Ogre",
    "cost": [],
    "costText": "",
-   "rules": "Speaks slowly. Laughs at danger.\n{d} 5: Strike twice.\n{p2} Summon wildlife allies to fight.",
+   "rules": "Speaks slowly. Laughs at danger.\n{dice} 5: Strike twice.\n{innate} Summon wildlife allies to fight.",
    "flavor": "One of the fearsome five. Laughter like a thunderclap. Friend or foe?",
    "power": 7,
    "life": 13
@@ -2864,7 +2864,7 @@
    "typeLine": "Creature — Ogre",
    "cost": [],
    "costText": "",
-   "rules": "Strike and alter the environment.\n{d} 6: Throw a massive object.\n{p2} Withstand a killing blow.",
+   "rules": "Strike and alter the environment.\n{dice} 6: Throw a massive object.\n{innate} Withstand a killing blow.",
    "flavor": "One of the fearsome five. Rends the world to his will. Friend or foe?",
    "power": 9,
    "life": 14
@@ -2881,7 +2881,7 @@
    "typeLine": "Creature — Ogre",
    "cost": [],
    "costText": "",
-   "rules": "Grab target.\n{d} 6: Throw axe. Gain juggernaut.\n{p2} Ranged attacks deal 1 damage.",
+   "rules": "Grab target.\n{dice} 6: Throw axe. Gain juggernaut.\n{innate} Ranged attacks deal 1 damage.",
    "flavor": "One of the fearsome five. Unafraid of sea monsters. Friend or foe?",
    "power": 7,
    "life": 13
@@ -2898,7 +2898,7 @@
    "typeLine": "Creature — Ogre",
    "cost": [],
    "costText": "",
-   "rules": "Armour {armour}5\n{d} 6: Skullstone, inflict blind or silence to all targets in front.\n{p2} Commanding presence.",
+   "rules": "Armour {armour}5\n{dice} 6: Skullstone, inflict blind or silence to all targets in front.\n{innate} Commanding presence.",
    "flavor": "One of the fearsome five. Conqueror and defender. Friend or foe?",
    "power": 8,
    "life": 15
@@ -2915,7 +2915,7 @@
    "typeLine": "Creature — Ogre Primarch",
    "cost": [],
    "costText": "",
-   "rules": "Armour {armour}2 & Shield {mshield}8\n{d} 7: Close-Quarters Combat.\n{p2} Empower, +1 to all stats when shield is zero.",
+   "rules": "Armour {armour}2 & Shield {shield}8\n{dice} 7: Close-Quarters Combat.\n{innate} Empower, +1 to all stats when shield is zero.",
    "flavor": "Eyes are a window to the soul, and hers burn a wicked green. Friend or—?",
    "power": 12,
    "life": 12
@@ -2932,7 +2932,7 @@
    "typeLine": "Creature — Ogre Horror",
    "cost": [],
    "costText": "",
-   "rules": "{d} 6: Charge, stun on impact.\n{d} 13: Rot Bolt, negates target's nature sorcery or enchantment.\n{p2} Resurrects when slain.",
+   "rules": "{dice} 6: Charge, stun on impact.\n{dice} 13: Rot Bolt, negates target's nature sorcery or enchantment.\n{innate} Resurrects when slain.",
    "flavor": "One of the fearsome five. Unchained, undying, unthinking. Foe? Foe.",
    "power": 9,
    "life": 10
@@ -2949,7 +2949,7 @@
    "typeLine": "Creature — Hag",
    "cost": [],
    "costText": "",
-   "rules": "Long limbs, grabs target easily.\n{p2} Inflict buddy creatures with fear.\n{d} 6: Hex, crippled by moonlight.",
+   "rules": "Long limbs, grabs target easily.\n{innate} Inflict buddy creatures with fear.\n{dice} 6: Hex, crippled by moonlight.",
    "flavor": "Devours children and babies to gain power, or beauty. Smells of bile.",
    "power": 9,
    "life": 7
@@ -2966,7 +2966,7 @@
    "typeLine": "Creature — Hag",
    "cost": [],
    "costText": "",
-   "rules": "Pinprick, target shares effects.\n{d} 8: Fae Snap, magicks target victim.\n{d} 11: Hex, compel target to use magicks or act in any other way.",
+   "rules": "Pinprick, target shares effects.\n{dice} 8: Fae Snap, magicks target victim.\n{dice} 11: Hex, compel target to use magicks or act in any other way.",
    "flavor": "Devours children and babies to gain power, or beauty. Smells of mushrooms.",
    "power": 7,
    "life": 9
@@ -2983,7 +2983,7 @@
    "typeLine": "Creature — Human Inquisitor",
    "cost": [],
    "costText": "",
-   "rules": "{p2} Kunai, interrupt and exhaust {t} a spell.\n{d} 8: Needle, paralyze target.\n{d} 11: Bolt, deal exhaust {t} card damage.",
+   "rules": "{innate} Kunai, interrupt and exhaust {exhaust} a spell.\n{dice} 8: Needle, paralyze target.\n{dice} 11: Bolt, deal exhaust {exhaust} card damage.",
    "flavor": "Rewarded for a body, or beating heart?",
    "power": 6,
    "life": 6
@@ -3000,7 +3000,7 @@
    "typeLine": "Creature — Lizard Beast",
    "cost": [],
    "costText": "",
-   "rules": "Draconic & Slow\nFever Skin, resist some magicks.\n{d} 6: Firebite, add fire to attack.",
+   "rules": "Draconic & Slow\nFever Skin, resist some magicks.\n{dice} 6: Firebite, add fire to attack.",
    "flavor": "Mountains of bones mark its territory.",
    "power": 6,
    "life": 14
@@ -3017,7 +3017,7 @@
    "typeLine": "Creature — Lizard Beast",
    "cost": [],
    "costText": "",
-   "rules": "Flying & Draconic\n{p2} Inflict terror or fear.\n{d} 16: Breathe Fire, burn an area.",
+   "rules": "Flying & Draconic\n{innate} Inflict terror or fear.\n{dice} 16: Breathe Fire, burn an area.",
    "flavor": "It is as rare as those who tell tales of it. Meat is said to be spicy.",
    "power": 11,
    "life": 20
@@ -3034,7 +3034,7 @@
    "typeLine": "Creature — Lizard Beast",
    "cost": [],
    "costText": "",
-   "rules": "Draconic (halve physical damage)\n{d} 3: Flamelick, target catches fire.",
+   "rules": "Draconic (halve physical damage)\n{dice} 3: Flamelick, target catches fire.",
    "flavor": "Docile, possesses a venomous burning saliva well-known among poachers.",
    "power": null,
    "life": 6
@@ -3051,7 +3051,7 @@
    "typeLine": "Creature — Lizard Beast",
    "cost": [],
    "costText": "",
-   "rules": "Draconic\n{d} 5: Spitfire, deal ranged damage.\nGang 2 (summon two additional Dongodon Pack; defeated if only one remains)",
+   "rules": "Draconic\n{dice} 5: Spitfire, deal ranged damage.\nGang 2 (summon two additional Dongodon Pack; defeated if only one remains)",
    "flavor": "The young cooperate to survive.",
    "power": 3,
    "life": 8
@@ -3068,7 +3068,7 @@
    "typeLine": "Creature — Lizard Beast",
    "cost": [],
    "costText": "",
-   "rules": "{d} 8: Chomp, infection and fever.",
+   "rules": "{dice} 8: Chomp, infection and fever.",
    "flavor": "Camouflage matches the season’s foliage. Fierce ambush predator.",
    "power": 2,
    "life": 13
@@ -3085,7 +3085,7 @@
    "typeLine": "Creature — Human Warlock",
    "cost": [],
    "costText": "",
-   "rules": "{p2} Glare, interrupt and exhaust {t} spell.\n{d} 5: Arcbolt, exhaust {t} a random spell.",
+   "rules": "{innate} Glare, interrupt and exhaust {exhaust} spell.\n{dice} 5: Arcbolt, exhaust {exhaust} a random spell.",
    "flavor": "His eyes betray a pact made long ago.",
    "power": 2,
    "life": 7
@@ -3102,7 +3102,7 @@
    "typeLine": "Creature — Human Warlock",
    "cost": [],
    "costText": "",
-   "rules": "{d} 11: Inflict dread. (witnesses resolve two dice, using the worst result)\n{p2} When targeted, lose 1 non-legendary equipment.",
+   "rules": "{dice} 11: Inflict dread. (witnesses resolve two dice, using the worst result)\n{innate} When targeted, lose 1 non-legendary equipment.",
    "flavor": "The protrusions from the bulbous bloated head reach up, yearning for the stars.",
    "power": 2,
    "life": 9
@@ -3119,7 +3119,7 @@
    "typeLine": "Creature — Nightmare Horror",
    "cost": [],
    "costText": "",
-   "rules": "Horrify (afflict panic and dread)\n{d} 9: Nightcall, deal {B} and bind targets; +1 to {dur} of targets.",
+   "rules": "Horrify (afflict panic and dread)\n{dice} 9: Nightcall, deal {mad2} and bind targets; +1 to {dur} of targets.",
    "flavor": "Run. Run. Run far away. Ever, ever, evermore, in your dreams it will stay.",
    "power": 2,
    "life": 13
@@ -3136,7 +3136,7 @@
    "typeLine": "Creature — Human Hunter",
    "cost": [],
    "costText": "",
-   "rules": "Trick weapons.\nKilling intent (cannot negotiate)\n{p2} Parry (vs {skl}).\n{d} 10: Arcane Volley, area magic.",
+   "rules": "Trick weapons.\nKilling intent (cannot negotiate)\n{innate} Parry (vs {skill}).\n{dice} 10: Arcane Volley, area magic.",
    "flavor": "Runes cover flesh.\nA mission of malice.",
    "power": 8,
    "life": 10
@@ -3153,7 +3153,7 @@
    "typeLine": "Creature — Ghoul",
    "cost": [],
    "costText": "",
-   "rules": "Bone knife, +1 to injured.\n{d} 6: Screech, injured deal -1 until the next time they remove {B}.",
+   "rules": "Bone knife, +1 to injured.\n{dice} 6: Screech, injured deal -1 until the next time they remove {mad2}.",
    "flavor": "It sees through you, yearning to etch the master’s runes unto your bones, too.",
    "power": 2,
    "life": 6
@@ -3170,7 +3170,7 @@
    "typeLine": "Creature — Ghoul",
    "cost": [],
    "costText": "",
-   "rules": "Vomit wax, bind target.\n{d} 6: Boiling Smoke, increase duration of afflictions by 1.",
+   "rules": "Vomit wax, bind target.\n{dice} 6: Boiling Smoke, increase duration of afflictions by 1.",
    "flavor": "Radiates heat when moving, skin endlessly rippling and folding.",
    "power": 3,
    "life": 6
@@ -3187,7 +3187,7 @@
    "typeLine": "Creature — Ghoul",
    "cost": [],
    "costText": "",
-   "rules": "Flying\n{d} 6: Dung Toss, poison to one target.\nSpreads disease or poison upon death; {d} d6 for duration.",
+   "rules": "Flying\n{dice} 6: Dung Toss, poison to one target.\nSpreads disease or poison upon death; {dice} d6 for duration.",
    "flavor": "You will hear it or smell it first.",
    "power": 3,
    "life": 5
@@ -3204,7 +3204,7 @@
    "typeLine": "Creature — Fungus Mutant",
    "cost": [],
    "costText": "",
-   "rules": "{d} 5: Shroomdook, lay toxic egg.\n{d} 6: Fungal wheeze, take 1 damage, spread poison spores.",
+   "rules": "{dice} 5: Shroomdook, lay toxic egg.\n{dice} 6: Fungal wheeze, take 1 damage, spread poison spores.",
    "flavor": "Delicious if thoroughly cooked.",
    "power": 2,
    "life": 5
@@ -3221,7 +3221,7 @@
    "typeLine": "Creature — Monkey Beast",
    "cost": [],
    "costText": "",
-   "rules": "{d} 4: Dirty scratch, infect with fever.\n{d} 6: Rebark, restore life.\nResolve {d} d6 for fever duration.",
+   "rules": "{dice} 4: Dirty scratch, infect with fever.\n{dice} 6: Rebark, restore life.\nResolve {dice} d6 for fever duration.",
    "flavor": "Adorn one another with local foliage and flowers, depending on the season. The most adorned are safest.",
    "power": 3,
    "life": 4
@@ -3238,7 +3238,7 @@
    "typeLine": "Creature — Cat Beast",
    "cost": [],
    "costText": "",
-   "rules": "{d} 4: Rend, afflict bleed.\n{d} 5: Reshell, add shield {mshield}+2.",
+   "rules": "{dice} 4: Rend, afflict bleed.\n{dice} 5: Reshell, add shield {shield}+2.",
    "flavor": "The soft underbelly betrays the plates covering the remainder. A lackadaisical apex predator.",
    "power": 3,
    "life": 9
@@ -3255,7 +3255,7 @@
    "typeLine": "Creature — Bear Beast",
    "cost": [],
    "costText": "",
-   "rules": "{d} 4: Swipe, hit all nearby targets.\n{d} 6: Woolfunk, shake fur and release pungent, sticky odour.",
+   "rules": "{dice} 4: Swipe, hit all nearby targets.\n{dice} 6: Woolfunk, shake fur and release pungent, sticky odour.",
    "flavor": "Often seen frolicking during heavy rains. Coveted for its fluffy fur.",
    "power": 3,
    "life": 8
@@ -3272,7 +3272,7 @@
    "typeLine": "Creature — Bear Beast",
    "cost": [],
    "costText": "",
-   "rules": "{d} 3: Swipe, afflict bleed or stun.\n{d} 5: Antler Crash, charge forward.",
+   "rules": "{dice} 3: Swipe, afflict bleed or stun.\n{dice} 5: Antler Crash, charge forward.",
    "flavor": "Sits patiently during heavy rains. Emits a foul stench when seeking a mate.",
    "power": 8,
    "life": 10
@@ -3289,7 +3289,7 @@
    "typeLine": "Creature — Crab",
    "cost": [],
    "costText": "",
-   "rules": "{d} 2: Pinch-pinch. Ouch.\n{d} 5: Billow fumes, attackers miss.\nDelicious.",
+   "rules": "{dice} 2: Pinch-pinch. Ouch.\n{dice} 5: Billow fumes, attackers miss.\nDelicious.",
    "flavor": "Despite diminutive size, it hunts in packs, rushing anything wandering into the caves it calls home.",
    "power": 2,
    "life": 3
@@ -3306,7 +3306,7 @@
    "typeLine": "Creature — Snake",
    "cost": [],
    "costText": "",
-   "rules": "{d} 6: Slithergrip, snare target, all strikes gain quick against target.\nAttacks inflict poison, {dur} increases with each hit.",
+   "rules": "{dice} 6: Slithergrip, snare target, all strikes gain quick against target.\nAttacks inflict poison, {dur} increases with each hit.",
    "flavor": "Ambush predator that lazily eats once a week. Said to be an adequate meal, a difficult kill for the famished.",
    "power": 5,
    "life": 7
@@ -3323,7 +3323,7 @@
    "typeLine": "Creature — Snake",
    "cost": [],
    "costText": "",
-   "rules": "{d} 6: Constriction, immobilize target and deal increasing damage.\nTarget is afflicted with terror (panic and dread).",
+   "rules": "{dice} 6: Constriction, immobilize target and deal increasing damage.\nTarget is afflicted with terror (panic and dread).",
    "flavor": "Blind. Feeds on insects and cavewall cheese. Constricts and crushes predators. Urine dissolves corpses.",
    "power": 2,
    "life": 9
@@ -3340,7 +3340,7 @@
    "typeLine": "Creature — Wormridden Worm",
    "cost": [],
    "costText": "",
-   "rules": "{d} 6: Wet fleshy slap, spread worms; if target suffering from bleed, poison, venom, or curse, add 1 to the damage.",
+   "rules": "{dice} 6: Wet fleshy slap, spread worms; if target suffering from bleed, poison, venom, or curse, add 1 to the damage.",
    "flavor": "The body swells and rolls with fleshy tendrils: offspring sloughed off to make way for more. More and more...",
    "power": 5,
    "life": 11
@@ -3357,7 +3357,7 @@
    "typeLine": "Creature — Insect Worm",
    "cost": [],
    "costText": "",
-   "rules": "{d} 4: Ooze, spread sticky slime.\n{d} 6: Curl, gain armour {armour}+1.\nSlimed targets cannot use quick spells, etc.",
+   "rules": "{dice} 4: Ooze, spread sticky slime.\n{dice} 6: Curl, gain armour {armour}+1.\nSlimed targets cannot use quick spells, etc.",
    "flavor": "Coats dwellings in slime,\nfeasting upon creatures stuck within.\nBlood is surprisingly flammable.",
    "power": 3,
    "life": 8
@@ -3374,7 +3374,7 @@
    "typeLine": "Creature — Insect",
    "cost": [],
    "costText": "",
-   "rules": "{d} 4: Sticky Carapace, armour {armour}+1.\n{d} 5: Instantly move to furthest target and attack, slime target.\nWeapons may become stuck.",
+   "rules": "{dice} 4: Sticky Carapace, armour {armour}+1.\n{dice} 5: Instantly move to furthest target and attack, slime target.\nWeapons may become stuck.",
    "flavor": "Shivers and shakes, disorienting predators; deflects some ranged attacks.",
    "power": 2,
    "life": 6
@@ -3391,7 +3391,7 @@
    "typeLine": "Creature — Insect",
    "cost": [],
    "costText": "",
-   "rules": "{d} 5: Summon 3 Gnuchs.\n{d} 6: Attack with all Gnuchs, gain shield {mshield} based on number of Gnuchs. Attacks cause fevers.",
+   "rules": "{dice} 5: Summon 3 Gnuchs.\n{dice} 6: Attack with all Gnuchs, gain shield {shield} based on number of Gnuchs. Attacks cause fevers.",
    "flavor": "Their erratic movement makes them impossible to count. Nightmare fuel.",
    "power": 3,
    "life": 3
@@ -3408,7 +3408,7 @@
    "typeLine": "Creature — Insect",
    "cost": [],
    "costText": "",
-   "rules": "{p2} Quick\n{d} 5: Sting, inflict poison.\nResolve {d} d20 for poison duration.",
+   "rules": "{innate} Quick\n{dice} 5: Sting, inflict poison.\nResolve {dice} d20 for poison duration.",
    "flavor": "The venom affects creatures larger than a rabbit differently, making for an unreliable political tool.",
    "power": 3,
    "life": 5
@@ -3425,7 +3425,7 @@
    "typeLine": "Creature — Elemental Beast",
    "cost": [],
    "costText": "",
-   "rules": "{d} 3: Flip a coin:\nHeads, immune to {g} spells;\nTails, immune to {w} spells.\n{d} 4: Chain lightning.",
+   "rules": "{dice} 3: Flip a coin:\nHeads, immune to {life} spells;\nTails, immune to {m} spells.\n{dice} 4: Chain lightning.",
    "flavor": "Created by some mage for some purpose. Both long forgotten, but its purpose remains.",
    "power": 7,
    "life": 7
@@ -3442,7 +3442,7 @@
    "typeLine": "Creature — Ravenous Beast",
    "cost": [],
    "costText": "",
-   "rules": "Slow. Aim for and gain doublestrike against targets with food.\n{p2} Gain shield {mshield} when damaged.\n{d}6: Stomp, knockdown targets.",
+   "rules": "Slow. Aim for and gain doublestrike against targets with food.\n{innate} Gain shield {shield} when damaged.\n{dice}6: Stomp, knockdown targets.",
    "flavor": "Pursues fruits, vegetables, and flesh with equal fervor. Docile when satisfied.",
    "power": "Traits/6",
    "life": "Traits/8"
@@ -3459,7 +3459,7 @@
    "typeLine": "Creature — Bird of Prey",
    "cost": [],
    "costText": "",
-   "rules": "Flying Gain swift against any target with a status ailment or less than half life.\n{d}6: Attacks inflict bleed.",
+   "rules": "Flying Gain swift against any target with a status ailment or less than half life.\n{dice}6: Attacks inflict bleed.",
    "flavor": "Fishing and seafaring vessels often prefer its senses over traditional navigation.",
    "power": "Traits/4",
    "life": "Traits/8"
@@ -3476,7 +3476,7 @@
    "typeLine": "Creature — Sea Serpent",
    "cost": [],
    "costText": "",
-   "rules": "Life is five times the resolved die.\n{p2} Slow or Swift.\nAfter attacking, attempt to constrict a tentacle around something.",
+   "rules": "Life is five times the resolved die.\n{innate} Slow or Swift.\nAfter attacking, attempt to constrict a tentacle around something.",
    "flavor": "Be it minutes or days, you'll see one. Hope both your ship is fast and the beast is small.",
    "power": "Traits/10",
    "life": "Traits/X"
@@ -3493,7 +3493,7 @@
    "typeLine": "Creature — Prey",
    "cost": [],
    "costText": "",
-   "rules": "Flying Drops gold coins when slain. Delicious when eaten.\n{p2} Difficult to hit. Blinds attackers.",
+   "rules": "Flying Drops gold coins when slain. Delicious when eaten.\n{innate} Difficult to hit. Blinds attackers.",
    "flavor": "Eggs and feathers resemble gold coins.",
    "power": "Traits/1",
    "life": "Traits/17"
@@ -3561,7 +3561,7 @@
    "typeLine": "Arcane Creature — Living Stone",
    "cost": [],
    "costText": "",
-   "rules": "Can enter small spaces.\nEasily discombobulates.\nMoves quickly and can jump, float.\n{mast} 3: Obey.",
+   "rules": "Can enter small spaces.\nEasily discombobulates.\nMoves quickly and can jump, float.\n{mastery} 3: Obey.",
    "flavor": "Originally tasked with safeguarding against small rodents and other pests, it's almost cute-- if it weren't for the terrifying sheer number of them.",
    "power": null,
    "life": 6
@@ -3578,7 +3578,7 @@
    "typeLine": "Arcane Creature — Living Stone",
    "cost": [],
    "costText": "",
-   "rules": "Can carry keys and small items in its mouth without breaking them.\nCan activate doors.\n{mast} 4: Obey.",
+   "rules": "Can carry keys and small items in its mouth without breaking them.\nCan activate doors.\n{mastery} 4: Obey.",
    "flavor": "Purpose-built to be helpful. With no one left to help, they've become something else entirely. Oh no.",
    "power": null,
    "life": 7
@@ -3595,7 +3595,7 @@
    "typeLine": "Arcane Creature — Living Stone",
    "cost": [],
    "costText": "",
-   "rules": "Moves slowly but can carry items.\nWhen unencumbered, can roll into a ball, building speed and momentum.\n{mast} 5: Obey.",
+   "rules": "Moves slowly but can carry items.\nWhen unencumbered, can roll into a ball, building speed and momentum.\n{mastery} 5: Obey.",
    "flavor": "At first they were couriers of small packages. Apt runners, they seem to build momentum. Ouch.",
    "power": 2,
    "life": 8
@@ -3612,7 +3612,7 @@
    "typeLine": "Arcane Creature — Living Stone",
    "cost": [],
    "costText": "",
-   "rules": "Slow, articulate movements.\nCan construct or deconstruct objects.\n{mast} 6: Obey.",
+   "rules": "Slow, articulate movements.\nCan construct or deconstruct objects.\n{mastery} 6: Obey.",
    "flavor": "Slow and steady movements betray their former utility as construction devices.",
    "power": 3,
    "life": 10
@@ -3629,7 +3629,7 @@
    "typeLine": "Arcane Creature — Living Stone",
    "cost": [],
    "costText": "",
-   "rules": "Slow, massive construction machine.\n{mast} 7: Obey.",
+   "rules": "Slow, massive construction machine.\n{mastery} 7: Obey.",
    "flavor": "Monolithic machinations, administering the intellect of engineers and architects over decades. Oh, the wonders they had built...",
    "power": 18,
    "life": 16
@@ -3646,7 +3646,7 @@
    "typeLine": "Arcane Creature — Living Stone",
    "cost": [],
    "costText": "",
-   "rules": "Arcbeam, flamethrower.\nForge, repair, recreate:\nitems, tools, weapons, and more.\n{mast} 8 & {d} 10: Obey.\nVolatile.",
+   "rules": "Arcbeam, flamethrower.\nForge, repair, recreate:\nitems, tools, weapons, and more.\n{mastery} 8 & {dice} 10: Obey.\nVolatile.",
    "flavor": "Does the malfunction make it less lethal or more lethal?",
    "power": 7,
    "life": 5
@@ -3663,7 +3663,7 @@
    "typeLine": "Arcane Creature — Living Stone",
    "cost": [],
    "costText": "",
-   "rules": "Fluid, sensitive movements.\nExecutes command protocol.\nDeadly combat prowess.\n{mast} 8: Obey.",
+   "rules": "Fluid, sensitive movements.\nExecutes command protocol.\nDeadly combat prowess.\n{mastery} 8: Obey.",
    "flavor": "By some twist of fate, it has been perfectly preserved-- save for the indelible dusts of time, of course...",
    "power": 13,
    "life": 13
@@ -3680,7 +3680,7 @@
    "typeLine": "Buddy Creature — Beast Forme",
    "cost": [],
    "costText": "",
-   "rules": "{p2} Smack something. Hmm...\nInvisible if you are not enchanted, cursed, or blessed.\nNullify a killing blow, once.",
+   "rules": "{innate} Smack something. Hmm...\nInvisible if you are not enchanted, cursed, or blessed.\nNullify a killing blow, once.",
    "flavor": "The best cat ever, some would say...",
    "power": 1,
    "life": 3
@@ -3697,7 +3697,7 @@
    "typeLine": "Buddy Creature — Beast Forme",
    "cost": [],
    "costText": "",
-   "rules": "Alerts when danger approaches.\nTracks small prey.\n{p2} Small electromagnetic field.",
+   "rules": "Alerts when danger approaches.\nTracks small prey.\n{innate} Small electromagnetic field.",
    "flavor": "Tee-ahm! TEE-AAHHHMM!!",
    "power": 1,
    "life": 2
@@ -3714,7 +3714,7 @@
    "typeLine": "Buddy Creature — Beast Forme",
    "cost": [],
    "costText": "",
-   "rules": "Detects treasure, or food.\nHunts small prey, including fish.\n{p2} Add 1 to any {str} resolves.",
+   "rules": "Detects treasure, or food.\nHunts small prey, including fish.\n{innate} Add 1 to any {strength} resolves.",
    "flavor": "Rarely meows. Mostly bites.",
    "power": 2,
    "life": 3
@@ -3765,7 +3765,7 @@
    "typeLine": "Buddy Creature — Buddy Forme",
    "cost": [],
    "costText": "",
-   "rules": "Can only change formes if well-fed.\n{p2} Push target away from player; can be used as a reaction after target approaches.",
+   "rules": "Can only change formes if well-fed.\n{innate} Push target away from player; can be used as a reaction after target approaches.",
    "flavor": "The soft white underbelly is ticklish.\nRavenous. Eats everything.",
    "power": 3,
    "life": 4
@@ -3782,7 +3782,7 @@
    "typeLine": "Buddy Creature — Sneaky Rascal",
    "cost": [],
    "costText": "",
-   "rules": "After any command, resolve {d}d20.\nCan perform tasks, but may not obey.\nSmooth liquid body: moves freely.\n{p2} Mischief.",
+   "rules": "After any command, resolve {dice}d20.\nCan perform tasks, but may not obey.\nSmooth liquid body: moves freely.\n{innate} Mischief.",
    "flavor": "What they lack in power, they make up for in mischief and mayhem.",
    "power": 0,
    "life": 2
@@ -3884,7 +3884,7 @@
    "typeLine": "Buddy Creature — Lizard",
    "cost": [],
    "costText": "",
-   "rules": "Immune to fire and heat.\nReduce damage to 1 when in sunlight.\nCan swim and dive in any water.\n{p2} Rapid Fire, deal 1 damage, repeat for each spell with with {r}. Quick.",
+   "rules": "Immune to fire and heat.\nReduce damage to 1 when in sunlight.\nCan swim and dive in any water.\n{innate} Rapid Fire, deal 1 damage, repeat for each spell with {empower}. Quick.",
    "flavor": "Docile, possesses a venomous burning saliva well-known among poachers.",
    "power": 0,
    "life": 3
@@ -3937,8 +3937,8 @@
    "cost": [
     "u"
    ],
-   "costText": "{u}",
-   "rules": "Simple movement action.\n(Affected by {str} or {skl})",
+   "costText": "{stamina}",
+   "rules": "Simple movement action.\n(Affected by {strength} or {skill})",
    "flavor": "Quick! On the double!"
   },
   {
@@ -3954,8 +3954,8 @@
    "cost": [
     "u"
    ],
-   "costText": "{u}",
-   "rules": "Extra movement action.\nInteract with the environment.\n(Can require {str} or {skl})",
+   "costText": "{stamina}",
+   "rules": "Extra movement action.\nInteract with the environment.\n(Can require {strength} or {skill})",
    "flavor": "You gotta do what you gotta do..."
   },
   {
@@ -3971,8 +3971,8 @@
    "cost": [
     "u"
    ],
-   "costText": "{u}",
-   "rules": "When you have quick,\nusable as a reaction.\n(Can require {str} or {skl})",
+   "costText": "{stamina}",
+   "rules": "When you have quick,\nusable as a reaction.\n(Can require {strength} or {skill})",
    "flavor": "Think fast!"
   },
   {
@@ -3988,8 +3988,8 @@
    "cost": [
     "r"
    ],
-   "costText": "{r}",
-   "rules": "Increase or improve any physical action proportional to {pote}.\n{str} 5: Refund the next {U} used. (requires five {str} or higher)",
+   "costText": "{empower}",
+   "rules": "Increase or improve any physical action proportional to {potency}.\n{strength} 5: Refund the next {stamina} used. (requires five {strength} or higher)",
    "flavor": "Pooling light into limbs allows for superhuman strength, speed, or silliness."
   },
   {
@@ -4006,7 +4006,7 @@
     "crys"
    ],
    "costText": "{crys}",
-   "rules": "Remove {B} then:\nRegain {G}{G} or {U}{U} or {C}{C}.",
+   "rules": "Remove {mad2} then:\nRegain {life}{life} or {stamina}{stamina} or {e}{e}.",
    "flavor": "Blood for power."
   },
   {
@@ -4023,7 +4023,7 @@
     "o"
    ],
    "costText": "{o}",
-   "rules": "Exhaust {t}, you may remove 1 from any of your own duration {dur} counters, then:\nPotency {pote} 3: Regain {W}.\nMastery {mast} 3: Regain {C}.\nWhen you gain {B} or bathe: {q}.",
+   "rules": "Exhaust {exhaust}, you may remove 1 from any of your own duration {dur} counters, then:\nPotency {potency} 3: Regain {m}.\nMastery {mastery} 3: Regain {e}.\nWhen you gain {mad2} or bathe: {ready}.",
    "flavor": "I become me, anew."
   },
   {
@@ -4039,8 +4039,8 @@
    "cost": [
     "w"
    ],
-   "costText": "{w}",
-   "rules": "Deal 2 damage.\nPay {U}: Ricochet, hit one more target, dealing +1 damage.\nDim (double the cost in low light)",
+   "costText": "{m}",
+   "rules": "Deal 2 damage.\nPay {stamina}: Ricochet, hit one more target, dealing +1 damage.\nDim (double the cost in low light)",
    "flavor": "Thrown like a ball,\nhits like a hammer!"
   },
   {
@@ -4058,8 +4058,8 @@
     "w",
     "w"
    ],
-   "costText": "{r} {w} {w}",
-   "rules": "Create a skin-like shield {mshield}, absorb damage equal to tinge.\nSoftlight (nullify in moonlight)",
+   "costText": "{empower} {m} {m}",
+   "rules": "Create a skin-like shield {shield}, absorb damage equal to tinge.\nSoftlight (nullify in moonlight)",
    "flavor": "Innerlight starts soft,\nbecoming strong and rubbery."
   },
   {
@@ -4077,8 +4077,8 @@
     "w",
     "w"
    ],
-   "costText": "{w} {w} {w}",
-   "rules": "Block 2 damage.\nPay {U}: Block +1 per {pote}.\nDim (double cost in low light)",
+   "costText": "{m} {m} {m}",
+   "rules": "Block 2 damage.\nPay {stamina}: Block +1 per {potency}.\nDim (double cost in low light)",
    "flavor": "Useful in a pinch."
   },
   {
@@ -4096,8 +4096,8 @@
     "w",
     "w"
    ],
-   "costText": "{w} {w} {w}",
-   "rules": "Target spell gains lightborne (counts as light-magic) until dawnlight, add {mast} to values.\nHardlight (requires sunlight)",
+   "costText": "{m} {m} {m}",
+   "rules": "Target spell gains lightborne (counts as light-magic) until dawnlight, add {mastery} to values.\nHardlight (requires sunlight)",
    "flavor": "Blessed be thine,\nforever and for true."
   },
   {
@@ -4115,7 +4115,7 @@
     "w",
     "w"
    ],
-   "costText": "{o} {w} {w}",
+   "costText": "{o} {m} {m}",
    "rules": "Conjure a rune.\nSpells against target gain swift.\nTinge 10: Track target through walls and at a distance.",
    "flavor": "Some light forms as words, shapes, lines, designed to act upon a certain place\nor a certain time."
   },
@@ -4136,7 +4136,7 @@
     "w",
     "w"
    ],
-   "costText": "{o} {o} {w} {w} {w}",
+   "costText": "{o} {o} {m} {m} {m}",
    "rules": "Inscribe two runes.\nFast movement triggers a string of hardened light between the two points, stuns or slows victims.",
    "flavor": "Hard to see, until it isn’t."
   },
@@ -4155,7 +4155,7 @@
     "w",
     "w"
    ],
-   "costText": "{o} {w} {w}",
+   "costText": "{o} {m} {m}",
    "rules": "Inscribe a rune.\nUpon physical contact, trigger an amplified and opposite force.\nDim (double the cost in low light)",
    "flavor": "The strangeness of light\nis understood by few."
   },
@@ -4174,8 +4174,8 @@
     "w",
     "w"
    ],
-   "costText": "{o} {w} {w}",
-   "rules": "Inscribe a rune.\nIf you would pay or lose {G}, you may consume this instead.\nSoftlight (nullify in moonlight)",
+   "costText": "{o} {m} {m}",
+   "rules": "Inscribe a rune.\nIf you would pay or lose {life}, you may consume this instead.\nSoftlight (nullify in moonlight)",
    "flavor": "You forget the shape when it fades."
   },
   {
@@ -4193,7 +4193,7 @@
     "w",
     "w"
    ],
-   "costText": "{o} {w} {w}",
+   "costText": "{o} {m} {m}",
    "rules": "Inscribe a rune.\nWith a clap, the user consumes the rune, causing thunderous sounds and shaking in its place.",
    "flavor": "Placed on a weapon, underfoot, or on a saddle, it makes for a wondrous surprise."
   },
@@ -4213,8 +4213,8 @@
     "w",
     "w"
    ],
-   "costText": "{o} {w} {w} {w}",
-   "rules": "Conjure a rune.\nTarget receives {pote} additional damage over 3 {dur}.\nPay {R}: Double the damage.",
+   "costText": "{o} {m} {m} {m}",
+   "rules": "Conjure a rune.\nTarget receives {potency} additional damage over 3 {dur}.\nPay {empower}: Double the damage.",
    "flavor": "Intricate lines, no matter how beautiful, are still made of sunlight. It burns."
   },
   {
@@ -4232,8 +4232,8 @@
     "w",
     "w"
    ],
-   "costText": "{w} {w} {w}",
-   "rules": "Inscribe a rune.\nInfuse anything with light, empowering it for a time.\nAdd {pote} when {d} resolving.\nPay {R}: Re-activate the seal.",
+   "costText": "{m} {m} {m}",
+   "rules": "Inscribe a rune.\nInfuse anything with light, empowering it for a time.\nAdd {potency} when {dice} resolving.\nPay {empower}: Re-activate the seal.",
    "flavor": "Bright burning heat packed tightly, ready to burst... on purpose, of course."
   },
   {
@@ -4250,8 +4250,8 @@
     "w",
     "w"
    ],
-   "costText": "{w} {w}",
-   "rules": "Conjure a rope of light and throw it at a target.\nPay {R}: Stun target.\nDim (double cost in low light)",
+   "costText": "{m} {m}",
+   "rules": "Conjure a rope of light and throw it at a target.\nPay {empower}: Stun target.\nDim (double cost in low light)",
    "flavor": "Whoa there!"
   },
   {
@@ -4267,7 +4267,7 @@
    "cost": [
     "w"
    ],
-   "costText": "{w}",
+   "costText": "{m}",
    "rules": "Conjure a heavy block of light, useful for keeping doors open and switches pressed.\nChannel {slow}: Levitate Pillar.",
    "flavor": "Now is the time to use that."
   },
@@ -4286,7 +4286,7 @@
     "u",
     "x"
    ],
-   "costText": "{w} {u} {x}",
+   "costText": "{m} {stamina} {x}",
    "rules": "Nullify incoming projectile magics for a {dur} equal to {x}.\nSoftlight (nullify in moonlight)\nTinge 6: Quick.",
    "flavor": "Deflection is protection!"
   },
@@ -4306,7 +4306,7 @@
     "u",
     "u"
    ],
-   "costText": "{w} {w} {u} {u}",
+   "costText": "{m} {m} {stamina} {stamina}",
    "rules": "Throw a dome of protection around a target. Nullify one type of incoming damage; end upon sustaining another type.",
    "flavor": "Quick thinking saved them from the arrows, but not the rocks."
   },
@@ -4328,7 +4328,7 @@
     "u",
     "r"
    ],
-   "costText": "{w} {w} {w} {u} {u} {r}",
+   "costText": "{m} {m} {m} {stamina} {stamina} {empower}",
    "rules": "Think, move, act, and react faster; all actions are considered quick. Effect ends upon taking damage.\nTinge 10: Act again immediately.",
    "flavor": "Prolong each moment."
   },
@@ -4346,7 +4346,7 @@
     "w",
     "w"
    ],
-   "costText": "{w} {w}",
+   "costText": "{m} {m}",
    "rules": "Emit light from your palms.\nTinge 3: Create a blinding flash of light, stunning foes.\nTinge 7: Quick.",
    "flavor": "So useful, yet so inconvenient."
   },
@@ -4367,8 +4367,8 @@
     "w",
     "w"
    ],
-   "costText": "{w} {w} {w} {w} {w}",
-   "rules": "Wield a blade made of sunlight. Slash for 5 damage. Repeat again for each point of {str}.\nHardlight (requires sunlight)",
+   "costText": "{m} {m} {m} {m} {m}",
+   "rules": "Wield a blade made of sunlight. Slash for 5 damage. Repeat again for each point of {strength}.\nHardlight (requires sunlight)",
    "flavor": "The executioner.\nKneel."
   },
   {
@@ -4388,8 +4388,8 @@
     "w",
     "w"
    ],
-   "costText": "{w} {w} {w} {w} {w}",
-   "rules": "Wield a hammer made of sunlight. Strike for maximum {W}.\nStuns a target based on {str}.\nHardlight (requires sunlight)",
+   "costText": "{m} {m} {m} {m} {m}",
+   "rules": "Wield a hammer made of sunlight. Strike for maximum {m}.\nStuns a target based on {strength}.\nHardlight (requires sunlight)",
    "flavor": "Righteous and mighty! Tremble!"
   },
   {
@@ -4413,8 +4413,8 @@
     "r",
     "u"
    ],
-   "costText": "{w} {w} {w} {w} {w} {w} {w} {r} {u}",
-   "rules": "Conjure a myriad of small,\nfloating daggers made of sunlight, equal to maximum {W}.\nSlash each blade for {str} or {skl}.\nDim (double the cost in low light)",
+   "costText": "{m} {m} {m} {m} {m} {m} {m} {empower} {stamina}",
+   "rules": "Conjure a myriad of small,\nfloating daggers made of sunlight, equal to maximum {m}.\nSlash each blade for {strength} or {skill}.\nDim (double the cost in low light)",
    "flavor": "Now I'm motivated."
   },
   {
@@ -4431,8 +4431,8 @@
     "w",
     "x"
    ],
-   "costText": "{w} {x}",
-   "rules": "Pay {x} using only {W}.\nTouch a fallen ally, revive them with life {G} equal to {x}.",
+   "costText": "{m} {x}",
+   "rules": "Pay {x} using only {m}.\nTouch a fallen ally, revive them with life {life} equal to {x}.",
    "flavor": "Do not go quietly into the darkness. Seek the light and come home."
   },
   {
@@ -4449,8 +4449,8 @@
     "w",
     "w"
    ],
-   "costText": "{w} {w}",
-   "rules": "Pull a small object, creature, or other target toward you.\nPay {U}: Pull a larger target.\nTinge 5: Griplock target.",
+   "costText": "{m} {m}",
+   "rules": "Pull a small object, creature, or other target toward you.\nPay {stamina}: Pull a larger target.\nTinge 5: Griplock target.",
    "flavor": "Catch this!"
   },
   {
@@ -4471,8 +4471,8 @@
     "w",
     "1"
    ],
-   "costText": "{u} {g} {w} {w} {w} {1}",
-   "rules": "Floats and maintains speed toward any target; powered by {pote} and {mast}.\nPay {R}: Shatter, destroy stone walls with concussive force.\nSoftlight (nullify in moonlight)",
+   "costText": "{stamina} {life} {m} {m} {m} {1}",
+   "rules": "Floats and maintains speed toward any target; powered by {potency} and {mastery}.\nPay {empower}: Shatter, destroy stone walls with concussive force.\nSoftlight (nullify in moonlight)",
    "flavor": "Slow and steady."
   },
   {
@@ -4491,8 +4491,8 @@
     "w",
     "1"
    ],
-   "costText": "{u} {u} {w} {1}",
-   "rules": "Throw a spear of light, embedding into a surface. {pote} pierce damage.\n{str} and {skl} 2: Climb and manoeuvre using spears.",
+   "costText": "{stamina} {stamina} {m} {1}",
+   "rules": "Throw a spear of light, embedding into a surface. {potency} pierce damage.\n{strength} and {skill} 2: Climb and manoeuvre using spears.",
    "flavor": "Incredibly real, until the jealous moon waves it away."
   },
   {
@@ -4511,8 +4511,8 @@
     "w",
     "1"
    ],
-   "costText": "{u} {w} {w} {1}",
-   "rules": "Strike with the hands.\nCut and slice through objects.\nDeal damage based on {pote} and {skl}.\nPay {R}: Immediately cast again.",
+   "costText": "{stamina} {m} {m} {1}",
+   "rules": "Strike with the hands.\nCut and slice through objects.\nDeal damage based on {potency} and {skill}.\nPay {empower}: Immediately cast again.",
    "flavor": "The arcs of light buzz and hum as if pulling thousands of wires."
   },
   {
@@ -4532,8 +4532,8 @@
     "w",
     "w"
    ],
-   "costText": "{u} {g} {w} {w} {w}",
-   "rules": "Bloom a flower made of light in the hand, blow petals outward. Amount are based on {pote} and {mast}.\nPetals heal 1 {G}.",
+   "costText": "{stamina} {life} {m} {m} {m}",
+   "rules": "Bloom a flower made of light in the hand, blow petals outward. Amount are based on {potency} and {mastery}.\nPetals heal 1 {life}.",
    "flavor": "Beautiful and fragile. Feels like a warm cheek pressed against your skin."
   },
   {
@@ -4552,8 +4552,8 @@
     "w",
     "1"
    ],
-   "costText": "{u} {w} {w} {1}",
-   "rules": "Conjure bricks made of light. Number of bricks is based on {pote}.\n{str} or {skl} 3: Climb bricks.\nPay {R}: Launch bricks, dealing {str}.\nSoftlight (nullify in moonlight)",
+   "costText": "{stamina} {m} {m} {1}",
+   "rules": "Conjure bricks made of light. Number of bricks is based on {potency}.\n{strength} or {skill} 3: Climb bricks.\nPay {empower}: Launch bricks, dealing {strength}.\nSoftlight (nullify in moonlight)",
    "flavor": "Incredibly real,\nlest the moon wash them away."
   },
   {
@@ -4571,8 +4571,8 @@
     "w",
     "w"
    ],
-   "costText": "{u} {w} {w}",
-   "rules": "Shoot a beam of light, knocking target and you back {d}6.\nDeal 3 pierce damage.\nChannel {slow}: Ignore knockback.",
+   "costText": "{stamina} {m} {m}",
+   "rules": "Shoot a beam of light, knocking target and you back {dice}6.\nDeal 3 pierce damage.\nChannel {slow}: Ignore knockback.",
    "flavor": "Quite the shock at both ends."
   },
   {
@@ -4592,8 +4592,8 @@
     "w",
     "1"
    ],
-   "costText": "{w} {w} {w} {w} {1}",
-   "rules": "Pierce using {pote}.\nChannel {slow}: Add current {W}.\nPay {R}: Knockback per {pote}.\nSoftlight (nullify in moonlight)",
+   "costText": "{m} {m} {m} {m} {1}",
+   "rules": "Pierce using {potency}.\nChannel {slow}: Add current {m}.\nPay {empower}: Knockback per {potency}.\nSoftlight (nullify in moonlight)",
    "flavor": "An art developed for war. Holding brings forth conviction, or doubt."
   },
   {
@@ -4612,7 +4612,7 @@
     "w",
     "1"
    ],
-   "costText": "{u} {w} {w} {1}",
+   "costText": "{stamina} {m} {m} {1}",
    "rules": "Toss a handful of diamond dust, floats in the air. Upon contact, victims receive 1 damage and are stunned for 1 {dur}.",
    "flavor": "Brilliant, as was the inventor of this spell. Creativity opens many doors."
   },
@@ -4631,8 +4631,8 @@
     "w",
     "1"
    ],
-   "costText": "{u} {w} {1}",
-   "rules": "Shoot out tendrils of light, whipping out in a clockwise pattern. Upon contact, draw targets closer to you with force based on {skl}.",
+   "costText": "{stamina} {m} {1}",
+   "rules": "Shoot out tendrils of light, whipping out in a clockwise pattern. Upon contact, draw targets closer to you with force based on {skill}.",
    "flavor": "The right-hand-rule applies to the strangest of things."
   },
   {
@@ -4651,8 +4651,8 @@
     "w",
     "u"
    ],
-   "costText": "{w} {w} {w} {u}",
-   "rules": "Dash in a direction, tackling obstacles.\nUpon contact, victims receive increasing damage and knockback. Distance, damage, and knockback are based on {pote} & {skl}. Tinge 12: Quick.",
+   "costText": "{m} {m} {m} {stamina}",
+   "rules": "Dash in a direction, tackling obstacles.\nUpon contact, victims receive increasing damage and knockback. Distance, damage, and knockback are based on {potency} & {skill}. Tinge 12: Quick.",
    "flavor": "Apex and zenith blur together at such extreme speed."
   },
   {
@@ -4670,8 +4670,8 @@
     "r",
     "r"
    ],
-   "costText": "{r} {r} {r}",
-   "rules": "{mast} 4: Catch any spell.\nRedirect spell to any target.\nTinge & Arcane 11: Parry spells at extreme speed.",
+   "costText": "{empower} {empower} {empower}",
+   "rules": "{mastery} 4: Catch any spell.\nRedirect spell to any target.\nTinge & Arcane 11: Parry spells at extreme speed.",
    "flavor": "Requires a tremendous amount of focus. Focus!"
   },
   {
@@ -4691,8 +4691,8 @@
     "w",
     "w"
    ],
-   "costText": "{r} {w} {w} {w} {w}",
-   "rules": "Funnel an eye of sun. Always acts.\nExhaust {t}: Consume 1 {W} and deal 1 damage each turn. Increase damage steadily, up to a maximum of {pote} potency.\n{q}: Dismiss Scorching Ray.",
+   "costText": "{empower} {m} {m} {m} {m}",
+   "rules": "Funnel an eye of sun. Always acts.\nExhaust {exhaust}: Consume 1 {m} and deal 1 damage each turn. Increase damage steadily, up to a maximum of {potency} potency.\n{ready}: Dismiss Scorching Ray.",
    "flavor": "Feel the heat!"
   },
   {
@@ -4711,8 +4711,8 @@
     "w",
     "w"
    ],
-   "costText": "{r} {o} {w} {w}",
-   "rules": "Press hands into the ground, and funnel {W} into surrounding area. After a time, launch nearby targets into the air, based on Tinge.",
+   "costText": "{empower} {o} {m} {m}",
+   "rules": "Press hands into the ground, and funnel {m} into surrounding area. After a time, launch nearby targets into the air, based on Tinge.",
    "flavor": "Why hit with light when you could strike with the world?"
   },
   {
@@ -4731,8 +4731,8 @@
     "w",
     "w"
    ],
-   "costText": "{r} {w} {w} {w}",
-   "rules": "Emit embers of flame from fingertips. Burn {pote} damage.\nPay {r}: Spread fire based on Tinge.",
+   "costText": "{empower} {m} {m} {m}",
+   "rules": "Emit embers of flame from fingertips. Burn {potency} damage.\nPay {empower}: Spread fire based on Tinge.",
    "flavor": "Concentrating the sun's warmth to such a small point results in combustion. Ouch."
   },
   {
@@ -4752,7 +4752,7 @@
     "w",
     "w"
    ],
-   "costText": "{r} {w} {w} {w} {w}",
+   "costText": "{empower} {m} {m} {m} {m}",
    "rules": "Press hands into the ground, summon a burst of fire from a connected surface. Distance, size, and damage of pillar is based on Tinge.",
    "flavor": "Allow your collected heat to ebb out and rip through the world."
   },
@@ -4772,8 +4772,8 @@
     "w",
     "w"
    ],
-   "costText": "{r} {w} {w} {w}",
-   "rules": "Summon a whip of writhing fire, inflict 2 burn per hit.\nPay {r}: Repeat for each {skl}.\nSkill {skl} 3: Manoeuvre.",
+   "costText": "{empower} {m} {m} {m}",
+   "rules": "Summon a whip of writhing fire, inflict 2 burn per hit.\nPay {empower}: Repeat for each {skill}.\nSkill {skill} 3: Manoeuvre.",
    "flavor": "The terrifying sound it makes drowns out the smells of burning grass and flesh."
   },
   {
@@ -4792,8 +4792,8 @@
     "w",
     "1"
    ],
-   "costText": "{r} {w} {w} {1}",
-   "rules": "Inflict burn, damage and {dur} is based on {pote}. Nullify target's shields {mshield}, they can't regain {mshield}.\nPay {R}: Cast again.",
+   "costText": "{empower} {m} {m} {1}",
+   "rules": "Inflict burn, damage and {dur} is based on {potency}. Nullify target's shields {shield}, they can't regain {shield}.\nPay {empower}: Cast again.",
    "flavor": "Renders most metals useless."
   },
   {
@@ -4812,8 +4812,8 @@
     "g",
     "x"
    ],
-   "costText": "{g} {g} {g} {x}",
-   "rules": "Increase physicks by {x};\nremove bleed, poison, or toxic.\nDuration {dur} is equal to {B}. Gain {B} when effect ends.",
+   "costText": "{life} {life} {life} {x}",
+   "rules": "Increase physicks by {x};\nremove bleed, poison, or toxic.\nDuration {dur} is equal to {mad2}. Gain {mad2} when effect ends.",
    "flavor": "Nothing is more ferocious than mother nature’s wrath."
   },
   {
@@ -4832,8 +4832,8 @@
     "g",
     "x"
    ],
-   "costText": "{g} {g} {g} {x}",
-   "rules": "Improve magicks by {x};\nremove dread, stun, or panic.\nDuration {dur} is equal to {B}.\nGain {B} when effect ends.",
+   "costText": "{life} {life} {life} {x}",
+   "rules": "Improve magicks by {x};\nremove dread, stun, or panic.\nDuration {dur} is equal to {mad2}.\nGain {mad2} when effect ends.",
    "flavor": "You get a little mean when you start seeing green."
   },
   {
@@ -4850,8 +4850,8 @@
     "u",
     "1"
    ],
-   "costText": "{u} {1}",
-   "rules": "Coerce nearby vegetation to hide presence; very effective outdoors.\nIf undetected or unseen when cast, refund {U}.",
+   "costText": "{stamina} {1}",
+   "rules": "Coerce nearby vegetation to hide presence; very effective outdoors.\nIf undetected or unseen when cast, refund {stamina}.",
    "flavor": "Look not here for I,\nfor here I am not."
   },
   {
@@ -4868,7 +4868,7 @@
     "g",
     "u"
    ],
-   "costText": "{g} {u}",
+   "costText": "{life} {stamina}",
    "rules": "Silence the symphony around you, and let the world speak.\nIf successful, gain favour during next encounter or event.",
    "flavor": "You can hear it too, can’t you?"
   },
@@ -4886,8 +4886,8 @@
     "g",
     "x"
    ],
-   "costText": "{g} {x}",
-   "rules": "Exhaust {t}: Enrich the deliciousness of any fruit or vegetable and it provides maximum nutrients or benefits.\nConsume item: Ready {q}.",
+   "costText": "{life} {x}",
+   "rules": "Exhaust {exhaust}: Enrich the deliciousness of any fruit or vegetable and it provides maximum nutrients or benefits.\nConsume item: Ready {ready}.",
    "flavor": "If only everything good for you tasted this amazing!"
   },
   {
@@ -4904,8 +4904,8 @@
     "c",
     "c"
    ],
-   "costText": "{c} {c}",
-   "rules": "Twilight (Cannot be used in direct sunlight or moonlight)\nSummon sticky mist {FOSS/worm6.png,1.35,0.15} to cover position. Remove {U} from actions. Reduce all detection within mist.",
+   "costText": "{e} {e}",
+   "rules": "Twilight (Cannot be used in direct sunlight or moonlight)\nSummon sticky mist {wormridden} to cover position. Remove {stamina} from actions. Reduce all detection within mist.",
    "flavor": "Unseen. Unidentified. Unknown."
   },
   {
@@ -4921,7 +4921,7 @@
    "cost": [
     "g"
    ],
-   "costText": "{g}",
+   "costText": "{life}",
    "rules": "Encourage a vegetable or fruit-bearing tree or berry-bush to produce edible items.\nTinge 6: Act again immediately.",
    "flavor": "A gift for you, and a gift for me. The fruits of our labour after all?"
   },
@@ -4938,8 +4938,8 @@
    "cost": [
     "g"
    ],
-   "costText": "{g}",
-   "rules": "Exhaust {t}: Temporarily heal any target injury or wound; pause bleeding or poison.\nReady {q}: Dismiss Mend.",
+   "costText": "{life}",
+   "rules": "Exhaust {exhaust}: Temporarily heal any target injury or wound; pause bleeding or poison.\nReady {ready}: Dismiss Mend.",
    "flavor": "Bind the flesh in her coil, vines and green abate the bleeding... For now."
   },
   {
@@ -4956,8 +4956,8 @@
     "g",
     "x"
    ],
-   "costText": "{g} {x}",
-   "rules": "Exhaust {t}: Command roots and vines beneath feet to intertwine. Create ropes, bridges, or bindings.\nReady {q}: Dismiss Rootrope.",
+   "costText": "{life} {x}",
+   "rules": "Exhaust {exhaust}: Command roots and vines beneath feet to intertwine. Create ropes, bridges, or bindings.\nReady {ready}: Dismiss Rootrope.",
    "flavor": "I asked for help. Amazing how useful things can come from unexpected places."
   },
   {
@@ -4974,8 +4974,8 @@
     "g",
     "1"
    ],
-   "costText": "{g} {1}",
-   "rules": "Exhaust {t}: Encourage the foliage around you to grow in a great burst of life.\nReady {q}: Affected plants wither.",
+   "costText": "{life} {1}",
+   "rules": "Exhaust {exhaust}: Encourage the foliage around you to grow in a great burst of life.\nReady {ready}: Affected plants wither.",
    "flavor": "This place was once nothing but wilds as far as you could see. All it takes is time."
   },
   {
@@ -4993,8 +4993,8 @@
     "u",
     "1"
    ],
-   "costText": "{u} {u} {1}",
-   "rules": "Exhaust {t}: Combine {skl} and {str}; move steadily and with flow.\nReady {q}: Cleanse hands with clean or flowing water.",
+   "costText": "{stamina} {stamina} {1}",
+   "rules": "Exhaust {exhaust}: Combine {skill} and {strength}; move steadily and with flow.\nReady {ready}: Cleanse hands with clean or flowing water.",
    "flavor": "You cannot borrow what nature gives you. These things are sacred, and command your respect."
   },
   {
@@ -5012,8 +5012,8 @@
     "g",
     "1"
    ],
-   "costText": "{g} {g} {1}",
-   "rules": "Combine {str} and endurance, then regain that much {U} stamina.\nWhenever you have 1 or less {U} stamina, resolve madness {B}.",
+   "costText": "{life} {life} {1}",
+   "rules": "Combine {strength} and endurance, then regain that much {stamina} stamina.\nWhenever you have 1 or less {stamina} stamina, resolve madness {mad2}.",
    "flavor": "The summit will remain\nwhen you are forgotten."
   },
   {
@@ -5031,7 +5031,7 @@
     "w",
     "u"
    ],
-   "costText": "{r} {w} {u}",
+   "costText": "{empower} {m} {stamina}",
    "rules": "Become uplifted, reduce weight significantly; glide while falling.\nMomentum is problematic and you become dizzy more easily.",
    "flavor": "Falling, slowly, gently...\nlest the winds have other plans."
   },
@@ -5049,8 +5049,8 @@
     "c",
     "1"
    ],
-   "costText": "{c} {1}",
-   "rules": "Exhaust {t}: Activate local mycofauna effects and spells; or do nothing.\nReady {q}: Consume fungal or mushroomic substances.",
+   "costText": "{e} {1}",
+   "rules": "Exhaust {exhaust}: Activate local mycofauna effects and spells; or do nothing.\nReady {ready}: Consume fungal or mushroomic substances.",
    "flavor": "The heartbeat of an ancient beast beneath our feet. Humming, calm and foreboding."
   },
   {
@@ -5066,8 +5066,8 @@
    "cost": [
     "g"
    ],
-   "costText": "{g}",
-   "rules": "Consume half of your current life {G} to revive one ally with half of their maximum life {G}, mana {W}, and energy {C}.",
+   "costText": "{life}",
+   "rules": "Consume half of your current life {life} to revive one ally with half of their maximum life {life}, mana {m}, and energy {e}.",
    "flavor": "I call upon ye from the land of roots and songs, return that which once was lost."
   },
   {
@@ -5084,8 +5084,8 @@
     "c",
     "u"
    ],
-   "costText": "{c} {u}",
-   "rules": "Pull self across terrain over a distance relative to {pote} and {mast}.",
+   "costText": "{e} {stamina}",
+   "rules": "Pull self across terrain over a distance relative to {potency} and {mastery}.",
    "flavor": "Not usable on all surfaces."
   },
   {
@@ -5103,8 +5103,8 @@
     "g",
     "u"
    ],
-   "costText": "{g} {g} {u}",
-   "rules": "Attempt to befriend a beast.\nSuccess: Refund {G}, gain a buddy and lose this card.",
+   "costText": "{life} {life} {stamina}",
+   "rules": "Attempt to befriend a beast.\nSuccess: Refund {life}, gain a buddy and lose this card.",
    "flavor": "You never know until you try!"
   },
   {
@@ -5122,8 +5122,8 @@
     "g",
     "g"
    ],
-   "costText": "{g} {g} {g}",
-   "rules": "A beast may come to your aid.\nSuccess: Refund {G}, summon a buddy or temporarily summon a beast and lose this card.",
+   "costText": "{life} {life} {life}",
+   "rules": "A beast may come to your aid.\nSuccess: Refund {life}, summon a buddy or temporarily summon a beast and lose this card.",
    "flavor": "A furry friend never forgets a hand that feeds. Especially if that hand feeds a lot."
   },
   {
@@ -5140,7 +5140,7 @@
     "g",
     "r"
    ],
-   "costText": "{g} {r}",
+   "costText": "{life} {empower}",
    "rules": "Empower summoned beast by number of Arts; if possible, it must switch forme. Beast gains quick and favour, and must act immediately.",
    "flavor": "There will come a time when such an act of heroism will be its last."
   },
@@ -5159,7 +5159,7 @@
     "g",
     "u"
    ],
-   "costText": "{g} {g} {u}",
+   "costText": "{life} {life} {stamina}",
    "rules": "Fully heal a buddy or any beast.\nTinge 3: For the next 1 {dur} duration, this buddy or beast receives no damage.",
    "flavor": "The bond between us and beasts is a thing of beauty... and patience."
   },
@@ -5177,7 +5177,7 @@
     "u",
     "1"
    ],
-   "costText": "{u} {1}",
+   "costText": "{stamina} {1}",
    "rules": "If you would sustain damage, swap places with beast friend, and the buddy or beast friend receives damage instead.",
    "flavor": "In our time of need, our furry friends\ndon’t need to think twice."
   },
@@ -5195,7 +5195,7 @@
     "g",
     "1"
    ],
-   "costText": "{g} {1}",
+   "costText": "{life} {1}",
    "rules": "If beast friend would sustain damage, swap places with buddy or beast friend, and you receive the damage instead.",
    "flavor": "Even protectors need protectin’!"
   },
@@ -5217,8 +5217,8 @@
     "w",
     "w"
    ],
-   "costText": "{o} {o} {r} {r} {w} {w}",
-   "rules": "{pote} 3 (requires 3 or more to cast)\nAdd 3 to physicks for 3 {dur}.\nPay {u}: Maintain Innervate {dur}.\nTinge 13: Cost is {R}{W}{W}.",
+   "costText": "{o} {o} {empower} {empower} {m} {m}",
+   "rules": "{potency} 3 (requires 3 or more to cast)\nAdd 3 to physicks for 3 {dur}.\nPay {stamina}: Maintain Innervate {dur}.\nTinge 13: Cost is {empower}{m}{m}.",
    "flavor": "Focus. Rejuvenate. Unleash."
   },
   {
@@ -5235,8 +5235,8 @@
     "r",
     "1"
    ],
-   "costText": "{r} {1}",
-   "rules": "{pote} 2 (requires 2 or more to cast)\nExhaust {t}: Empower next light spell.\nReady {q}: Sleep, or gain {B}.\nTinge 11: Empower any spell.",
+   "costText": "{empower} {1}",
+   "rules": "{potency} 2 (requires 2 or more to cast)\nExhaust {exhaust}: Empower next light spell.\nReady {ready}: Sleep, or gain {mad2}.\nTinge 11: Empower any spell.",
    "flavor": "Burn brightly that fire within."
   },
   {
@@ -5253,8 +5253,8 @@
     "r",
     "r"
    ],
-   "costText": "{r} {r}",
-   "rules": "{mast} 5: Attach to a spell:\nIgnore requirements & negatives.\n(e.g. Cast Hardlight or Dim spells normally; ignore moonlight negations; etcetera.)",
+   "costText": "{empower} {empower}",
+   "rules": "{mastery} 5: Attach to a spell:\nIgnore requirements & negatives.\n(e.g. Cast Hardlight or Dim spells normally; ignore moonlight negations; etcetera.)",
    "flavor": "Burn a bit of the soul."
   },
   {
@@ -5271,8 +5271,8 @@
     "r",
     "r"
    ],
-   "costText": "{r} {r}",
-   "rules": "{mast} 2: Attach to a spell:\nIncrease all values by 1.\nIf the spell does not list any damage or block values, it now deals or blocks 1 damage.",
+   "costText": "{empower} {empower}",
+   "rules": "{mastery} 2: Attach to a spell:\nIncrease all values by 1.\nIf the spell does not list any damage or block values, it now deals or blocks 1 damage.",
    "flavor": "Use wisely. Or not."
   },
   {
@@ -5289,8 +5289,8 @@
     "c",
     "1"
    ],
-   "costText": "{c} {1}",
-   "rules": "Momentarily reveal magical traps, energies, and other secrets.\nArcane 6:\nPay {w} or {c}, lasts until you sleep.",
+   "costText": "{e} {1}",
+   "rules": "Momentarily reveal magical traps, energies, and other secrets.\nArcane 6:\nPay {m} or {e}, lasts until you sleep.",
    "flavor": "My senses are tingling..."
   },
   {
@@ -5306,8 +5306,8 @@
    "cost": [
     "c"
    ],
-   "costText": "{c}",
-   "rules": "Infuse the skin with arcane energy, transfer energy upon contact.\nActivate arcane relics.\nArcane 2: Snap fingers and return the {c} to you, refunding the cost.",
+   "costText": "{e}",
+   "rules": "Infuse the skin with arcane energy, transfer energy upon contact.\nActivate arcane relics.\nArcane 2: Snap fingers and return the {e} to you, refunding the cost.",
    "flavor": "Long ago, the arcane was everywhere. Now, it’s all gone... far away."
   },
   {
@@ -5324,8 +5324,8 @@
     "c",
     "w"
    ],
-   "costText": "{c} {w}",
-   "rules": "Deal 2 damage; knockback. Activates arcane relics.\n{mast} 3: Add {pote}.\nArcane 5: Cast again for {C}.",
+   "costText": "{e} {m}",
+   "rules": "Deal 2 damage; knockback. Activates arcane relics.\n{mastery} 3: Add {potency}.\nArcane 5: Cast again for {e}.",
    "flavor": "Shot at incredible speed, this single straight line flies as if it yearns for somewhere else to be."
   },
   {
@@ -5343,8 +5343,8 @@
     "c",
     "u"
    ],
-   "costText": "{c} {c} {u}",
-   "rules": "Deal 1 damage to nearby targets. Activate nearby arcane relics.\n{mast} 3: Base damage is now {mast}.\nArcane 7: Cast again for {C}.",
+   "costText": "{e} {e} {stamina}",
+   "rules": "Deal 1 damage to nearby targets. Activate nearby arcane relics.\n{mastery} 3: Base damage is now {mastery}.\nArcane 7: Cast again for {e}.",
    "flavor": "Crackling through the air, seeking."
   },
   {
@@ -5361,8 +5361,8 @@
     "c",
     "u"
    ],
-   "costText": "{c} {u}",
-   "rules": "While moving: Leave a trail of ethereal footprints, for a time.\nWhen you stop moving, the footprints create a slippery path.\n{mast} 3: Activate arcane relics.",
+   "costText": "{e} {stamina}",
+   "rules": "While moving: Leave a trail of ethereal footprints, for a time.\nWhen you stop moving, the footprints create a slippery path.\n{mastery} 3: Activate arcane relics.",
    "flavor": "Tendrils pour out tenderly, waiting."
   },
   {
@@ -5380,7 +5380,7 @@
     "c",
     "c"
    ],
-   "costText": "{c} {c} {c}",
+   "costText": "{e} {e} {e}",
    "rules": "Lift self delicately and walk in the air, about 10cm high.\nAny damage ends the effect.\nArcane 8: Hover 1 meter.",
    "flavor": "Feels like skating but way more fun-- and way more dangerous!"
   },
@@ -5399,7 +5399,7 @@
     "w",
     "r"
    ],
-   "costText": "{c} {w} {r}",
+   "costText": "{e} {m} {empower}",
    "rules": "Apply Arcane Touch twice, you may magnetize those things together or apart.\nArcane 10: Amplify magnetic force.",
    "flavor": "With a simple clap, you can momentarily marry things. Useful."
   },
@@ -5420,7 +5420,7 @@
     "r",
     "b"
    ],
-   "costText": "{c} {c} {u} {r} {b}",
+   "costText": "{e} {e} {stamina} {empower} {madness}",
    "rules": "The surrounding area becomes infused with unstable energy. Spells cast within this area are cast at maximum Tinge or Arcane (20+).",
    "flavor": "Ancient forces are ambivalent to our struggles. A raindrop in the ocean."
   },
@@ -5438,8 +5438,8 @@
     "b",
     "b"
    ],
-   "costText": "{b} {b}",
-   "rules": "Twilight (Cannot be used in\ndirect sunlight or moonlight)\nReduce target life, power, or other stat equal to your current {B}.\nLose this card or resolve {B}.",
+   "costText": "{madness} {madness}",
+   "rules": "Twilight (Cannot be used in\ndirect sunlight or moonlight)\nReduce target life, power, or other stat equal to your current {mad2}.\nLose this card or resolve {mad2}.",
    "flavor": "The lingering feeling as if touched by a sneer made of oil."
   },
   {
@@ -5457,8 +5457,8 @@
     "b",
     "b"
    ],
-   "costText": "{b} {b} {b}",
-   "rules": "Twilight (Cannot be used in direct sunlight or moonlight)\nConjure a bespoke curse.\nLose this card or resolve {B}.",
+   "costText": "{madness} {madness} {madness}",
+   "rules": "Twilight (Cannot be used in direct sunlight or moonlight)\nConjure a bespoke curse.\nLose this card or resolve {mad2}.",
    "flavor": "Necessary acts are sometimes grotesque."
   },
   {
@@ -5475,8 +5475,8 @@
     "b",
     "b"
    ],
-   "costText": "{b} {b}",
-   "rules": "Reduce, lower, or diminish something by the number of curses active among all players.\nLose this card or resolve {B}.",
+   "costText": "{madness} {madness}",
+   "rules": "Reduce, lower, or diminish something by the number of curses active among all players.\nLose this card or resolve {mad2}.",
    "flavor": "That sinking feel won't go away?\nOh no..."
   },
   {
@@ -5493,8 +5493,8 @@
     "b",
     "b"
    ],
-   "costText": "{b} {b}",
-   "rules": "Afflict target with a phobia, with duration {dur} counters equal to remaining {B}.\nLose this card or resolve {B}.",
+   "costText": "{madness} {madness}",
+   "rules": "Afflict target with a phobia, with duration {dur} counters equal to remaining {mad2}.\nLose this card or resolve {mad2}.",
    "flavor": "Can you feel the creep and crawl?\nThe breath against your ear?"
   },
   {
@@ -5513,8 +5513,8 @@
     "b",
     "b"
    ],
-   "costText": "{b} {b} {b} {b}",
-   "rules": "You cannot heal normally.\nIf target loses life, regain life.\nDismiss Siphon Seal:\nLose this card or resolve {B}.",
+   "costText": "{madness} {madness} {madness} {madness}",
+   "rules": "You cannot heal normally.\nIf target loses life, regain life.\nDismiss Siphon Seal:\nLose this card or resolve {mad2}.",
    "flavor": "The circle of life is sometimes sinister."
   },
   {
@@ -5536,8 +5536,8 @@
     "c",
     "c"
    ],
-   "costText": "{b} {b} {b} {w} {w} {c} {c}",
-   "rules": "Instead of paying the last three costs in a spell, resolve {B}.\nThis cannot affect the first cost.\nDismiss Chiral Trepidations:\nLose this card or resolve {B}.",
+   "costText": "{madness} {madness} {madness} {m} {m} {e} {e}",
+   "rules": "Instead of paying the last three costs in a spell, resolve {mad2}.\nThis cannot affect the first cost.\nDismiss Chiral Trepidations:\nLose this card or resolve {mad2}.",
    "flavor": "It feels as if you've been split in twain by a mirror."
   },
   {
@@ -5553,8 +5553,8 @@
    "cost": [
     "b"
    ],
-   "costText": "{b}",
-   "rules": "Consume all remaining {B}.\nYou must reduce that many non-cursed targets' life to 1, then inflict terror on those targets. Lose this card if you targeted yourself.",
+   "costText": "{madness}",
+   "rules": "Consume all remaining {mad2}.\nYou must reduce that many non-cursed targets' life to 1, then inflict terror on those targets. Lose this card if you targeted yourself.",
    "flavor": "Something evil lurks within us all.\nHere it comes."
   },
   {
@@ -5574,8 +5574,8 @@
     "w",
     "1"
    ],
-   "costText": "{c} {c} {w} {w} {1}",
-   "rules": "Swift (Cannot miss)\nDeal damage equal to combined {pote} and {mast}, or divide that damage across many targets.",
+   "costText": "{e} {e} {m} {m} {1}",
+   "rules": "Swift (Cannot miss)\nDeal damage equal to combined {potency} and {mastery}, or divide that damage across many targets.",
    "flavor": "Best when wielded\nagainst the unwise."
   },
   {
@@ -5592,7 +5592,7 @@
     "worm",
     "w"
    ],
-   "costText": "{worm} {w}",
+   "costText": "{worm} {m}",
    "rules": "Convert all light in area into moonlight. Any light spell or enchantment cast gains dim.\nEmpower wormridden things.",
    "flavor": "Those on the moon watch us carefully, and will send aid to their children."
   },
@@ -5611,7 +5611,7 @@
     "worm",
     "c"
    ],
-   "costText": "{worm} {worm} {c}",
+   "costText": "{worm} {worm} {e}",
    "rules": "Moonbless: Swift.\nHurl a festering ball of worm eggs that explode on impact.\nInflict slime.",
    "flavor": "A brief putrid stench accompanies this horrific blast of vile energy."
   },
@@ -5631,8 +5631,8 @@
     "worm",
     "r"
    ],
-   "costText": "{worm} {worm} {worm} {r}",
-   "rules": "Moonbless:\nPay {1} instead of {r}.\nGain shield {mshield} equal to {B}.\nLose half {B}.",
+   "costText": "{worm} {worm} {worm} {empower}",
+   "rules": "Moonbless:\nPay {1} instead of {empower}.\nGain shield {shield} equal to {mad2}.\nLose half {mad2}.",
    "flavor": "Adapt and overcome.\nEvolve and overwhelm."
   },
   {
@@ -5651,8 +5651,8 @@
     "g",
     "u"
    ],
-   "costText": "{worm} {r} {g} {u}",
-   "rules": "After initial cast, you may pay life {G} to grow more and extend the length of tentacles.\nMoonbless: Double tentacles.",
+   "costText": "{worm} {empower} {life} {stamina}",
+   "rules": "After initial cast, you may pay life {life} to grow more and extend the length of tentacles.\nMoonbless: Double tentacles.",
    "flavor": "The pain oozes away. It feels as if you have always been this way. So natural."
   },
   {
@@ -5669,7 +5669,7 @@
     "crys"
    ],
    "costText": "{crys}",
-   "rules": "Focus on a target:\nReduce power by your {pote}.\nAdd {mast} to patience or interest.",
+   "rules": "Focus on a target:\nReduce power by your {potency}.\nAdd {mastery} to patience or interest.",
    "flavor": "First impressions are important."
   },
   {
@@ -5686,7 +5686,7 @@
     "crys"
    ],
    "costText": "{crys}",
-   "rules": "When wearing only the socks:\nMake no sound when moving.\nWalk across still water, leaves, etc.\nNullifies 99% of physical force.\nRemove socks: Gain {B}.",
+   "rules": "When wearing only the socks:\nMake no sound when moving.\nWalk across still water, leaves, etc.\nNullifies 99% of physical force.\nRemove socks: Gain {mad2}.",
    "flavor": "Walking on eggshells?\nEasy. Very easy."
   },
   {
@@ -5703,7 +5703,7 @@
     "crys"
    ],
    "costText": "{crys}",
-   "rules": "Intercept projectiles and some weapons aimed at the bearer.\nPointing terrifies most beasts.\nNullifies 90% of physical force.\nRemove glove: Gain {B}.",
+   "rules": "Intercept projectiles and some weapons aimed at the bearer.\nPointing terrifies most beasts.\nNullifies 90% of physical force.\nRemove glove: Gain {mad2}.",
    "flavor": "If a mountain fell,\nthe glove may refuse."
   },
   {
@@ -5737,7 +5737,7 @@
     "crys"
    ],
    "costText": "{crys}",
-   "rules": "Reshape into a proficient weapon.\nParry most melee weapons freely.\nExhaust {t}: Slay, then reset Trickblade.\nReady {q}: Apologize, or gain {B}.",
+   "rules": "Reshape into a proficient weapon.\nParry most melee weapons freely.\nExhaust {exhaust}: Slay, then reset Trickblade.\nReady {ready}: Apologize, or gain {mad2}.",
    "flavor": "Mighty, but fearful of cats."
   },
   {
@@ -5788,7 +5788,7 @@
     "crys"
    ],
    "costText": "{crys}",
-   "rules": "While fixing eyes on a target: Influence their mood or thoughts.\nAlter their prowess by your own {pote} or {mast} or {str} or {skl}.",
+   "rules": "While fixing eyes on a target: Influence their mood or thoughts.\nAlter their prowess by your own {potency} or {mastery} or {strength} or {skill}.",
    "flavor": "Eyes are a window to the soul,\nmakes for an easy heist."
   },
   {
@@ -5805,7 +5805,7 @@
     "crys"
    ],
    "costText": "{crys}",
-   "rules": "Flip a coin: Lose, gain {B} and exhaust {t}.\nWin, choose one:\nThrow, deal no damage, distract.\nAny one action cannot fail.\nReturn to senses, remove 1 ailment.\nSpend the coin to be ready again {q}.",
+   "rules": "Flip a coin: Lose, gain {mad2} and exhaust {exhaust}.\nWin, choose one:\nThrow, deal no damage, distract.\nAny one action cannot fail.\nReturn to senses, remove 1 ailment.\nSpend the coin to be ready again {ready}.",
    "flavor": "The usefulness is a matter of space and time."
   },
   {
@@ -5907,7 +5907,7 @@
     "crys"
    ],
    "costText": "{crys}",
-   "rules": "Pour any liquid substance.\nEmit any sound for a time.\nGain {B}: Change substance.",
+   "rules": "Pour any liquid substance.\nEmit any sound for a time.\nGain {mad2}: Change substance.",
    "flavor": "Holding it grants a great sense of direction, but gets you a bit tipsy. Ha!"
   },
   {
@@ -5941,7 +5941,7 @@
     "crys"
    ],
    "costText": "{crys}",
-   "rules": "Write in the book. What is writ was, is, or will be true...\nClose the book: Remove {B}.",
+   "rules": "Write in the book. What is writ was, is, or will be true...\nClose the book: Remove {mad2}.",
    "flavor": "Book and pen are well-loved. Upon the first page “Dear Scathe,” is written."
   },
   {
@@ -5958,7 +5958,7 @@
     "crys"
    ],
    "costText": "{crys}",
-   "rules": "Flip coin, if you lose: Exhaust {t}.\nIf you win:\nResolve anything to your whim.\nReady {q}: Spend the coin.",
+   "rules": "Flip coin, if you lose: Exhaust {exhaust}.\nIf you win:\nResolve anything to your whim.\nReady {ready}: Spend the coin.",
    "flavor": "In the end,\nmoney and fate are useless."
   },
   {
@@ -6120,9 +6120,9 @@
    "typeLine": "Adventure ー Event",
    "cost": [],
    "costText": "",
-   "rules": "Gaze at the moon: All other players gain 1 {B} madness.\nClose eyes: Next player must reveal a Bravery or Challenge.\nIf revealed at night, immediately complete the night.",
+   "rules": "Gaze at the moon: All other players gain 1 {mad2} madness.\nClose eyes: Next player must reveal a Bravery or Challenge.\nIf revealed at night, immediately complete the night.",
    "rulesPanels": [
-    "Gaze at the moon: All other players gain 1 {B} madness.",
+    "Gaze at the moon: All other players gain 1 {mad2} madness.",
     "Close eyes: Next player must reveal a Bravery or Challenge.",
     "If revealed at night, immediately complete the night."
    ],
@@ -6163,9 +6163,9 @@
    "typeLine": "Adventure ー Story",
    "cost": [],
    "costText": "",
-   "rules": "Players with less madness than the revealer gain 1 {B} madness.\nRevealer may progress the story or encounter an enemy.",
+   "rules": "Players with less madness than the revealer gain 1 {mad2} madness.\nRevealer may progress the story or encounter an enemy.",
    "rulesPanels": [
-    "Players with less madness than the revealer gain 1 {B} madness.",
+    "Players with less madness than the revealer gain 1 {mad2} madness.",
     "Revealer may progress the story or encounter an enemy."
    ],
    "flavor": "Eerily, this fire feels familiar.",
@@ -6205,9 +6205,9 @@
    "typeLine": "Bravery ー Camp",
    "cost": [],
    "costText": "",
-   "rules": "Revealer regains 3 life.\nChoose one player and they remove 1 {B}.\nIf revealed during the night, become blessed.",
+   "rules": "Revealer regains 3 life.\nChoose one player and they remove 1 {mad2}.\nIf revealed during the night, become blessed.",
    "rulesPanels": [
-    "Revealer regains 3 life.\nChoose one player and they remove 1 {B}.",
+    "Revealer regains 3 life.\nChoose one player and they remove 1 {mad2}.",
     "If revealed during the night, become blessed."
    ],
    "flavor": "Stay a while and breathe.",
@@ -6312,10 +6312,10 @@
    "typeLine": "Bravery ー Discovery",
    "cost": [],
    "costText": "",
-   "rules": "Study quietly, forget 1 spell, then gain 1 random spell from a specific type.\nIf revealed at night:\nTalk to the librarian; gain 1 {B} and insight.",
+   "rules": "Study quietly, forget 1 spell, then gain 1 random spell from a specific type.\nIf revealed at night:\nTalk to the librarian; gain 1 {mad2} and insight.",
    "rulesPanels": [
     "Study quietly, forget 1 spell, then gain 1 random spell from a specific type.",
-    "If revealed at night:\nTalk to the librarian; gain 1 {B} and insight."
+    "If revealed at night:\nTalk to the librarian; gain 1 {mad2} and insight."
    ],
    "flavor": "The cozy quiet comfort helps you forget the world outside.",
    "intro": "The librarian hums a tune out of sight...",
@@ -6568,10 +6568,10 @@
    "typeLine": "Bravery ー Event",
    "cost": [],
    "costText": "",
-   "rules": "Enter the Darkwood: Whoever has the lowest madness gains 1 {B} madness.\nRun away.\nRevealer gains 1 {B} madness.\nEncounter an enemy.\nIf revealed during the night, find coins or a special item.",
+   "rules": "Enter the Darkwood: Whoever has the lowest madness gains 1 {mad2} madness.\nRun away.\nRevealer gains 1 {mad2} madness.\nEncounter an enemy.\nIf revealed during the night, find coins or a special item.",
    "rulesPanels": [
-    "Enter the Darkwood: Whoever has the lowest madness gains 1 {B} madness.",
-    "Run away.\nRevealer gains 1 {B} madness.\nEncounter an enemy.",
+    "Enter the Darkwood: Whoever has the lowest madness gains 1 {mad2} madness.",
+    "Run away.\nRevealer gains 1 {mad2} madness.\nEncounter an enemy.",
     "If revealed during the night, find coins or a special item."
    ],
    "flavor": "Strangely, you can smell the open ocean beyond the trees.",
@@ -6827,9 +6827,9 @@
    "typeLine": "Challenge ー Camp",
    "cost": [],
    "costText": "",
-   "rules": "If revealed\nduring the night: Everyone gains\n2 {B} madness.\nOtherwise, enter the building, and consult the book...",
+   "rules": "If revealed\nduring the night: Everyone gains\n2 {mad2} madness.\nOtherwise, enter the building, and consult the book...",
    "rulesPanels": [
-    "If revealed\nduring the night: Everyone gains\n2 {B} madness.",
+    "If revealed\nduring the night: Everyone gains\n2 {mad2} madness.",
     "Otherwise, enter the building, and consult the book..."
    ],
    "flavor": "There's something strange about this place. Hmm.",
@@ -6848,9 +6848,9 @@
    "typeLine": "Challenge ー Event",
    "cost": [],
    "costText": "",
-   "rules": "If anyone is cursed: Resolve {B}, you can burn the effigy and remove a curse; take {B} damage if you fail.\nOtherwise, give this effigy to another player; it is a curse. They cannot reveal cards until this curse is removed.",
+   "rules": "If anyone is cursed: Resolve {mad2}, you can burn the effigy and remove a curse; take {mad2} damage if you fail.\nOtherwise, give this effigy to another player; it is a curse. They cannot reveal cards until this curse is removed.",
    "rulesPanels": [
-    "If anyone is cursed: Resolve {B}, you can burn the effigy and remove a curse; take {B} damage if you fail.",
+    "If anyone is cursed: Resolve {mad2}, you can burn the effigy and remove a curse; take {mad2} damage if you fail.",
     "Otherwise, give this effigy to another player; it is a curse. They cannot reveal cards until this curse is removed."
    ],
    "flavor": "The sight of it sends lasting shivers down your spine.",
@@ -6891,11 +6891,11 @@
    "typeLine": "Challenge ー Discovery",
    "cost": [],
    "costText": "",
-   "rules": "When revealed at night: Forget two spells, gain two random spells.\nTalk to librarian: All other players may forget a spell and gain a random spell.\nNap, remove 1 {B}.",
+   "rules": "When revealed at night: Forget two spells, gain two random spells.\nTalk to librarian: All other players may forget a spell and gain a random spell.\nNap, remove 1 {mad2}.",
    "rulesPanels": [
     "When revealed at night: Forget two spells, gain two random spells.",
     "Talk to librarian: All other players may forget a spell and gain a random spell.",
-    "Nap, remove 1 {B}."
+    "Nap, remove 1 {mad2}."
    ],
    "flavor": "The cozy quiet comfort helps you forget the world outside.",
    "intro": "The librarian mumbles quietly out of sight...",
@@ -6913,11 +6913,11 @@
    "typeLine": "Challenge ー Discovery",
    "cost": [],
    "costText": "",
-   "rules": "Study history: Show the next Bravery and Challenge. You may discard them.\nStudy magicks: Choose a player, gain a copy of one of their spells.\nIf the revealer is cursed: Hum the tune of the librarian, gain {B} and all others gain 1 life.",
+   "rules": "Study history: Show the next Bravery and Challenge. You may discard them.\nStudy magicks: Choose a player, gain a copy of one of their spells.\nIf the revealer is cursed: Hum the tune of the librarian, gain {mad2} and all others gain 1 life.",
    "rulesPanels": [
     "Study history: Show the next Bravery and Challenge. You may discard them.",
     "Study magicks: Choose a player, gain a copy of one of their spells.",
-    "If the revealer is cursed: Hum the tune of the librarian, gain {B} and all others gain 1 life."
+    "If the revealer is cursed: Hum the tune of the librarian, gain {mad2} and all others gain 1 life."
    ],
    "flavor": "The cozy quiet comfort helps you remember the joy of learning.",
    "intro": "The librarian hums a tune out of sight...",
@@ -7085,10 +7085,10 @@
    "typeLine": "Challenge ー Event",
    "cost": [],
    "costText": "",
-   "rules": "The revealer may attempt to open the door using Arcane or a Soulgem.\nConsult the book.\nOtherwise, take {B} damage and gain 1 {B}.\nThen, everyone regains 1 energy.",
+   "rules": "The revealer may attempt to open the door using Arcane or a Soulgem.\nConsult the book.\nOtherwise, take {mad2} damage and gain 1 {mad2}.\nThen, everyone regains 1 energy.",
    "rulesPanels": [
     "The revealer may attempt to open the door using Arcane or a Soulgem.\nConsult the book.",
-    "Otherwise, take {B} damage and gain 1 {B}.",
+    "Otherwise, take {mad2} damage and gain 1 {mad2}.",
     "Then, everyone regains 1 energy."
    ],
    "flavor": "Crumbling structures hint at a forgotten civilization...",
