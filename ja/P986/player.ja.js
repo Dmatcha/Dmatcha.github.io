@@ -110,14 +110,14 @@
     'Zoomed view': '拡大表示', 'Tap to close': 'タップで閉じる',
 
     // mind and spells
-    'Toggle Mind/Spells': '精神と呪文を開閉', 'Mind & Spells': '精神と呪文', 'Mind': '精神', 'Minds': '精神',
+    'Toggle Mind/Spells': '記憶と呪文を開閉', 'Mind & Spells': '記憶と呪文', 'Mind': '記憶', 'Minds': '記憶',
     'Learn New Spell': '新しい呪文を覚える', 'Spells:': '呪文：', 'Spells': '呪文', '~ Actions': '～ アクション',
     'NEW SPELL': '新しい呪文', 'NEW LEGENDARY SPELL': '新しい伝説呪文',
     'ENTER ANY NON-LEGENDARY SPELL': '伝説以外の呪文を入力',
     'Regular Spell': '通常呪文', 'Legendary Spell': '伝説呪文', 'Spell (via The Wand)': '呪文（The Wand 経由）',
     'Basic Action': '基本アクション', 'Cast': '詠唱', 'Focus': '集中', '✓ Cast!': '✓ 詠唱！', 'Used!': '使用済み！',
     'Your mind cannot open without a Soulbound Artefact and Iris. Add them in your Inventory first.':
-      '魂結の遺物と瞳がなければ、精神は開かれません。先に持ち物に追加してください。',
+      '魂結の遺物と瞳がなければ、記憶は開かれません。先に持ち物に追加してください。',
     'The Wand can only hold non-legendary spells!': 'The Wand に込められるのは伝説以外の呪文だけです！',
     'Please improve Mastery or Potency to expand spell slots!': '呪文の枠を増やすには、熟練か魔力を上げてください！',
     'No spells available to learn!': '覚えられる呪文がありません！',

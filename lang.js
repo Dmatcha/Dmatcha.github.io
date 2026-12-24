@@ -73,8 +73,8 @@
     const style = document.createElement('style');
     style.textContent = `
       .lang{position:fixed;z-index:2147483000;
-        left:calc(12px + env(safe-area-inset-left,0px));
-        bottom:calc(12px + env(safe-area-inset-bottom,0px));
+        left:calc(16px + env(safe-area-inset-left,0px));
+        bottom:calc(16px + env(safe-area-inset-bottom,0px));
         display:flex;flex-direction:column;align-items:flex-start;gap:8px;
         font:bold 14px/1 system-ui,sans-serif}
       .lang svg{width:30px;height:20px;display:block;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
