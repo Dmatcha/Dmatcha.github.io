@@ -135,6 +135,10 @@
   }
 
   window.renderIcons = render;   // call renderIcons(someElement) after you add text dynamically
+  // Expose the table so other pages (e.g. P986/player.html) can build their own icon maps
+  // from the same source instead of keeping a second, drifting copy.
+  window.ICONS = ICONS;
+  window.ICON_BASE = base;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => render());
   else render();
 })();

@@ -6,7 +6,7 @@
 <title>Player</title>
 <script src="../lang.js"></script>
 <script src="../ja/P986/player.ja.js"></script>
-<script src="card-data.js"></script>
+<script src="../ICONZ/icons.js"></script>
 <style>/* keep the language button clear of the bottom stats bar */
 body .lang{bottom:calc(58px + env(safe-area-inset-bottom,0px))}</style>
 <link rel="icon" type="image/png" href="/icons/mana4.png">
@@ -3877,6 +3877,266 @@ body .lang{bottom:calc(58px + env(safe-area-inset-bottom,0px))}</style>
 </div>
 
 <script>
+// ===== ICONS: single source of truth is ICONZ/icons.js =====
+const P986_ICON_BASE = window.ICON_BASE || '../ICONZ/';
+const P986_ICON_FILE = (key) => (window.ICONS && window.ICONS[key]) ? P986_ICON_BASE + window.ICONS[key] : null;
+
+// player concept (cost type / label) -> token in icons.js
+const P986_ICON_KEY = {
+  life: 'life', mana: 'm', stamina: 'stamina', empower: 'empower', energy: 'e', coalesce: 'crys',
+  potency: 'potency', mastery: 'mastery', tinge: 'mana', arcane: 'moonworm', worm: 'wormridden',
+  skill: 'skill', strength: 'strength', madness: 'madness', swap: 'swap', tap: 't', untap: 'q',
+  channel: 'channel', ready: 'ready', armour: 'armour', shield: 'shield', generic: 'crys', x: 'nx',
+  exhaust: 'exhaust', duration: 'duration', dice: 'dice', innate: 'innate', authority: 'authority',
+  flag: 'flag', mad2: 'mad2', slow: 'slow', crys: 'crys', wormridden: 'wormridden', n1: 'n1', n6: 'n6', nx: 'nx'
+};
+
+// token -> alt text. The alt is what the pay-toggle machinery reads as a cost type, so it must
+// stay a real cost type (stamina, mana, ...). Tokens with no cost meaning keep their own name.
+const P986_TOKEN_ALT = {
+  stamina: 'stamina', m: 'mana', mana: 'mana', life: 'life', empower: 'empower', e: 'energy', energy: 'energy',
+  madness: 'madness', mad2: 'madness', crys: 'coalesce', skill: 'skill', strength: 'strength',
+  shield: 'shield', armour: 'armour', mastery: 'mastery', potency: 'potency', channel: 'channel',
+  slow: 'channel', exhaust: 'exhaust', t: 'exhaust', ready: 'ready', q: 'ready', duration: 'duration',
+  worm: 'worm', wormridden: 'wormridden', tinge: 'tinge', arcane: 'arcane', swap: 'swap', tap: 'tap', untap: 'untap'
+};
+
+// legacy keys still found in saved data and older text
+const P986_LEGACY_TOKENS = {
+  u: 'stamina', U: 'stamina', c: 'e', C: 'e', w: 'm', W: 'm', g: 'life', G: 'life',
+  r: 'empower', R: 'empower', B: 'mad2', b: 'madness', dur: 'duration', pote: 'potency',
+  mast: 'mastery', mshield: 'shield', hon: 'authority', o: 'channel', x: 'nx', '1': 'n1'
+};
+
+function p986ResourceIcons() {
+  const out = {};
+  const ICONS = window.ICONS || {};
+  for (const key of Object.keys(ICONS)) {
+    out['{' + key + '}'] = [P986_ICON_BASE + ICONS[key], P986_TOKEN_ALT[key] || key];
+  }
+  for (const [legacy, modern] of Object.entries(P986_LEGACY_TOKENS)) {
+    const file = P986_ICON_FILE(modern);
+    if (file) out['{' + legacy + '}'] = [file, P986_TOKEN_ALT[modern] || modern];
+  }
+  return out;
+}
+
+function p986CostIcons() {
+  const out = {};
+  for (const [concept, key] of Object.entries(P986_ICON_KEY)) {
+    const file = P986_ICON_FILE(key);
+    if (file) out[concept] = file;
+  }
+  // every token resolves to the same ICONZ file, so nothing can re-resolve to a stale path
+  const ICONS = window.ICONS || {};
+  for (const key of Object.keys(ICONS)) {
+    const alt = P986_TOKEN_ALT[key] || key;
+    if (!out[alt]) out[alt] = P986_ICON_BASE + ICONS[key];
+  }
+  return out;
+}
+
+// Only these alt values may become a Pay-toggle cost, so a decorative icon that happens to
+// follow the word Pay does not turn into a cost.
+const P986_PAY_COST_TYPES = new Set([
+  'life', 'stamina', 'empower', 'mana', 'energy', 'coalesce', 'crys', 'x', 'generic',
+  'tap', 'untap', 'channel', 'ready', 'swap', 'arrow', 'action', 'potency', 'mastery',
+  'tinge', 'arcane', 'worm', 'skill', 'strength', 'madness', 'armour', 'shield',
+  'exhaust', 'duration'
+]);
+
+// ===== KEYWORDS: English and Japanese =====
+const P986_STAT_WORDS = {
+  strength: 'Strength', skill: 'Skill', mastery: 'Mastery', potency: 'Potency',
+  endurance: 'Endurance', arcane: 'Arcane', tinge: 'Tinge',
+  fury: 'Fury', prowess: 'Prowess', wisdom: 'Wisdom', will: 'Will',
+  '筋力': 'Strength', '技量': 'Skill', '熟練': 'Mastery', '魔力': 'Potency',
+  '体力': 'Endurance', '秘術': 'Arcane', '魔彩': 'Tinge'
+};
+const P986_STAT_WORD_SRC = Object.keys(P986_STAT_WORDS)
+  .map(w => /^[a-z]+$/.test(w) ? '\\b' + w + '\\b' : w).join('|');
+const P986_EQUIP_RE = /^(?:equip\s*:|装備\s*[：:])/i;
+const P986_JA_PARTICLES = '[がをはでにの]?';
+
+function p986StatFromWord(word) {
+  return P986_STAT_WORDS[String(word).toLowerCase()] || P986_STAT_WORDS[word] || word;
+}
+
+// Pay cost buckets by token: the current keys plus the legacy ones.
+const P986_PAY_TOKEN_BUCKETS = {
+  stamina: ['{stamina}', '{u}', '{U}'],
+  energy: ['{e}', '{energy}', '{c}', '{C}'],
+  life: ['{life}', '{g}', '{G}'],
+  mana: ['{m}', '{mana}', '{w}', '{W}'],
+  empower: ['{empower}', '{r}', '{R}'],
+  madness: ['{madness}', '{mad2}', '{b}', '{B}'],
+  coin: ['{coin}', '{COIN}'],
+  focus: ['{slow}', '{channel}', '{o}']
+};
+
+// Choice segments: "Regain <icons>" / "or regain <icons>", and <icons>を回復する.
+function p986ChoiceSegments(normalized) {
+  const segs = [];
+  const en = /(\bor\s+)?((?:R|r)egain\s+)((?:<img[^>]+>)+)/gi;
+  let m;
+  while ((m = en.exec(normalized)) !== null) {
+    segs.push({
+      start: m.index, end: m.index + m[0].length, orConnector: m[1] || '',
+      keyword: (m[2] || '').trimEnd(), imgs: m[3] || '', order: 'en'
+    });
+  }
+  const ja = /((?:<img[^>]+>)+)\s*(を回復する)/g;
+  const jaSegs = [];
+  while ((m = ja.exec(normalized)) !== null) {
+    jaSegs.push({
+      start: m.index, end: m.index + m[0].length, orConnector: '',
+      keyword: m[2], imgs: m[1], order: 'ja'
+    });
+  }
+  // Japanese has no keyword as distinctive as "Regain", so only treat it as a choice
+  // when the description really offers two or more options.
+  if (jaSegs.length >= 2) segs.push(...jaSegs);
+  segs.sort((a, b) => a.start - b.start);
+  return segs;
+}
+
+// ===== CARD DATA: built from cards.json (English or Japanese by <html lang>) =====
+const P986_PLAYER_EXTRAS = {"spells":{"Sprint, Dash, Run":{"difficultyLevel":0},"Throw, Climb, Steal, Hide":{"difficultyLevel":0},"Jump, Attack, Dodge, Evade":{"difficultyLevel":0},"Enhance":{"difficultyLevel":0},"Regenerate":{"difficultyLevel":0},"Replenish":{"difficultyLevel":1},"Arclight":{"difficultyLevel":0},"Metallicize":{"difficultyLevel":4},"Veil":{"difficultyLevel":2},"Sunkiss":{"difficultyLevel":2},"Mark":{"difficultyLevel":4},"Rune of Tripwire":{"difficultyLevel":5},"Rune of Reflection":{"difficultyLevel":3},"Rune of Grace":{"difficultyLevel":3},"Rune of Sound":{"difficultyLevel":3},"Rune of Burning Bones":{"difficultyLevel":5},"Imbue Light":{"difficultyLevel":3},"Lasso":{"difficultyLevel":2},"Pillar":{"difficultyLevel":2},"Aura Flash":{"difficultyLevel":6},"Bubble":{"difficultyLevel":6},"Haste":{"difficultyLevel":10},"Radiant Palms":{"difficultyLevel":5},"Sunblade":{"difficultyLevel":9},"Sunhammer":{"difficultyLevel":9},"Mirage Barrage":{"difficultyLevel":12},"Lay On Hands":{"difficultyLevel":13},"Lightbringer":{"difficultyLevel":7},"Sphere Smash":{"difficultyLevel":14},"Dawn Spear":{"difficultyLevel":15},"Sunswipe":{"difficultyLevel":15},"Petals Of Brilliance":{"difficultyLevel":17},"Shimmering Masonry":{"difficultyLevel":16},"Light Bolt":{"difficultyLevel":13},"Light Arrow":{"difficultyLevel":15},"Sparkle":{"difficultyLevel":17},"Spiralis":{"difficultyLevel":9},"Flash":{"difficultyLevel":11},"Intercept":{"difficultyLevel":20},"Scorching Ray":{"difficultyLevel":20},"Field Crush":{"difficultyLevel":20},"Fingers Of Flame":{"difficultyLevel":20},"Eruption":{"difficultyLevel":20},"Flamelick":{"difficultyLevel":12},"Fire Shot":{"difficultyLevel":13},"Green Fever":{"difficultyLevel":12},"Wild Eyes":{"difficultyLevel":11},"Conceal":{"difficultyLevel":10},"Listen":{"difficultyLevel":6},"Yummify":{"difficultyLevel":7},"Haze":{"difficultyLevel":9},"Bloomgift":{"difficultyLevel":15},"Mend":{"difficultyLevel":7},"Rootrope":{"difficultyLevel":11},"Growth":{"difficultyLevel":13},"River":{"difficultyLevel":13},"Mountain":{"difficultyLevel":14},"Breeze":{"difficultyLevel":16},"Myceliosum":{"difficultyLevel":7},"Bestow Life":{"difficultyLevel":18},"Hookshot":{"difficultyLevel":20},"Befriend":{"difficultyLevel":20},"Summon Friend":{"difficultyLevel":20},"Embolden":{"difficultyLevel":13},"Mend Friend":{"difficultyLevel":15},"Protect":{"difficultyLevel":11},"Guardian":{"difficultyLevel":11},"Innervate":{"difficultyLevel":9},"Evoke":{"difficultyLevel":11},"Amplify":{"difficultyLevel":20},"Spellsurge":{"difficultyLevel":20},"Detect Magic":{"difficultyLevel":7},"Arcane Touch":{"difficultyLevel":5},"Arcane Blast":{"difficultyLevel":3},"Arcane Shock":{"difficultyLevel":6},"Arcane Walk":{"difficultyLevel":9},"Levitate":{"difficultyLevel":12},"Magnetohazard":{"difficultyLevel":18},"Arcfield":{"difficultyLevel":20},"Shadowshock":{"difficultyLevel":20},"Cursewax":{"difficultyLevel":20},"Uneasy Feeling":{"difficultyLevel":20},"Mind Thorn":{"difficultyLevel":20},"Siphon Seal":{"difficultyLevel":20},"Chiral Trepidations":{"difficultyLevel":20},"Nightmare Expansion":{"difficultyLevel":20},"Magick Missile":{"difficultyLevel":20},"Moonlake Handsign":{"difficultyLevel":20},"Wormbolt":{"difficultyLevel":20},"Wormiousness":{"difficultyLevel":20},"Tentacle":{"difficultyLevel":20},"Smile and Nod":{"difficultyLevel":0},"Socks":{"difficultyLevel":0},"Glove":{"difficultyLevel":0},"Make-a-Blade":{"difficultyLevel":0},"Fencing Forme":{"difficultyLevel":0},"Heatsoul":{"difficultyLevel":0},"Coldsoul":{"difficultyLevel":0},"Influence":{"difficultyLevel":0},"Coin":{"difficultyLevel":0},"Ignite":{"difficultyLevel":0},"Fingers Of Frost":{"difficultyLevel":0},"Futuresight":{"difficultyLevel":0},"Fireball":{"difficultyLevel":0},"Frostbolt":{"difficultyLevel":0},"Pour":{"difficultyLevel":0},"Scan":{"difficultyLevel":0},"Scribe":{"difficultyLevel":0},"Luck":{"difficultyLevel":0}},"extraSpells":{"MISSINGNO":{"name":"MISSINGNO NAMEFIELD","primaryType":"MISSINGNo PRIMARY TYPE","secondaryType":"Missingno Secondary Type","cost":[{"type":"life","amount":1},{"type":"stamina","amount":1},{"type":"mana","amount":1},{"type":"energy","amount":1},{"type":"empower","amount":1}],"description":"Turn invisible then shadow-step a moderate distance. If you attack or take damage, lose invisibility, become stunned, halve all resource pools.\n<em>Now you see me...</em>","image":"../icons/999.webp"}},"ex":{"Blessing of Swiftwalk":{"sacrifice":0,"active":"Passive"},"Blessing of Komorebi":{"sacrifice":1,"active":"Active"},"Blessing of Rain":{"sacrifice":1,"active":"Both"},"Blessing of Letters":{"sacrifice":1,"active":"Both"},"Blessing of Paws":{"sacrifice":0,"active":"Passive"},"Blessing of Purity":{"sacrifice":1,"active":"Passive"},"Blessing of Vita":{"sacrifice":1,"active":"Passive"},"Blessing of Sips":{"sacrifice":0,"active":"Active"},"Blessing of Solid Mind":{"sacrifice":0,"active":"Passive"},"Blessing of the Untarnished":{"sacrifice":0,"active":"Active"},"Blessing of a Nightmare Slayer":{"sacrifice":1,"active":"Passive"},"Blessing of Oseyeris":{"sacrifice":0,"active":"SPECIAL Passive"},"Blessing of Nyx":{"sacrifice":0,"active":"Passive"},"Blessing of Rememory":{"sacrifice":0,"active":"Passive"},"Blessing of Whelm":{"sacrifice":1,"active":"Passive"},"Blessing of Musicbox Memories":{"sacrifice":1,"active":"Both"},"Blessing of the Paper Tiger":{"sacrifice":1,"active":"Passive"},"Blessing of Blackrose":{"sacrifice":1,"active":"Passive"},"Blessing of Hollowpeak":{"sacrifice":0,"active":"Passive"},"Blessing of the Red Thread":{"sacrifice":0,"active":"Passive"},"Curse of the Feeble One":{"sacrifice":0,"active":"Passive"},"Curse of Oops":{"sacrifice":0,"active":"Passive"},"Curse of Despisement":{"sacrifice":0,"active":"Passive"},"Curse of Hauntedness":{"sacrifice":0,"active":"Passive"},"Curse of Nyx":{"sacrifice":0,"active":"Passive"},"Curse of Anx":{"sacrifice":0,"active":"Passive"},"Curse of Hypertension":{"sacrifice":0,"active":"Passive"},"Curse of Howling":{"sacrifice":0,"active":"Passive"},"Curse of Adahada":{"sacrifice":0,"active":"Passive"},"Curse of Addiction":{"sacrifice":0,"active":"Passive"},"Curse of Bones":{"sacrifice":0,"active":"Passive"},"Curse of Undeath":{"sacrifice":0,"active":"Passive"},"Curse of Syph":{"sacrifice":0,"active":"Passive"},"Curse of Zan":{"sacrifice":0,"active":"SPECIAL Passive"},"Curse of the Slayer":{"sacrifice":0,"active":"Both"},"Curse of Vermillion Tears":{"sacrifice":0,"active":"Passive"},"Curse of the Deadeye":{"sacrifice":0,"active":"Passive"},"Curse of Amor":{"sacrifice":0,"active":"Passive"},"Curse of Scaleskin":{"sacrifice":0,"active":"Passive"},"Curse of Entropy":{"sacrifice":0,"active":"Passive"}},"buddys":[{"name":"Celestial Tabby","id":"buddys-celestial-tabby","image":"hearts/BUDDY_card1.webp"},{"name":"Fiery Zapfiend","id":"buddys-fiery-zapfiend","image":"hearts/BUDDY_card2.webp"},{"name":"Mr. Hyde","id":"buddys-mr-hyde","image":"hearts/BUDDY_card3.webp"},{"name":"Little One","id":"buddys-little-one","image":"hearts/BUDDY_card4.webp"},{"name":"Minimorty","id":"buddys-minimorty","image":"hearts/BUDDY_card5.webp"},{"name":"Mukmuk Yakyak","id":"buddys-mukmuk-yakyak","image":"hearts/BUDDY_card6.webp"},{"name":"Silly Snook","id":"buddys-silly-snook","image":"hearts/BUDDY_card7.webp"},{"name":"Long Jaxon","id":"buddys-long-jaxon","image":"hearts/BUDDY_card8.webp"},{"name":"Alsatian","id":"buddys-alsatian","image":"hearts/BUDDY_card9.webp"},{"name":"Zigzag Jay","id":"buddys-zigzag-jay","image":"hearts/BUDDY_card10.webp"},{"name":"Leggy Dee","id":"buddys-leggy-dee","image":"hearts/BUDDY_card11.webp"},{"name":"Baby Rappy","id":"buddys-baby-rappy","image":"hearts/BUDDY_card12.webp"},{"name":"Big Rappy","id":"buddys-big-rappy","image":"hearts/BUDDY_card13.webp"},{"name":"Mini Dongodon","id":"buddys-mini-dongodon","image":"hearts/BUDDY_card14.webp"}],"npcFronts":{"Hitomi":"cards/NPC/fronts/00.webp","Tsubasa":"cards/NPC/fronts/01.webp","Tress Bien":"cards/NPC/fronts/02.webp","Dante Alimor":"cards/NPC/fronts/03.webp","Evelynn":"cards/NPC/fronts/04.webp","Flare vey Byornn":"cards/NPC/fronts/05.webp","Guy":"cards/NPC/fronts/06.webp","Hector Havel":"cards/NPC/fronts/07.webp","Jiu-lin Fan":"cards/NPC/fronts/08.webp","Shang Tian":"cards/NPC/fronts/09.webp","Marco":"cards/NPC/fronts/10.webp","Lumiere":"cards/NPC/fronts/11.webp","Anjali":"cards/NPC/fronts/12.webp","Chinara Ekine":"cards/NPC/fronts/13.webp","Ohm":"cards/NPC/fronts/14.webp","Jon Quixote":"cards/NPC/fronts/15.webp","Naya":"cards/NPC/fronts/16.webp","Million Redgate":"cards/NPC/fronts/17.webp","Captain Thiffany":"cards/NPC/fronts/18.webp","The Courier":"cards/NPC/fronts/19.webp","Kleo Petra":"cards/FOE/fronts/10.webp","Paarthi Lomedi":"cards/FOE/fronts/15.webp","Qing Xi":"cards/FOE/fronts/16.webp","Reeve S Basilisk":"cards/FOE/fronts/17.webp","Vincent Pererez":"cards/FOE/fronts/18.webp","Taeonora 9C":"cards/FOE/fronts/19.webp"}};
+const P986_CARDS_URL = document.documentElement.lang === 'ja'
+  ? '/ja/P986/cards/cards.json' : '/P986/cards/cards.json';
+const P986_CARDS_DB = (function () {
+  try {
+    const xhr = new XMLHttpRequest();
+    xhr.open('GET', P986_CARDS_URL, false);   // synchronous: the page reads the data while it parses
+    xhr.send(null);
+    if (xhr.status < 200 || xhr.status >= 300) throw new Error(P986_CARDS_URL + ' -> ' + xhr.status);
+    return JSON.parse(xhr.responseText);
+  } catch (err) {
+    // The card text used to be baked into this page. It now comes from cards.json, so a
+    // failed load has to say so instead of leaving a half-initialised page.
+    const box = document.createElement('div');
+    box.style.cssText = 'position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:#121212;color:#fff;font:16px/1.5 system-ui,sans-serif;padding:2rem;text-align:center';
+    box.textContent = 'Card database could not be loaded: ' + (err && err.message ? err.message : err);
+    (document.body || document.documentElement).appendChild(box);
+    throw err;
+  }
+})();
+
+// costText token -> spell cost type. Tokens not listed ({channel}, {nx}, {n1}) are not payable.
+const P986_COST_TOKEN_TYPES = {
+  stamina: 'stamina', m: 'mana', life: 'life', empower: 'empower',
+  e: 'energy', madness: 'madness', crys: 'coalesce'
+};
+function p986CostFromText(costText) {
+  const tokens = (costText || '').match(/\{[^}]+\}/g) || [];
+  const order = [], totals = {};
+  for (const token of tokens) {
+    const type = P986_COST_TOKEN_TYPES[token.slice(1, -1).toLowerCase()];
+    if (!type) continue;
+    if (!(type in totals)) { totals[type] = 0; order.push(type); }
+    totals[type] += 1;
+  }
+  return order.map(type => ({ type, amount: totals[type] }));
+}
+
+function p986SceneFolder(number) {
+  const n = parseInt(number, 10);
+  if (n <= 9) return 'A';
+  if (n <= 39) return 'B';
+  return 'C';
+}
+
+const P986_BUILD = (function () {
+  const cards = P986_CARDS_DB.cards || P986_CARDS_DB;
+  const extras = P986_PLAYER_EXTRAS;
+  const out = {
+    spellDB: {}, inventoryDB: { artefacts: {}, irises: {}, items: {} },
+    blessingsDB: {}, cursesDB: {}, BUDDIES: [], PLAYER_MAP_CARDS_DB: [], NPC_CARD_FRONTS: {}
+  };
+  const byGroup = {};
+  for (const card of cards) (byGroup[card.group] = byGroup[card.group] || []).push(card);
+  const key = (card) => card.nameEn || card.name;   // names stay English: saves and sync key on them
+
+  for (const card of byGroup.spells || []) {
+    const name = key(card);
+    out.spellDB[name] = {
+      name,
+      primaryType: card.type,
+      secondaryType: card.subtype,
+      cost: p986CostFromText(card.costText),
+      description: card.rules + (card.flavor ? '\n<em>' + card.flavor + '</em>' : ''),
+      image: card.image,
+      difficultyLevel: ((extras.spells || {})[name] || {}).difficultyLevel || 0
+    };
+  }
+  for (const [name, entry] of Object.entries(extras.extraSpells || {})) {
+    if (!out.spellDB[name]) out.spellDB[name] = entry;
+  }
+
+  for (const card of byGroup.items || []) {
+    const name = key(card);
+    if (out.inventoryDB.items[name]) continue;      // duplicate card names collapse
+    out.inventoryDB.items[name] = {
+      type: card.typeLine,
+      description: card.rules + (card.flavor ? '\n\n' + card.flavor : ''),
+      image: card.image
+    };
+  }
+  for (const card of byGroup.souls || []) {
+    out.inventoryDB.artefacts[key(card)] = { type: card.typeLine, description: card.rules, image: card.image };
+  }
+  for (const card of byGroup.eyes || []) {
+    out.inventoryDB.irises[key(card)] = { type: card.typeLine, description: card.rules, image: card.image };
+  }
+
+  for (const card of byGroup.ex || []) {
+    const name = key(card);
+    const extra = (extras.ex || {})[name] || {};
+    const entry = {
+      type: card.typeLine, rules: card.rules, flavor: card.flavor,
+      sacrifice: extra.sacrifice || 0, active: extra.active || 'Passive', image: card.image
+    };
+    // id-based, so it works in both languages (the Japanese file translates subtype)
+    const isCurse = /^ex-curse/.test(card.id) || card.subtype === 'Curse';
+    if (isCurse) out.cursesDB[name] = entry;
+    else out.blessingsDB[name] = entry;
+  }
+
+  // buddies are matched by card id: cards.json has two cards named Baby Rappy
+  const buddyCards = {};
+  for (const card of byGroup.buddys || []) buddyCards[card.id] = card;
+  for (const ref of extras.buddys || []) {
+    const card = buddyCards[ref.id];
+    if (!card) continue;
+    out.BUDDIES.push({
+      type: card.typeLine,
+      name: ref.name,
+      image: ref.image,
+      effect: String(card.rules || '').split('\n').join('<br>')
+    });
+  }
+
+  for (const card of byGroup.scenes || []) {
+    const panels = card.rulesPanels || [];
+    const folder = p986SceneFolder(card.number);
+    out.PLAYER_MAP_CARDS_DB.push({
+      folder,
+      webp: '/maps/' + folder + '/' + card.number + '.webp',
+      typeSubtype: card.typeLine,
+      name: key(card),
+      descLeft: panels[0] || '',
+      descMiddle: panels[1] || '',
+      descRight: panels[2] || '',
+      bumper: card.intro || '',
+      flavour: card.flavor || ''
+    });
+  }
+
+  // NPC portraits copied verbatim: player.html uses longer true names than cards.json
+  for (const [name, image] of Object.entries(extras.npcFronts || {})) out.NPC_CARD_FRONTS[name] = image;
+  return out;
+})();
+
 /* ========= MODERN TOUCH INTERACTION MANAGER ========= */
 
 // Session state — declared at top level so all code can reference safely
@@ -3900,11 +4160,7 @@ let playerUsedCardIndices = { A: [], B: [], C: [] };
 // ═══════════════════════════════════════════════════════════
 // MAP CARDS DATABASE (synced from walker)
 // ═══════════════════════════════════════════════════════════
-// Card data comes from cards.json (English) or /ja/P986/cards/cards.json (Japanese).
-// See card-data.js. Card names always stay English: saved data and Firebase sync key on them.
-const P986_CARDS = P986CardData.loadSync();
-
-const PLAYER_MAP_CARDS_DB = P986_CARDS.PLAYER_MAP_CARDS_DB;
+const PLAYER_MAP_CARDS_DB = P986_BUILD.PLAYER_MAP_CARDS_DB;
 
 // Get a random card from folder (used by player when confirming selection)
 function playerGetRandomCardFromFolder(folder) {
@@ -4410,12 +4666,12 @@ function createBarIcon(barKey, barLabel) {
   img.loading = 'lazy';
   
   const iconPaths = {
-    life: '../icons/life1.png',
-    mana: '../icons/mana1.png',
-    stamina: '../icons/stamina1.png',
-    energy: '../icons/energy1.png',
-    empower: '../icons/empower1.png',
-    coalesce: '../icons/crys.svg'
+    life: P986_ICON_FILE('life'),
+    mana: P986_ICON_FILE('m'),
+    stamina: P986_ICON_FILE('stamina'),
+    empower: P986_ICON_FILE('empower'),
+    energy: P986_ICON_FILE('e'),
+    coalesce: P986_ICON_FILE('crys')
   };
   
   img.src = iconPaths[barKey] || iconPaths.life;
@@ -4629,11 +4885,11 @@ function flashElement(el){
 
 /* ===== ATTRIBUTE ICON MAP ===== */
 const STAT_ICONS = {
-  Endurance: '../icons/heart-shield.png',
-  Skill: '../icons/skl.png',
-  Strength: '../icons/str.png',
-  Potency: '../icons/potency8.png',
-  Mastery: '../icons/mastery4.png'
+  Endurance: P986_ICON_FILE('endurance'),
+  Skill: P986_ICON_FILE('skill'),
+  Strength: P986_ICON_FILE('strength'),
+  Potency: P986_ICON_FILE('potency'),
+  Mastery: P986_ICON_FILE('mastery')
 };
 
 /* ========= Attributes (including Luck) ========= */
@@ -9943,7 +10199,7 @@ function createNpcCard(npc, index) {
   });
 
 // Official NPC card fronts mapping
-const NPC_CARD_FRONTS = P986_CARDS.NPC_CARD_FRONTS;
+const NPC_CARD_FRONTS = P986_BUILD.NPC_CARD_FRONTS;
 
   imageDiv.addEventListener('click', (e) => {
     // If NPC already has an image, zoom the card front if available, else the portrait
@@ -10326,7 +10582,7 @@ if (inventory.length === 0) {
   inventory = ['', '']; // artefact + iris
   saveState('inventory', inventory);
 }
-const inventoryDB = P986_CARDS.inventoryDB;
+const inventoryDB = P986_BUILD.inventoryDB;
 
 // ===== Item Description Parser & Dynamic Formatting =====
 
@@ -10382,79 +10638,11 @@ function getStatFromPlaceholder(placeholder) {
 // Map resource/cost placeholders → icon path + alt text
 // (used by formatStatPlaceholdersInLine so that {w} shows a mana icon,
 //  {c} an energy icon, {B} a madness icon, etc.)
-const RESOURCE_PLACEHOLDER_ICONS = {
-  '{u}': ['../icons/stamina1.png', 'stamina'],
-  '{U}': ['../icons/stamina1.png', 'stamina'],
-  '{c}': ['../icons/energy1.png', 'energy'],
-  '{C}': ['../icons/energy1.png', 'energy'],
-  '{w}': ['../icons/mana1.png', 'mana'],
-  '{W}': ['../icons/mana1.png', 'mana'],
-  '{g}': ['../icons/life1.png', 'life'],
-  '{G}': ['../icons/life1.png', 'life'],
-  '{r}': ['../icons/empower1.png', 'empower'],
-  '{R}': ['../icons/empower1.png', 'empower'],
-  '{B}': ['../icons/madness.png', 'madness'],
-  '{slow}': ['../icons/slow4.png', 'channel'],
-  '{SLOW}': ['../icons/slow4.png', 'channel'],
-  '{COIN}': ['../icons/crys.svg', 'generic'],
-  '{coin}': ['../icons/crys.svg', 'generic'],
-  '{t}': ['../icons/tap2.png', 'exhaust'],
-  '{q}': ['../icons/untap2.png', 'ready'],
-  '{crys}': ['../icons/crys.svg', 'coalesce'],
-  '{dur}': ['../icons/duration.png', 'duration'],
-  '{pote}': ['../icons/potency7.png', 'potency'],
-  '{potency}': ['../icons/potency7.png', 'potency'],
-  '{POTENCY}': ['../icons/potency7.png', 'potency'],
-  '{mast}': ['../icons/mastery4.png', 'mastery'],
-  '{mastery}': ['../icons/mastery4.png', 'mastery'],
-  '{MASTERY}': ['../icons/mastery4.png', 'mastery'],
-  '{tnc}': ['../icons/mana4.png', 'tinge'],
-  '{TNC}': ['../icons/mana4.png', 'tinge'],
-  '{arc}': ['../icons/moonworm.png', 'arcane'],
-  '{ARC}': ['../icons/moonworm.png', 'arcane'],
-  '{armour}': ['../icons/armour.svg', 'armour'],
-  '{ARMOUR}': ['../icons/armour.svg', 'armour'],
-  '{mshield}': ['../icons/mshield.svg', 'shield'],
-  '{MSHIELD}': ['../icons/mshield.svg', 'shield'],
-  '{worm}': ['../icons/worm1.png', 'worm'],
-  '{WORM}': ['../icons/worm1.png', 'worm'],
-  '{swap}': ['../icons/swap.svg', 'swap'],
-  '{SWAP}': ['../icons/swap.svg', 'swap'],
-  '{tap}': ['../icons/tap2.png', 'tap'],
-  '{TAP}': ['../icons/tap2.png', 'tap'],
-  '{untap}': ['../icons/untap2.png', 'untap'],
-  '{UNTAP}': ['../icons/untap2.png', 'untap'],
-  '{ready}': ['../icons/slow1.png', 'ready'],
-  '{READY}': ['../icons/slow1.png', 'ready']
-};
+const RESOURCE_PLACEHOLDER_ICONS = p986ResourceIcons();
 // Look up a resource icon for a placeholder token. Returns [path, alt] or null.
 // Case-insensitive: matches the placeholder's lower-case form against the lower-cased
 // keys in RESOURCE_PLACEHOLDER_ICONS so callers don't have to know whether the
 // source data used {R} or {r}, {C} or {c}, etc.
-// New icon keys used by cards.json (see ICONZ/icons.js). Added for the card-DB refactor.
-Object.assign(RESOURCE_PLACEHOLDER_ICONS, {
-  '{stamina}': ['../ICONZ/stamina1.png', 'stamina'],
-  '{m}': ['../ICONZ/mana1.png', 'mana'],
-  '{life}': ['../ICONZ/life1.png', 'life'],
-  '{empower}': ['../ICONZ/empower1.png', 'empower'],
-  '{e}': ['../ICONZ/energy1.png', 'energy'],
-  '{energy}': ['../ICONZ/energy1.png', 'energy'],
-  '{madness}': ['../ICONZ/madness.png', 'madness'],
-  '{mad2}': ['../ICONZ/B-inline2.svg', 'madness'],
-  '{skill}': ['../ICONZ/skl.png', 'skill'],
-  '{strength}': ['../ICONZ/str.png', 'strength'],
-  '{shield}': ['../ICONZ/mshield.svg', 'shield'],
-  '{innate}': ['../ICONZ/innate5.svg', 'innate'],
-  '{exhaust}': ['../ICONZ/exhaust.png', 'exhaust'],
-  '{dice}': ['../ICONZ/D20.png', 'dice'],
-  '{n6}': ['../ICONZ/6.png', '6'],
-  '{wormridden}': ['../ICONZ/worm1.png', 'wormridden'],
-  '{duration}': ['../ICONZ/duration.svg', 'duration'],
-  '{channel}': ['../ICONZ/slow4.png', 'channel'],
-  '{authority}': ['../ICONZ/authority1.svg', 'authority'],
-  '{n1}': ['../ICONZ/1.png', '1'],
-  '{nx}': ['../ICONZ/v-X.png', 'X']
-});
 function getResourceIcon(placeholder) {
   if (!placeholder) return null;
   if (RESOURCE_PLACEHOLDER_ICONS[placeholder]) return RESOURCE_PLACEHOLDER_ICONS[placeholder];
@@ -10516,14 +10704,17 @@ function formatStatPlaceholdersInLine(line, cssClass) {
 // Parse a single-stat requirement (e.g. "Strength 2", "Skill {skl} 3", "Equip: Requires mastery 4 or higher")
 // Returns { stat, value, met, type: 'requirement' } or null
 function parseSingleRequirement(expandedLine) {
-  // Optional "Equip:" or "Equip" prefix, optional "Requires" word,
-  // then a stat name, optional {placeholder} (already expanded by caller), then the digit.
-  const reqMatch = expandedLine.match(
-    /(?:Equip:?\s*)?(?:Requires\s+)?(Strength|Skill|Arcane|Tinge|Endurance|Mastery|Fury|Prowess|Wisdom|Will)\s*(?:\{[a-z]+\}\s*)?(\d+)/i
+  // Optional "Equip:" / 装備： prefix, optional "Requires", then a stat word (English or
+  // Japanese), an optional {token}, optional Japanese particles, then the number.
+  const re = new RegExp(
+    '(?:Equip:?\\s*|装備\\s*[：:]\\s*)?(?:Requires\\s+)?(' + P986_STAT_WORD_SRC + ')\\s*(?:\\{[a-z0-9]+\\}\\s*)?' +
+    P986_JA_PARTICLES + '\\s*(\\d+)',
+    'i'
   );
+  const reqMatch = expandedLine.match(re);
   if (reqMatch) {
-    const stat = reqMatch[1];
-    const value = parseInt(reqMatch[2]);
+    const stat = p986StatFromWord(reqMatch[1]);
+    const value = parseInt(reqMatch[2], 10);
     return {
       type: 'requirement',
       stat: stat,
@@ -10542,20 +10733,42 @@ function parseSingleRequirement(expandedLine) {
 //   - "Strength 5" / "Tinge 11:" / "Arcane 6:" (scaling lines after Equip)
 //   - "Strength & Skill 3 or higher" (multi-stat, value shared across both stats)
 function parseRequirement(line) {
-  // First expand any {str}/{skl}/{mst} etc. placeholders to their stat names
   const expandedLine = expandStatPlaceholders(line);
 
-  // Multi-stat requirement: detect " & " in the line
+  // Japanese multi-stat: 筋力{strength}と技量{skill}4
+  const jaMulti = expandedLine.match(new RegExp(
+    '(' + P986_STAT_WORD_SRC + ')\\s*(?:\\{[a-z0-9]+\\}\\s*)?[と・、]\\s*(' +
+    P986_STAT_WORD_SRC + ')\\s*(?:\\{[a-z0-9]+\\}\\s*)?' + P986_JA_PARTICLES + '\\s*(\\d+)',
+    'i'
+  ));
+  if (jaMulti) {
+    const first = p986StatFromWord(jaMulti[1]);
+    const second = p986StatFromWord(jaMulti[2]);
+    const value = parseInt(jaMulti[3], 10);
+    const firstMet = getPlayerStat(first) >= value;
+    const secondMet = getPlayerStat(second) >= value;
+    return {
+      type: 'multi-requirement',
+      requirements: [
+        { stat: first, value: value, met: firstMet },
+        { stat: second, value: value, met: secondMet }
+      ],
+      stat: first + ' & ' + second,
+      value: value,
+      required: true,
+      met: firstMet && secondMet
+    };
+  }
+
+  // English multi-stat: "Strength {strength} & Skill {skill} 4"
   if (/\s+&\s+/.test(expandedLine)) {
     const parts = expandedLine.split(/\s+&\s+/);
     if (parts.length === 2) {
-      // Try to parse the second part (it should have the number)
       const secondReq = parseSingleRequirement(parts[1]);
       if (secondReq) {
-        // Extract the first stat from parts[0]
-        const firstStatMatch = parts[0].match(/(Strength|Skill|Arcane|Tinge|Endurance|Mastery|Fury|Prowess|Wisdom|Will)/i);
+        const firstStatMatch = parts[0].match(new RegExp('(' + P986_STAT_WORD_SRC + ')', 'i'));
         if (firstStatMatch) {
-          const firstStat = firstStatMatch[1];
+          const firstStat = p986StatFromWord(firstStatMatch[1]);
           const firstMet = getPlayerStat(firstStat) >= secondReq.value;
           return {
             type: 'multi-requirement',
@@ -10563,7 +10776,7 @@ function parseRequirement(line) {
               { stat: firstStat, value: secondReq.value, met: firstMet },
               { stat: secondReq.stat, value: secondReq.value, met: secondReq.met }
             ],
-            stat: firstStat + ' & ' + secondReq.stat, // For cost badge / display
+            stat: firstStat + ' & ' + secondReq.stat,
             value: secondReq.value,
             required: true,
             met: firstMet && secondReq.met
@@ -10573,7 +10786,6 @@ function parseRequirement(line) {
     }
   }
 
-  // Single-stat requirement (the common case)
   return parseSingleRequirement(expandedLine);
 }
 
@@ -10582,35 +10794,36 @@ function parseRequirement(line) {
 // Returns { type: 'pay', cost: {stamina, energy, life, mana, empower, madness, coin, focus}, totalCost, raw }
 // or null if the line is not a Pay line.
 function parsePayLine(line) {
-  // Match "Pay X:" where X is the cost phrase (everything between "Pay " and the next ":")
-  const payMatch = line.match(/^Pay\s+(.+?):/);
-  if (!payMatch) return null;
+  // English: "Pay <cost>:"   Japanese: "<cost>を支払う："
+  let costStr = null;
+  const enMatch = line.match(/^Pay\s+(.+?):/);
+  if (enMatch) costStr = enMatch[1].trim();
+  else {
+    const jaMatch = line.match(/^(.+?)を支払う\s*[：:]?/);
+    if (jaMatch) costStr = jaMatch[1].trim();
+  }
+  if (costStr === null) return null;
 
-  const costStr = payMatch[1].trim();
   const cost = {
     stamina: 0, energy: 0, life: 0, mana: 0, empower: 0, madness: 0, coin: 0, focus: 0
   };
 
-  // 1) Count placeholder occurrences (e.g. {u}, {c}, {g}, {w}, {r}, {B}, {slow}, {COIN})
-  //    Use a single case-insensitive regex that matches every supported placeholder.
-  //    CSV data sometimes uses {R} (empower) or {W} (mana) uppercase; spell data may use {U}/{W}.
-  const costStrLower = costStr.toLowerCase();
-  const placeholderMatches = (re) => (costStrLower.match(re) || []).length;
-  cost.stamina += placeholderMatches(/\{u\}/g);
-  cost.energy  += placeholderMatches(/\{c\}/g);
-  cost.life    += placeholderMatches(/\{g\}/g);
-  cost.mana    += placeholderMatches(/\{w\}/g);
-  cost.empower += placeholderMatches(/\{r\}/g);
-  cost.madness += (costStr.match(/\{B\}/g) || []).length;        // {B} case-sensitive (madness is always capital)
-  cost.coin    += placeholderMatches(/\{coin\}/g);
-  cost.focus   += placeholderMatches(/\{slow\}/g);
+  // 1) Count icon tokens (current keys and legacy keys), case-insensitively.
+  const lower = costStr.toLowerCase();
+  for (const [bucket, tokens] of Object.entries(P986_PAY_TOKEN_BUCKETS)) {
+    for (const token of tokens) {
+      const t = token.toLowerCase();
+      const count = lower.split(t).length - 1;
+      if (count > 0) cost[bucket] += count;
+    }
+  }
 
-  // 2) Parse plain-language costs ("one stamina", "2 energy", "6 of any resource", "three mana")
+  // 2) English plain-language costs ("one stamina", "2 energy", "6 of any resource")
   const wordToNum = {
     one: 1, two: 2, three: 3, four: 4, five: 5,
     six: 6, seven: 7, eight: 8, nine: 9, ten: 10
   };
-  const costRegex = /(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s+(stamina|energy|life|mana|empower|madness|of\s+any(?:\s+resource)?|of\s+any\s+resource)/gi;
+  const costRegex = /(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s+(stamina|energy|life|mana|empower|madness|of\s+any(?:\s+resource)?)/gi;
   let m;
   while ((m = costRegex.exec(costStr)) !== null) {
     const raw = m[1].toLowerCase();
@@ -10622,10 +10835,20 @@ function parsePayLine(line) {
     else if (resource === 'mana')     cost.mana    += n;
     else if (resource === 'empower')  cost.empower += n;
     else if (resource === 'madness')  cost.madness += n;
-    else if (resource === 'of any' || resource === 'of any resource') {
-      // "Pay 6 of any resource" — treat each unit as a coin (most permissive bucket)
-      cost.coin += n;
-    }
+    else if (resource === 'of any' || resource === 'of any resource') cost.coin += n;
+  }
+
+  // 3) Japanese plain-language costs ("スタミナ 2", "2 マナ")
+  const jaRegex = /(\d+)\s*(スタミナ|エネルギー|ライフ|マナ|エンパワー)/g;
+  let j;
+  while ((j = jaRegex.exec(costStr)) !== null) {
+    const n = parseInt(j[1], 10);
+    const word = j[2];
+    if (word === 'スタミナ') cost.stamina += n;
+    else if (word === 'エネルギー') cost.energy += n;
+    else if (word === 'ライフ') cost.life += n;
+    else if (word === 'マナ') cost.mana += n;
+    else if (word === 'エンパワー') cost.empower += n;
   }
 
   const totalCost = cost.stamina + cost.energy + cost.life + cost.mana +
@@ -10651,7 +10874,7 @@ function renderFormattedDescription(description, index) {
     const lowerTrimmed = trimmedLine.toLowerCase();
 
     // Check for Equip: requirement (case-insensitive)
-    if (lowerTrimmed.startsWith('equip:')) {
+    if (P986_EQUIP_RE.test(trimmedLine)) {
       const req = parseRequirement(trimmedLine);
       if (req) {
         equipMet = req.met;
@@ -11439,48 +11662,24 @@ const spellList = document.getElementById('spellList');
 const addSpellBtn = document.getElementById('addSpellBtn');
 
 // Icon mapping for costs (relative to player2026.html location)
-const COST_ICONS = {
-  life: '../icons/life1.png',
-  stamina: '../icons/stamina1.png',
-  empower: '../icons/empower1.png',
-  mana: '../icons/mana1.png',
-  energy: '../icons/energy1.png',
-  coalesce: '../icons/crys.svg',
-  potency: '../icons/potency7.png',
-  mastery: '../icons/mastery4.png',
-  tinge: '../icons/mana4.png',
-  arcane: '../icons/moonworm.png',
-  worm: '../icons/worm1.png',
-  skill: '../icons/skl.png',
-  strength: '../icons/str.png',
-  madness: '../icons/madness.png',
-  swap: '../icons/swap.svg',
-  tap: '../icons/tap2.png',
-  untap: '../icons/untap2.png',
-  channel: '../icons/slow4.png',
-  ready: '../icons/slow1.png',
-  armour: '../icons/armour.svg',
-  shield: '../icons/mshield.svg',
-  generic: '../icons/crys.svg', // Generic cost - player chooses
-  x: '../icons/crys.svg' // X cost - player inputs amount
-};
+const COST_ICONS = p986CostIcons();
 
 // Spell Database - cards 380-531 regular, 532-549 special (artefact-locked)
 // Structure: { id, name, subtitle, primaryType, secondaryType, cost, description, style }
 // Cost format: array of {type, amount} where type matches COST_ICONS keys
 // Special types: "generic" = player chooses resource, "x" = player inputs amount
 // Total spells: 109 (synced to ALPHA cards.json)
-const spellDB = P986_CARDS.spellDB;
+const spellDB = P986_BUILD.spellDB;
 
 // ==========================
 // BLESSINGS DATABASE
 // ==========================
-const blessingsDB = P986_CARDS.blessingsDB;
+const blessingsDB = P986_BUILD.blessingsDB;
 
 // ==========================
 // CURSES DATABASE
 // ==========================
-const cursesDB = P986_CARDS.cursesDB;
+const cursesDB = P986_BUILD.cursesDB;
 
 // Artefact to Legendary Spell mapping (532-549 range)
 // Artefact to Legendary Spell(s) mapping - some artefacts grant multiple legendary spells
@@ -11990,19 +12189,24 @@ function expandResourcePlaceholdersToIcons(text) {
 function parsePayToggleEntries(description) {
   if (!description) return [];
   const normalized = expandResourcePlaceholdersToIcons(description);
-  // Match "Pay" followed immediately by an <img> tag (with optional whitespace between)
-  const regex = /Pay\s*(<img[^>]+src=['"]([^'"]+)['"][^>]*alt=['"]([^'"]+)['"][^>]*\/?>)/gi;
   const entries = [];
-  let match;
   let idx = 0;
-  while ((match = regex.exec(normalized)) !== null) {
-    entries.push({
-      rawImg: match[1],   // the full <img ...> tag
-      iconSrc: match[2],  // src value
-      iconAlt: match[3],  // alt value (used as cost type)
-      toggleIndex: idx++
-    });
+
+  // English: Pay <img>
+  const enRegex = /Pay\s*(<img[^>]+src=['"]([^'"]+)['"][^>]*alt=['"]([^'"]+)['"][^>]*\/?>)/gi;
+  let match;
+  while ((match = enRegex.exec(normalized)) !== null) {
+    if (!P986_PAY_COST_TYPES.has(String(match[3] || '').toLowerCase())) continue;
+    entries.push({ rawImg: match[1], iconSrc: match[2], iconAlt: match[3], toggleIndex: idx++ });
   }
+
+  // Japanese: <img>(と<img>)*を支払う
+  const jaRegex = /((?:<img[^>]+src=['"]([^'"]+)['"][^>]*alt=['"]([^'"]+)['"][^>]*\/?>)(?:\s*[と、・]\s*<img[^>]+>)*)\s*を支払う/g;
+  while ((match = jaRegex.exec(normalized)) !== null) {
+    if (!P986_PAY_COST_TYPES.has(String(match[3] || '').toLowerCase())) continue;
+    entries.push({ rawImg: match[1], iconSrc: match[2], iconAlt: match[3], toggleIndex: idx++ });
+  }
+
   return entries;
 }
 
@@ -12061,68 +12265,29 @@ function setSpellChoice(spellName, resourceType) {
  */
 function renderChoiceToggles(html, spellName) {
   if (!html) return html;
-
-  // Match the choice-toggle segments in a spell description. Each segment is
-  // shaped as "Regain <imgs>" or "or regain <imgs>". The "Regain"/"regain"
-  // keyword is REQUIRED (not optional) so the regex doesn't accidentally
-  // match an unrelated <imgs> that happens to be preceded by a word that
-  // contains the letters "or" (e.g. "Remove <img...>" — the substring "or"
-  // would otherwise falsely match). Captures:
-  //   1 = "or " connector (optional)
-  //   2 = the "Regain" / "regain" keyword + trailing whitespace
-  //   3 = the trailing <img> run
-  // Splitting "or" from the keyword lets us keep "or" as plain text (it
-  // shouldn't get the active-styling) while the keyword + imgs together
-  // form the clickable toggle span.
-  const regex = /(\bor\s+)?((?:R|r)egain\s+)((?:<img[^>]+>)+)/gi;
-  const matches = [];
-  let m;
-  while ((m = regex.exec(html)) !== null) {
-    matches.push({
-      full:        m[0],
-      start:       m.index,
-      end:         m.index + m[0].length,
-      orConnector: m[1] || '',
-      keyword:     (m[2] || '').trimEnd(),  // "Regain" or "regain" (no trailing ws)
-      imgs:        m[3] || ''
-    });
-  }
+  const matches = p986ChoiceSegments(html);
   if (matches.length === 0) return html;
 
-  // Determine which segment is active. Default: first one.
   const chosenResource = getSpellChoice(spellName);
   let activeIdx = 0;
   if (chosenResource) {
-    // Match either single- or double-quoted alt attributes.
-    const altNeedle = new RegExp(`alt=["']${chosenResource.toLowerCase()}["']`);
+    const altNeedle = new RegExp('alt=["' + "'" + ']' + chosenResource.toLowerCase() + '["' + "'" + ']');
     const found = matches.findIndex(seg => altNeedle.test(seg.imgs));
     if (found >= 0) activeIdx = found;
   }
 
-  // Build the new HTML by stitching segments in reverse so indices stay valid.
   let out = html;
   for (let i = matches.length - 1; i >= 0; i--) {
     const seg = matches[i];
-    const isActive = i === activeIdx;
-    const stateClass = isActive ? 'choice-active' : 'choice-inactive';
-    // Pull resource type from the first <img> alt= attribute.
+    const stateClass = i === activeIdx ? 'choice-active' : 'choice-inactive';
     const altMatch = seg.imgs.match(/alt=['"]([^'"]+)['"]/i);
     const resourceType = altMatch ? altMatch[1].toLowerCase() : 'unknown';
-    // The "or " connector stays outside the span (it's not part of the
-    // toggle itself). The "Regain"/"regain" keyword and the imgs both go
-    // inside the span so the keyword + icons together form one clickable
-    // toggle, and the keyword's color/brightness follows the active state
-    // via .choice-active / .choice-inactive. If a description uses bare
-    // "or <imgs>" (no keyword), the keyword slot is just empty.
-    const keyword = seg.keyword || '';
-    const replacement =
-      `${seg.orConnector}` +
-      `<span class="choice-toggle ${stateClass}" ` +
-        `data-spell="${encodeURIComponent(spellName)}" ` +
-        `data-segment-index="${i}" ` +
-        `data-resource="${resourceType}">` +
-        `${keyword}${seg.imgs.trim()}` +
-      `</span>`;
+    const inner = seg.order === 'ja'
+      ? seg.imgs.trim() + seg.keyword
+      : seg.keyword + seg.imgs.trim();
+    const replacement = seg.orConnector +
+      '<span class="choice-toggle ' + stateClass + '" data-spell="' + encodeURIComponent(spellName) +
+      '" data-segment-index="' + i + '" data-resource="' + resourceType + '">' + inner + '</span>';
     out = out.slice(0, seg.start) + replacement + out.slice(seg.end);
   }
   return out;
@@ -12159,41 +12324,29 @@ function handleChoiceToggleClick(e) {
  * +1 (clamped to that bar's max). The bars are refreshed afterwards.
  */
 function applyChoiceEffect(spell) {
-  if (!spell?.name) {
+  if (!spell || !spell.name) {
     console.debug('[applyChoiceEffect] no spell name, skipping');
     return;
   }
   const canonical = findSpellByName(spell.name);
-  const description = canonical?.description ?? spell.description ?? '';
+  const description = (canonical && canonical.description) || spell.description || '';
   const normalized = expandResourcePlaceholdersToIcons(description);
-
-  // Re-derive the segments using the same regex as the renderer.
-  const regex = /(\bor\s+)?((?:R|r)egain\s+)((?:<img[^>]+>)+)/gi;
-  const segments = [];
-  let m;
-  while ((m = regex.exec(normalized)) !== null) {
-    segments.push({ orConnector: m[1] || '', keyword: (m[2] || '').trimEnd(), imgs: m[3] || '' });
-  }
+  const segments = p986ChoiceSegments(normalized);
   if (segments.length === 0) {
-    console.debug(`[applyChoiceEffect] no "Regain" segments found in "${spell.name}" description; nothing to do`);
+    console.debug('[applyChoiceEffect] no choice segments in "' + spell.name + '"; nothing to do');
     return;
   }
 
-  // Pick the active segment: chosen resource if any, else first.
   const chosen = getSpellChoice(spell.name);
   let active = segments[0];
   if (chosen) {
-    // Match either single- or double-quoted alt attributes.
-    const altNeedle = new RegExp(`alt=["']${chosen.toLowerCase()}["']`);
+    const altNeedle = new RegExp('alt=["' + "'" + ']' + chosen.toLowerCase() + '["' + "'" + ']');
     const found = segments.find(s => altNeedle.test(s.imgs));
     if (found) active = found;
   }
-  // Read the resource type off the active segment for the log line.
   const activeAlt = active.imgs.match(/alt=['"]([^'"]+)['"]/i);
   const activeResource = activeAlt ? activeAlt[1].toLowerCase() : '?';
 
-  // Count <img> tags in the active segment and apply +1 per icon to the
-  // corresponding resource pool.
   const imgRegex = /<img[^>]+alt=['"]([^'"]+)['"]/gi;
   let imgMatch;
   const resourceMap = {
@@ -12206,13 +12359,12 @@ function applyChoiceEffect(spell) {
     const stateKey = resourceMap[alt];
     if (!stateKey) continue;
     const cur = Number(loadState(stateKey, 0)) || 0;
-    // Use the same max as the bar config to avoid over-fill.
     const cfg = (typeof barsConfig !== 'undefined' && barsConfig.find(b => b.key === stateKey)) || null;
     const max = cfg ? cfg.max : (cur + 1);
     saveState(stateKey, Math.min(cur + 1, max));
     applied++;
   }
-  console.debug(`[applyChoiceEffect] ${spell.name}: +${applied} to ${activeResource} (chosen=${chosen || 'default'})`);
+  console.debug('[applyChoiceEffect] ' + spell.name + ': +' + applied + ' to ' + activeResource + ' (chosen=' + (chosen || 'default') + ')');
   if (typeof updateAllBars === 'function') updateAllBars();
   if (typeof updateBottomStats === 'function') updateBottomStats();
 }
@@ -12224,29 +12376,40 @@ function applyChoiceEffect(spell) {
  */
 function renderDescriptionWithPayToggles(description, spellName) {
   if (!description) return description;
-
-  // Expand {R}/{c}/{w}/etc. resource placeholders to <img> tags so the regex
-  // below sees the same canonical form regardless of which style the spell
-  // data uses. The icons also show up in the rendered description.
   const normalized = expandResourcePlaceholdersToIcons(description);
-
-  // We process the string replacement in a single pass using a replacer function
   let toggleIndex = 0;
-  const withPayToggles = normalized.replace(
+
+  // English: wrap "Pay <img>"
+  let out = normalized.replace(
     /Pay(\s*)(<img[^>]+src=['"]([^'"]+)['"][^>]*alt=['"]([^'"]+)['"][^>]*\/?>)/gi,
     (fullMatch, whitespace, imgTag, iconSrc, iconAlt) => {
+      if (!P986_PAY_COST_TYPES.has(String(iconAlt).toLowerCase())) return fullMatch;
       const key = getPayToggleKey(spellName, toggleIndex);
-      const isOn = !!payToggles[key];
-      const stateClass = isOn ? 'pay-on' : 'pay-off';
-      const html = `<span class="pay-toggle ${stateClass}" data-spell="${encodeURIComponent(spellName)}" data-toggle-index="${toggleIndex}" data-icon-src="${iconSrc}" data-icon-alt="${iconAlt.toLowerCase()}">Pay${whitespace}${imgTag}</span>`;
+      const stateClass = payToggles[key] ? 'pay-on' : 'pay-off';
+      const html = '<span class="pay-toggle ' + stateClass + '" data-spell="' + encodeURIComponent(spellName) +
+        '" data-toggle-index="' + toggleIndex + '" data-icon-src="' + iconSrc +
+        '" data-icon-alt="' + iconAlt.toLowerCase() + '">Pay' + whitespace + imgTag + '</span>';
       toggleIndex++;
       return html;
     }
   );
 
-  // Layer choice toggles on top: wrap "Regain <icons>" segments in
-  // .choice-toggle spans so the player can pick which resource to recover.
-  return renderChoiceToggles(withPayToggles, spellName);
+  // Japanese: wrap "<img>(と<img>)*を支払う"
+  out = out.replace(
+    /((?:<img[^>]+src=['"]([^'"]+)['"][^>]*alt=['"]([^'"]+)['"][^>]*\/?>)(?:\s*[と、・]\s*<img[^>]+>)*)(\s*を支払う)/g,
+    (fullMatch, imgRun, iconSrc, iconAlt, tail) => {
+      if (!P986_PAY_COST_TYPES.has(String(iconAlt).toLowerCase())) return fullMatch;
+      const key = getPayToggleKey(spellName, toggleIndex);
+      const stateClass = payToggles[key] ? 'pay-on' : 'pay-off';
+      const html = '<span class="pay-toggle ' + stateClass + '" data-spell="' + encodeURIComponent(spellName) +
+        '" data-toggle-index="' + toggleIndex + '" data-icon-src="' + iconSrc +
+        '" data-icon-alt="' + iconAlt.toLowerCase() + '">' + imgRun + tail + '</span>';
+      toggleIndex++;
+      return html;
+    }
+  );
+
+  return renderChoiceToggles(out, spellName);
 }
 
 /**
@@ -14315,7 +14478,7 @@ function pushPlayerMetaToFirebase() {
 // ==========================
 // BUDDY / BEASTFRIEND SYSTEM
 // ==========================
-const BUDDIES = P986_CARDS.BUDDIES;
+const BUDDIES = P986_BUILD.BUDDIES;
 
 let buddy = loadState('buddy', null);
 
