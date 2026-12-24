@@ -1,0 +1,625 @@
+{
+ "_comment": "player.html-only card fields that do not exist in cards.json. Generated from player.html. npcFronts is copied verbatim because player.html uses longer NPC names than cards.json.",
+ "spells": {
+  "Sprint, Dash, Run": {
+   "difficultyLevel": 0
+  },
+  "Throw, Climb, Steal, Hide": {
+   "difficultyLevel": 0
+  },
+  "Jump, Attack, Dodge, Evade": {
+   "difficultyLevel": 0
+  },
+  "Enhance": {
+   "difficultyLevel": 0
+  },
+  "Regenerate": {
+   "difficultyLevel": 0
+  },
+  "Replenish": {
+   "difficultyLevel": 1
+  },
+  "Arclight": {
+   "difficultyLevel": 0
+  },
+  "Metallicize": {
+   "difficultyLevel": 4
+  },
+  "Veil": {
+   "difficultyLevel": 2
+  },
+  "Sunkiss": {
+   "difficultyLevel": 2
+  },
+  "Mark": {
+   "difficultyLevel": 4
+  },
+  "Rune of Tripwire": {
+   "difficultyLevel": 5
+  },
+  "Rune of Reflection": {
+   "difficultyLevel": 3
+  },
+  "Rune of Grace": {
+   "difficultyLevel": 3
+  },
+  "Rune of Sound": {
+   "difficultyLevel": 3
+  },
+  "Rune of Burning Bones": {
+   "difficultyLevel": 5
+  },
+  "Imbue Light": {
+   "difficultyLevel": 3
+  },
+  "Lasso": {
+   "difficultyLevel": 2
+  },
+  "Pillar": {
+   "difficultyLevel": 2
+  },
+  "Aura Flash": {
+   "difficultyLevel": 6
+  },
+  "Bubble": {
+   "difficultyLevel": 6
+  },
+  "Haste": {
+   "difficultyLevel": 10
+  },
+  "Radiant Palms": {
+   "difficultyLevel": 5
+  },
+  "Sunblade": {
+   "difficultyLevel": 9
+  },
+  "Sunhammer": {
+   "difficultyLevel": 9
+  },
+  "Mirage Barrage": {
+   "difficultyLevel": 12
+  },
+  "Lay On Hands": {
+   "difficultyLevel": 13
+  },
+  "Lightbringer": {
+   "difficultyLevel": 7
+  },
+  "Sphere Smash": {
+   "difficultyLevel": 14
+  },
+  "Dawn Spear": {
+   "difficultyLevel": 15
+  },
+  "Sunswipe": {
+   "difficultyLevel": 15
+  },
+  "Petals Of Brilliance": {
+   "difficultyLevel": 17
+  },
+  "Shimmering Masonry": {
+   "difficultyLevel": 16
+  },
+  "Light Bolt": {
+   "difficultyLevel": 13
+  },
+  "Light Arrow": {
+   "difficultyLevel": 15
+  },
+  "Sparkle": {
+   "difficultyLevel": 17
+  },
+  "Spiralis": {
+   "difficultyLevel": 9
+  },
+  "Flash": {
+   "difficultyLevel": 11
+  },
+  "Intercept": {
+   "difficultyLevel": 20
+  },
+  "Scorching Ray": {
+   "difficultyLevel": 20
+  },
+  "Field Crush": {
+   "difficultyLevel": 20
+  },
+  "Fingers Of Flame": {
+   "difficultyLevel": 20
+  },
+  "Eruption": {
+   "difficultyLevel": 20
+  },
+  "Flamelick": {
+   "difficultyLevel": 12
+  },
+  "Fire Shot": {
+   "difficultyLevel": 13
+  },
+  "Green Fever": {
+   "difficultyLevel": 12
+  },
+  "Wild Eyes": {
+   "difficultyLevel": 11
+  },
+  "Conceal": {
+   "difficultyLevel": 10
+  },
+  "Listen": {
+   "difficultyLevel": 6
+  },
+  "Yummify": {
+   "difficultyLevel": 7
+  },
+  "Haze": {
+   "difficultyLevel": 9
+  },
+  "Bloomgift": {
+   "difficultyLevel": 15
+  },
+  "Mend": {
+   "difficultyLevel": 7
+  },
+  "Rootrope": {
+   "difficultyLevel": 11
+  },
+  "Growth": {
+   "difficultyLevel": 13
+  },
+  "River": {
+   "difficultyLevel": 13
+  },
+  "Mountain": {
+   "difficultyLevel": 14
+  },
+  "Breeze": {
+   "difficultyLevel": 16
+  },
+  "Myceliosum": {
+   "difficultyLevel": 7
+  },
+  "Bestow Life": {
+   "difficultyLevel": 18
+  },
+  "Hookshot": {
+   "difficultyLevel": 20
+  },
+  "Befriend": {
+   "difficultyLevel": 20
+  },
+  "Summon Friend": {
+   "difficultyLevel": 20
+  },
+  "Embolden": {
+   "difficultyLevel": 13
+  },
+  "Mend Friend": {
+   "difficultyLevel": 15
+  },
+  "Protect": {
+   "difficultyLevel": 11
+  },
+  "Guardian": {
+   "difficultyLevel": 11
+  },
+  "Innervate": {
+   "difficultyLevel": 9
+  },
+  "Evoke": {
+   "difficultyLevel": 11
+  },
+  "Amplify": {
+   "difficultyLevel": 20
+  },
+  "Spellsurge": {
+   "difficultyLevel": 20
+  },
+  "Detect Magic": {
+   "difficultyLevel": 7
+  },
+  "Arcane Touch": {
+   "difficultyLevel": 5
+  },
+  "Arcane Blast": {
+   "difficultyLevel": 3
+  },
+  "Arcane Shock": {
+   "difficultyLevel": 6
+  },
+  "Arcane Walk": {
+   "difficultyLevel": 9
+  },
+  "Levitate": {
+   "difficultyLevel": 12
+  },
+  "Magnetohazard": {
+   "difficultyLevel": 18
+  },
+  "Arcfield": {
+   "difficultyLevel": 20
+  },
+  "Shadowshock": {
+   "difficultyLevel": 20
+  },
+  "Cursewax": {
+   "difficultyLevel": 20
+  },
+  "Uneasy Feeling": {
+   "difficultyLevel": 20
+  },
+  "Mind Thorn": {
+   "difficultyLevel": 20
+  },
+  "Siphon Seal": {
+   "difficultyLevel": 20
+  },
+  "Chiral Trepidations": {
+   "difficultyLevel": 20
+  },
+  "Nightmare Expansion": {
+   "difficultyLevel": 20
+  },
+  "Magick Missile": {
+   "difficultyLevel": 20
+  },
+  "Moonlake Handsign": {
+   "difficultyLevel": 20
+  },
+  "Wormbolt": {
+   "difficultyLevel": 20
+  },
+  "Wormiousness": {
+   "difficultyLevel": 20
+  },
+  "Tentacle": {
+   "difficultyLevel": 20
+  },
+  "Smile and Nod": {
+   "difficultyLevel": 0
+  },
+  "Socks": {
+   "difficultyLevel": 0
+  },
+  "Glove": {
+   "difficultyLevel": 0
+  },
+  "Make-a-Blade": {
+   "difficultyLevel": 0
+  },
+  "Fencing Forme": {
+   "difficultyLevel": 0
+  },
+  "Heatsoul": {
+   "difficultyLevel": 0
+  },
+  "Coldsoul": {
+   "difficultyLevel": 0
+  },
+  "Influence": {
+   "difficultyLevel": 0
+  },
+  "Coin": {
+   "difficultyLevel": 0
+  },
+  "Ignite": {
+   "difficultyLevel": 0
+  },
+  "Fingers Of Frost": {
+   "difficultyLevel": 0
+  },
+  "Futuresight": {
+   "difficultyLevel": 0
+  },
+  "Fireball": {
+   "difficultyLevel": 0
+  },
+  "Frostbolt": {
+   "difficultyLevel": 0
+  },
+  "Pour": {
+   "difficultyLevel": 0
+  },
+  "Scan": {
+   "difficultyLevel": 0
+  },
+  "Scribe": {
+   "difficultyLevel": 0
+  },
+  "Luck": {
+   "difficultyLevel": 0
+  }
+ },
+ "extraSpells": {
+  "MISSINGNO": {
+   "name": "MISSINGNO NAMEFIELD",
+   "primaryType": "MISSINGNo PRIMARY TYPE",
+   "secondaryType": "Missingno Secondary Type",
+   "cost": [
+    {
+     "type": "life",
+     "amount": 1
+    },
+    {
+     "type": "stamina",
+     "amount": 1
+    },
+    {
+     "type": "mana",
+     "amount": 1
+    },
+    {
+     "type": "energy",
+     "amount": 1
+    },
+    {
+     "type": "empower",
+     "amount": 1
+    }
+   ],
+   "description": "Turn invisible then shadow-step a moderate distance. If you attack or take damage, lose invisibility, become stunned, halve all resource pools.\n<em>Now you see me...</em>",
+   "image": "../icons/999.webp"
+  }
+ },
+ "ex": {
+  "Blessing of Swiftwalk": {
+   "sacrifice": 0,
+   "active": "Passive"
+  },
+  "Blessing of Komorebi": {
+   "sacrifice": 1,
+   "active": "Active"
+  },
+  "Blessing of Rain": {
+   "sacrifice": 1,
+   "active": "Both"
+  },
+  "Blessing of Letters": {
+   "sacrifice": 1,
+   "active": "Both"
+  },
+  "Blessing of Paws": {
+   "sacrifice": 0,
+   "active": "Passive"
+  },
+  "Blessing of Purity": {
+   "sacrifice": 1,
+   "active": "Passive"
+  },
+  "Blessing of Vita": {
+   "sacrifice": 1,
+   "active": "Passive"
+  },
+  "Blessing of Sips": {
+   "sacrifice": 0,
+   "active": "Active"
+  },
+  "Blessing of Solid Mind": {
+   "sacrifice": 0,
+   "active": "Passive"
+  },
+  "Blessing of the Untarnished": {
+   "sacrifice": 0,
+   "active": "Active"
+  },
+  "Blessing of a Nightmare Slayer": {
+   "sacrifice": 1,
+   "active": "Passive"
+  },
+  "Blessing of Oseyeris": {
+   "sacrifice": 0,
+   "active": "SPECIAL Passive"
+  },
+  "Blessing of Nyx": {
+   "sacrifice": 0,
+   "active": "Passive"
+  },
+  "Blessing of Rememory": {
+   "sacrifice": 0,
+   "active": "Passive"
+  },
+  "Blessing of Whelm": {
+   "sacrifice": 1,
+   "active": "Passive"
+  },
+  "Blessing of Musicbox Memories": {
+   "sacrifice": 1,
+   "active": "Both"
+  },
+  "Blessing of the Paper Tiger": {
+   "sacrifice": 1,
+   "active": "Passive"
+  },
+  "Blessing of Blackrose": {
+   "sacrifice": 1,
+   "active": "Passive"
+  },
+  "Blessing of Hollowpeak": {
+   "sacrifice": 0,
+   "active": "Passive"
+  },
+  "Blessing of the Red Thread": {
+   "sacrifice": 0,
+   "active": "Passive"
+  },
+  "Curse of the Feeble One": {
+   "sacrifice": 0,
+   "active": "Passive"
+  },
+  "Curse of Oops": {
+   "sacrifice": 0,
+   "active": "Passive"
+  },
+  "Curse of Despisement": {
+   "sacrifice": 0,
+   "active": "Passive"
+  },
+  "Curse of Hauntedness": {
+   "sacrifice": 0,
+   "active": "Passive"
+  },
+  "Curse of Nyx": {
+   "sacrifice": 0,
+   "active": "Passive"
+  },
+  "Curse of Anx": {
+   "sacrifice": 0,
+   "active": "Passive"
+  },
+  "Curse of Hypertension": {
+   "sacrifice": 0,
+   "active": "Passive"
+  },
+  "Curse of Howling": {
+   "sacrifice": 0,
+   "active": "Passive"
+  },
+  "Curse of Adahada": {
+   "sacrifice": 0,
+   "active": "Passive"
+  },
+  "Curse of Addiction": {
+   "sacrifice": 0,
+   "active": "Passive"
+  },
+  "Curse of Bones": {
+   "sacrifice": 0,
+   "active": "Passive"
+  },
+  "Curse of Undeath": {
+   "sacrifice": 0,
+   "active": "Passive"
+  },
+  "Curse of Syph": {
+   "sacrifice": 0,
+   "active": "Passive"
+  },
+  "Curse of Zan": {
+   "sacrifice": 0,
+   "active": "SPECIAL Passive"
+  },
+  "Curse of the Slayer": {
+   "sacrifice": 0,
+   "active": "Both"
+  },
+  "Curse of Vermillion Tears": {
+   "sacrifice": 0,
+   "active": "Passive"
+  },
+  "Curse of the Deadeye": {
+   "sacrifice": 0,
+   "active": "Passive"
+  },
+  "Curse of Amor": {
+   "sacrifice": 0,
+   "active": "Passive"
+  },
+  "Curse of Scaleskin": {
+   "sacrifice": 0,
+   "active": "Passive"
+  },
+  "Curse of Entropy": {
+   "sacrifice": 0,
+   "active": "Passive"
+  }
+ },
+ "buddys": [
+  {
+   "name": "Celestial Tabby",
+   "id": "buddys-celestial-tabby",
+   "image": "hearts/BUDDY_card1.webp"
+  },
+  {
+   "name": "Fiery Zapfiend",
+   "id": "buddys-fiery-zapfiend",
+   "image": "hearts/BUDDY_card2.webp"
+  },
+  {
+   "name": "Mr. Hyde",
+   "id": "buddys-mr-hyde",
+   "image": "hearts/BUDDY_card3.webp"
+  },
+  {
+   "name": "Little One",
+   "id": "buddys-little-one",
+   "image": "hearts/BUDDY_card4.webp"
+  },
+  {
+   "name": "Minimorty",
+   "id": "buddys-minimorty",
+   "image": "hearts/BUDDY_card5.webp"
+  },
+  {
+   "name": "Mukmuk Yakyak",
+   "id": "buddys-mukmuk-yakyak",
+   "image": "hearts/BUDDY_card6.webp"
+  },
+  {
+   "name": "Silly Snook",
+   "id": "buddys-silly-snook",
+   "image": "hearts/BUDDY_card7.webp"
+  },
+  {
+   "name": "Long Jaxon",
+   "id": "buddys-long-jaxon",
+   "image": "hearts/BUDDY_card8.webp"
+  },
+  {
+   "name": "Alsatian",
+   "id": "buddys-alsatian",
+   "image": "hearts/BUDDY_card9.webp"
+  },
+  {
+   "name": "Zigzag Jay",
+   "id": "buddys-zigzag-jay",
+   "image": "hearts/BUDDY_card10.webp"
+  },
+  {
+   "name": "Leggy Dee",
+   "id": "buddys-leggy-dee",
+   "image": "hearts/BUDDY_card11.webp"
+  },
+  {
+   "name": "Baby Rappy",
+   "id": "buddys-baby-rappy",
+   "image": "hearts/BUDDY_card12.webp"
+  },
+  {
+   "name": "Big Rappy",
+   "id": "buddys-big-rappy",
+   "image": "hearts/BUDDY_card13.webp"
+  },
+  {
+   "name": "Mini Dongodon",
+   "id": "buddys-mini-dongodon",
+   "image": "hearts/BUDDY_card14.webp"
+  }
+ ],
+ "npcFronts": {
+  "Hitomi": "cards/NPC/fronts/00.webp",
+  "Tsubasa": "cards/NPC/fronts/01.webp",
+  "Tress Bien": "cards/NPC/fronts/02.webp",
+  "Dante Alimor": "cards/NPC/fronts/03.webp",
+  "Evelynn": "cards/NPC/fronts/04.webp",
+  "Flare vey Byornn": "cards/NPC/fronts/05.webp",
+  "Guy": "cards/NPC/fronts/06.webp",
+  "Hector Havel": "cards/NPC/fronts/07.webp",
+  "Jiu-lin Fan": "cards/NPC/fronts/08.webp",
+  "Shang Tian": "cards/NPC/fronts/09.webp",
+  "Marco": "cards/NPC/fronts/10.webp",
+  "Lumiere": "cards/NPC/fronts/11.webp",
+  "Anjali": "cards/NPC/fronts/12.webp",
+  "Chinara Ekine": "cards/NPC/fronts/13.webp",
+  "Ohm": "cards/NPC/fronts/14.webp",
+  "Jon Quixote": "cards/NPC/fronts/15.webp",
+  "Naya": "cards/NPC/fronts/16.webp",
+  "Million Redgate": "cards/NPC/fronts/17.webp",
+  "Captain Thiffany": "cards/NPC/fronts/18.webp",
+  "The Courier": "cards/NPC/fronts/19.webp",
+  "Kleo Petra": "cards/FOE/fronts/10.webp",
+  "Paarthi Lomedi": "cards/FOE/fronts/15.webp",
+  "Qing Xi": "cards/FOE/fronts/16.webp",
+  "Reeve S Basilisk": "cards/FOE/fronts/17.webp",
+  "Vincent Pererez": "cards/FOE/fronts/18.webp",
+  "Taeonora 9C": "cards/FOE/fronts/19.webp"
+ }
+}
