@@ -12265,6 +12265,10 @@ function setSpellChoice(spellName, resourceType) {
  */
 function renderChoiceToggles(html, spellName) {
   if (!html) return html;
+  // Already wrapped (the action-card path used to render choice toggles twice).
+  // Wrapping a second time nests the spans, and a click then resolves to the
+  // inner span whose parent holds no siblings, so nothing appears to change.
+  if (html.indexOf('choice-toggle') !== -1) return html;
   const matches = p986ChoiceSegments(html);
   if (matches.length === 0) return html;
 
@@ -12305,7 +12309,7 @@ function handleChoiceToggleClick(e) {
 
   // Update DOM siblings: this spell's choice toggles are siblings within the
   // same .spell-description container.
-  const container = toggle.parentElement;
+  const container = toggle.closest('.spell-description') || toggle.parentElement;
   if (container) {
     container.querySelectorAll(`.choice-toggle[data-spell="${encodeURIComponent(spellName)}"]`).forEach(el => {
       el.classList.toggle('choice-active', el === toggle);
@@ -12665,9 +12669,7 @@ function createActionCard(data = {}) {
   let descHtml = data.name
     ? renderDescriptionWithPayToggles(descRaw, data.name)
     : descRaw;
-  if (data.name) {
-    descHtml = renderChoiceToggles(descHtml, data.name);
-  }
+  // Choice toggles are already applied by renderDescriptionWithPayToggles.
   const payExtraHtml = data.name ? renderPayExtraCostIcons(data) : '';
 
   return `
