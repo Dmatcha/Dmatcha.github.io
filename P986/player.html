@@ -15,6 +15,14 @@ body .lang{bottom:calc(58px + env(safe-area-inset-bottom,0px))}</style>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 <style>
   :root{
+    /* In-text resource icons (card descriptions).
+       --desc-icon-size: icon box size (was a hard-coded 1rem).
+       --desc-icon-lift: vertical nudge. vertical-align:middle centres the icon on
+       half the x-height, which sits a little below the middle of capital letters,
+       so the icon is raised by this much. Negative = up. It is an em of the
+       surrounding text, so it keeps working if the icon size changes. */
+    --desc-icon-size: 1.25rem;
+    --desc-icon-lift: -0.1em;
     /* Z-index scale — single source of truth */
     --z-content:    1;
     --z-overlay:    2050;
@@ -1106,7 +1114,7 @@ body .lang{bottom:calc(58px + env(safe-area-inset-bottom,0px))}</style>
   .spell-cost { display: flex; align-items: center; gap: 0.25rem; flex-wrap: wrap; }
   .cost-item { display: inline-flex; align-items: center; gap: 0.125rem; }
   .cost-icon { width: 1.25rem; height: 1.25rem; object-fit: contain; vertical-align: middle; }
-  .desc-icon { width: 1rem; height: 1rem; object-fit: contain; vertical-align: middle; margin: 0 0.125rem; cursor: pointer; transition: transform 0.15s ease; }
+  .desc-icon { width: var(--desc-icon-size); height: var(--desc-icon-size); object-fit: contain; vertical-align: middle; position: relative; top: var(--desc-icon-lift); margin: 0 0.125rem; cursor: pointer; transition: transform 0.15s ease; }
   .desc-icon:hover { transform: scale(1.2); }
   .cost-amount { font-size: 0.9rem; font-weight: 600; color: var(--mind-bright-purple); margin-left: 0.125rem; }
   .cost-x, .cost-generic { background: rgba(155, 89, 182, 0.15); padding: 0.125rem 0.375rem; border-radius: 0.25rem; cursor: pointer; }
@@ -2256,8 +2264,8 @@ body .lang{bottom:calc(58px + env(safe-area-inset-bottom,0px))}</style>
    Without this exclusion, the slot-specific img size rules below would
    blow the in-text resource icons up to 5-10rem. */
 .inventory-item .inv-description img.desc-icon {
-  width: 1rem;
-  height: 1rem;
+  width: var(--desc-icon-size);
+  height: var(--desc-icon-size);
   object-fit: contain;
   border-radius: 0;
   vertical-align: middle;
