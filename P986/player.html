@@ -4,6 +4,10 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <title>Player</title>
+<script src="../lang.js"></script>
+<script src="../ja/P986/player.ja.js"></script>
+<style>/* keep the language button clear of the bottom stats bar */
+body .lang{bottom:calc(58px + env(safe-area-inset-bottom,0px))}</style>
 <link rel="icon" type="image/png" href="/icons/mana4.png">
 <link rel="apple-touch-icon" href="/icons/mana4.png">
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
@@ -5155,6 +5159,7 @@ function updateTraitsTitle() {
 
 function generateTraitsDescription() {
   const name = playerNameInput.value.trim() || 'Player';
+  if (window.PLAYER_JA) return window.PLAYER_JA.description(name, traitsOrder, characterOptions);
   let description = '';
   
   // Generate description for each selected trait
