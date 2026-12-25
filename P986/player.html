@@ -1111,6 +1111,23 @@ body .lang{bottom:calc(58px + env(safe-area-inset-bottom,0px))}</style>
   .spell-footer .pay-extra-cost .cost-icon {
     /* Match existing cost-icon size */
   }
+  .pay-toggle.pay-locked { opacity: 0.45; cursor: not-allowed; }
+  .gate-off, .gate-off .pay-text { text-decoration: line-through; opacity: 0.45; }
+  .gate-off img { opacity: 0.6; }
+  .gate-met { color: #fff; }
+  .cost-pick { position: relative; display: inline-flex; align-items: center; justify-content: center; padding: 2px; border: 1px dashed #f1c40f; border-radius: 4px; }
+  .cost-pick.filled { border-style: solid; }
+  .cost-pick.optional { opacity: 0.6; }
+  .cost-pick::after { content: '▾'; font-size: 0.6rem; color: #f1c40f; margin-left: 1px; }
+  .cost-pick select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+  .cost-pick select option { color: #000; }
+  .item-use-row, .item-action { white-space: normal; }
+  .inventory-item .item-action .cost-icon { width: 1.25rem; height: 1.25rem; margin: 0; }
+  .item-use-row + br { display: none; }
+  .item-action { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.4rem; }
+  .item-use-btn { padding: 0.25rem 0.9rem; border-radius: 6px; border: 1px solid #9b59b6; background: rgba(155,89,182,0.3); color: #fff; cursor: pointer; font: inherit; }
+  .item-use-btn.focusing { position: relative; overflow: hidden; background: linear-gradient(90deg, rgba(155,89,182,0.8) var(--focus-pct, 0%), rgba(100,100,100,0.3) var(--focus-pct, 0%)); }
+  .item-use-btn:disabled:not(.focusing) { border-color: #777; background: rgba(100,100,100,0.3); opacity: 0.5; cursor: not-allowed; }
   .spell-cost { display: flex; align-items: center; gap: 0.25rem; flex-wrap: wrap; }
   .cost-item { display: inline-flex; align-items: center; gap: 0.125rem; }
   .cost-icon { width: 1.25rem; height: 1.25rem; object-fit: contain; vertical-align: middle; }
@@ -3909,22 +3926,11 @@ const P986_TOKEN_ALT = {
   worm: 'worm', wormridden: 'wormridden', tinge: 'tinge', arcane: 'arcane', swap: 'swap', tap: 'tap', untap: 'untap'
 };
 
-// legacy keys still found in saved data and older text
-const P986_LEGACY_TOKENS = {
-  u: 'stamina', U: 'stamina', c: 'e', C: 'e', w: 'm', W: 'm', g: 'life', G: 'life',
-  r: 'empower', R: 'empower', B: 'mad2', b: 'madness', dur: 'duration', pote: 'potency',
-  mast: 'mastery', mshield: 'shield', hon: 'authority', o: 'channel', x: 'nx', '1': 'n1'
-};
-
 function p986ResourceIcons() {
   const out = {};
   const ICONS = window.ICONS || {};
   for (const key of Object.keys(ICONS)) {
     out['{' + key + '}'] = [P986_ICON_BASE + ICONS[key], P986_TOKEN_ALT[key] || key];
-  }
-  for (const [legacy, modern] of Object.entries(P986_LEGACY_TOKENS)) {
-    const file = P986_ICON_FILE(modern);
-    if (file) out['{' + legacy + '}'] = [file, P986_TOKEN_ALT[modern] || modern];
   }
   return out;
 }
@@ -3970,16 +3976,10 @@ function p986StatFromWord(word) {
   return P986_STAT_WORDS[String(word).toLowerCase()] || P986_STAT_WORDS[word] || word;
 }
 
-// Pay cost buckets by token: the current keys plus the legacy ones.
+// Pay cost buckets by icon token (item cards).
 const P986_PAY_TOKEN_BUCKETS = {
-  stamina: ['{stamina}', '{u}', '{U}'],
-  energy: ['{e}', '{energy}', '{c}', '{C}'],
-  life: ['{life}', '{g}', '{G}'],
-  mana: ['{m}', '{mana}', '{w}', '{W}'],
-  empower: ['{empower}', '{r}', '{R}'],
-  madness: ['{madness}', '{mad2}', '{b}', '{B}'],
-  coin: ['{coin}', '{COIN}'],
-  focus: ['{slow}', '{channel}', '{o}']
+  stamina: ['{stamina}'], energy: ['{e}', '{energy}'], life: ['{life}'], mana: ['{m}', '{mana}'],
+  empower: ['{empower}'], madness: ['{madness}', '{mad2}'], coin: [], focus: ['{slow}', '{channel}']
 };
 
 // Choice segments: "Regain <icons>" / "or regain <icons>", and <icons>を回復する.
@@ -4072,6 +4072,7 @@ const P986_BUILD = (function () {
       primaryType: card.type,
       secondaryType: card.subtype,
       cost: p986CostFromText(card.costText),
+      costText: card.costText || '',
       description: card.rules + (card.flavor ? '\n<em>' + card.flavor + '</em>' : ''),
       image: card.image,
       difficultyLevel: ((extras.spells || {})[name] || {}).difficultyLevel || 0
@@ -4752,7 +4753,7 @@ const iconManager = new IconAnimationManager();
 
 barsConfig.forEach(cfg => {
   let value = Number(loadState(cfg.key, cfg.default));
-  value = Math.max(cfg.min, Math.min(cfg.max, value));
+  value = Math.min(cfg.max, value);
   console.log('Bar loaded - Key:', cfg.key, 'Value:', value, 'Default:', cfg.default);
   
   const card = document.createElement('div');
@@ -4808,14 +4809,10 @@ barsConfig.forEach(cfg => {
 
   function updateBar() {
     // Reload value from state in case it was changed externally (e.g., by spell casting)
-    value = Number(loadState(cfg.key, cfg.default));
-    value = Math.max(cfg.min, Math.min(getCurrentMax(), value));
-    
+    const stored = Number(loadState(cfg.key, cfg.default));
     const currentMax = getCurrentMax();
-    if (value > currentMax) {
-      value = currentMax;
-      saveState(cfg.key, value);
-    }
+    value = Math.min(currentMax, stored);   // debt (below 0) is shown as it is
+    if (stored > currentMax) saveState(cfg.key, value);
     updateDisplay();
     updateButtonStates();
   }
@@ -10610,8 +10607,7 @@ const STAT_MAPPINGS = {
 
 // Get player stat value
 function getPlayerStat(statName) {
-  const key = STAT_MAPPINGS[statName?.toLowerCase()] || statName;
-  return Number(loadState(key, 0)) || 0;
+  return p986Stat(STAT_MAPPINGS[statName?.toLowerCase()] || statName);
 }
 
 // Stat placeholder mappings
@@ -10865,122 +10861,42 @@ function parsePayLine(line) {
   return { type: 'pay', cost: cost, totalCost: totalCost, raw: costStr };
 }
 
-// Render formatted description with dynamic highlighting
+// Render formatted description with requirement highlighting
 function renderFormattedDescription(description, index) {
   if (!description) return '<span class="req-line requirement-unmet">—</span>';
 
-  const lines = description.split('\n');
   let html = '';
-  let equipMet = false;
+  let equipMet = true;
 
-  // Initialize pay states for this item
-  if (!window.itemPayStates) window.itemPayStates = {};
-  if (!window.itemPayStates[index]) window.itemPayStates[index] = {};
+  const gates = p986Lines(description);
+  let flavour = false;
 
-  lines.forEach((line, lineIndex) => {
+  description.split('\n').forEach((line, lineIndex) => {
     const trimmedLine = line.trim();
-    const lowerTrimmed = trimmedLine.toLowerCase();
+    if (!trimmedLine) { flavour = true; html += '\n'; return; }   // blank line starts flavour text
 
-    // Check for Equip: requirement (case-insensitive)
     if (P986_EQUIP_RE.test(trimmedLine)) {
       const req = parseRequirement(trimmedLine);
-      if (req) {
-        equipMet = req.met;
-        const cssClass = req.met ? 'requirement-met' : 'requirement-unmet';
-        html += `<span class="req-line ${cssClass}">${formatStatPlaceholdersInLine(line, cssClass)}</span>\n`;
-      } else {
-        // "Equip:" with no parseable requirement — render plain
-        html += `<span class="req-line">${formatStatPlaceholdersInLine(line, '')}</span>\n`;
-      }
-      return;
-    }
-
-    // Check for Pay: line (must have a recognized cost to qualify)
-    const pay = parsePayLine(trimmedLine);
-    if (pay && pay.totalCost > 0) {
-      const payId = `pay-${index}-${lineIndex}`;
-      const isLocked = !equipMet;
-      const isActive = window.itemPayStates[index][payId] || false;
-      const cssClass = isLocked ? 'pay-effect locked' : (isActive ? 'pay-effect active' : 'pay-effect');
-
-      const formattedLine = formatStatPlaceholdersInLine(line, '');
-
-      html += `<div class="${cssClass}" data-index="${index}" data-payid="${payId}" data-cost='${JSON.stringify(pay.cost)}' onclick="toggleItemPay('${payId}', ${index}, event)">
-        <div class="pay-checkbox"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
-        <span class="pay-text">${formattedLine}</span>
-      </div>\n`;
-      return;
-    }
-
-    // Check for stat requirement line (multi-stat or single-stat, e.g. "Skill 3:" or "Strength & Skill 3:")
-    const statReq = parseRequirement(trimmedLine);
-    if (statReq) {
-      const cssClass = statReq.met ? 'requirement-met' : 'requirement-unmet';
+      if (req) equipMet = req.met;
+      const cssClass = req ? (req.met ? 'requirement-met' : 'requirement-unmet') : '';
       html += `<span class="req-line ${cssClass}">${formatStatPlaceholdersInLine(line, cssClass)}</span>\n`;
       return;
     }
 
-    // Regular line - format any stat placeholders
-    html += `<span class="req-line">${formatStatPlaceholdersInLine(line, '')}</span>\n`;
+    const gate = gates[lineIndex];
+    const usable = flavour || (equipMet && gate.met);
+    const offClass = usable ? '' : ' gate-off';
+
+    const gateClass = !flavour && gate.gated && usable ? ' requirement-met' : '';
+    html += `<span class="req-line${gateClass}${offClass}">${formatStatPlaceholdersInLine(line, gateClass.trim())}</span>\n`;
+
+    // lines with a cost get a button (the reload item has its own Use/Prepare row)
+    if (!flavour && P986_ITEM_COST_RE.test(trimmedLine) && !p986ReloadInfo(description)) {
+      html += `<div class="item-use-row" data-line="${lineIndex}" data-ok="${usable ? 1 : 0}"></div>`;
+    }
   });
 
   return html;
-}
-
-// Toggle pay effect and update cost
-function toggleItemPay(payId, index, event) {
-  if (!window.itemPayStates) window.itemPayStates = {};
-  if (!window.itemPayStates[index]) window.itemPayStates[index] = {};
-
-  const currentState = window.itemPayStates[index][payId] || false;
-  window.itemPayStates[index][payId] = !currentState;
-
-  // Find and update the pay effect element
-  const payElement = document.querySelector(`[data-payid="${payId}"]`);
-  if (payElement) {
-    if (window.itemPayStates[index][payId]) {
-      payElement.classList.add('active');
-    } else {
-      payElement.classList.remove('active');
-    }
-  }
-
-  // Update total cost display for this item
-  updateItemCostDisplay(index);
-}
-
-// Update the cost badge for an item
-function updateItemCostDisplay(index) {
-  const card = document.querySelector(`.inventory-item[data-index="${index}"]`);
-  if (!card) return;
-
-  const badge = card.querySelector('.inv-cost-badge');
-  if (!badge) return;
-
-  let totalCost = 0;
-  const payStates = window.itemPayStates?.[index] || {};
-
-  // Sum up all active pay costs
-  Object.keys(payStates).forEach(payId => {
-    if (payStates[payId]) {
-      const payElement = document.querySelector(`[data-payid="${payId}"]`);
-      if (payElement) {
-        try {
-          const cost = JSON.parse(payElement.dataset.cost || '{}');
-          totalCost += (cost.stamina || 0) + (cost.energy || 0) + (cost.life || 0) +
-                       (cost.mana || 0) + (cost.empower || 0) + (cost.madness || 0) +
-                       (cost.coin || 0) + (cost.focus || 0);
-        } catch (e) {}
-      }
-    }
-  });
-
-  if (totalCost > 0) {
-    badge.textContent = `+${totalCost} cost`;
-    badge.classList.add('visible');
-  } else {
-    badge.classList.remove('visible');
-  }
 }
 
 // Escape HTML to prevent XSS
@@ -10999,6 +10915,7 @@ function refreshItemDescriptions() {
       const itemData = findItemInDB(item.name);
       if (itemData?.description) {
         descEl.innerHTML = renderFormattedDescription(itemData.description, parseInt(card.dataset.index));
+        p986BindItemAction(card, parseInt(card.dataset.index));
       }
     }
   });
@@ -11029,6 +10946,7 @@ function createInventoryCard(index, slotType, data = {}) {
              ${isLocked ? 'readonly' : ''} />
       <div class="inv-type">${data.type || slotTypeLabel(slotType)}</div>
       <div class="inv-description">${descriptionHtml}</div>
+      <div class="item-action-host"></div>
     </div>
 
     <button class="inv-confirm-btn">
@@ -11201,6 +11119,8 @@ function bindInventoryEvents() {
     const deleteBtn = card.querySelector('.inv-delete-btn');
     const imageDiv = card.querySelector('.inv-image');
 
+    p986BindItemAction(card, index);
+
     // Show consume button if saved item is already consumable
     const savedItem = inventory[index];
     if (consumeBtn && savedItem?.name && isConsumable(savedItem.type)) {
@@ -11244,6 +11164,7 @@ function bindInventoryEvents() {
         const item = inventory[index];
         if (!item?.name) return;
         if (confirm(`Consume "${item.name}"?`)) {
+          cancelChannel();
           const itemData = findItemInDB(item.name);
           if (itemData?.effect && typeof itemData.effect === 'function') {
             try { itemData.effect(); } catch (e) { console.error(e); }
@@ -11790,9 +11711,6 @@ let spells = loadState('spells', []);
 let mindOpen = false;
 let castWarningDisabled = loadState('castWarningDisabled', false);
 
-// Pay-toggle state: persisted per spell+toggleIndex so choices survive overlay open/close
-// Structure: { "SpellName_0": true, "SpellName_1": false, ... }
-let payToggles = loadState('payToggles', {});
 
 // Check if player has soulbound artefact and iris
 function hasSoulboundAndIris() {
@@ -11815,54 +11733,35 @@ function updateMindButtonState() {
   mindBtn.classList.toggle('disabled', !allowed);
 }
 
-// Calculate spell slot configuration based on Iris
+// Spell slot rules. Legendary slots are separate and never count against the regular limit.
 function getSpellSlotConfig() {
   const iris = getCurrentIris();
   const artefact = getCurrentArtefact();
   const mastery = Number(loadState('Mastery', 0)) || 0;
   const potency = Number(loadState('Potency', 0)) || 0;
-  
-  // Pair and a Half grants 2 legendary spell slots
-  const legendarySlotOverride = (artefact === "The Pair and a Half") ? 2 : null;
-  
-  if (iris === "Softly Strange Violet") {
-    // Violet: 2 legendary (or override), 2 starter (Arclight + Replenish), mastery+potency additional
-    return {
-      legendarySlots: legendarySlotOverride || 2,
-      starterSlots: 2,
-      starterSpells: ["Arclight", "Replenish"],
-      flexSlots: mastery + potency,
-      fixedTotal: false
-    };
-  } else if (iris === "Otherworldly Odd") {
-    // Odd: 1 legendary (or override), 3 prefilled (Arclight, Replenish, Veil), 2 empty = 6 total
-    return {
-      legendarySlots: legendarySlotOverride || 1,
-      starterSlots: 5, // 3 prefilled + 2 empty
-      starterSpells: ["Arclight", "Replenish", "Veil"],
-      flexSlots: 0,
-      fixedTotal: true,
-      totalSlots: (legendarySlotOverride || 1) + 5 // Adjust total if legendary slots change
-    };
-  } else {
-    // Default: 1 legendary (or override), 1 starter (Arclight), max(mastery, potency) additional
-    return {
-      legendarySlots: legendarySlotOverride || 1,
-      starterSlots: 1,
-      starterSpells: ["Arclight"],
-      flexSlots: Math.max(mastery, potency),
-      fixedTotal: false
-    };
+  const level = Number(loadState('playerLevel', 1)) || 1;
+
+  // one legendary slot at level 1, another at 7 and 13, capped by the artefact's pool
+  let legendarySlots = level >= 13 ? 3 : level >= 7 ? 2 : 1;
+  const pool = ARTEFACT_LEGENDARY_SPELLS[artefact];
+  if (artefact === 'The Pair and a Half') legendarySlots = 2;
+  else if (pool && pool.length) legendarySlots = Math.min(legendarySlots, pool.length);
+
+  let regularSlots = 1 + Math.max(mastery, potency);
+  let starterSpells = ['Arclight'];
+  if (iris === 'Softly Strange Violet') {
+    regularSlots = Math.max(2, 1 + mastery + potency);
+    starterSpells = ['Arclight', 'Replenish'];
+  } else if (iris === 'Otherworldly Odd') {
+    regularSlots = 5;
+    starterSpells = ['Arclight', 'Replenish', 'Veil'];
   }
+  return { legendarySlots, regularSlots, starterSpells, fixedTotal: iris === 'Otherworldly Odd' };
 }
 
-// Calculate total max spell slots
 function getMaxSpellSlots() {
   const config = getSpellSlotConfig();
-  if (config.fixedTotal) {
-    return config.totalSlots;
-  }
-  return config.legendarySlots + config.starterSlots + config.flexSlots;
+  return config.legendarySlots + config.regularSlots;
 }
 
 // Get number of legendary slots
@@ -11971,41 +11870,6 @@ function findSpellByName(name) {
   return null;
 }
 
-// Render cost as icons
-function renderCostIcons(cost) {
-  if (!cost || !Array.isArray(cost)) return '';
-  
-  return cost.map(c => {
-    const iconPath = COST_ICONS[c.type] || COST_ICONS.generic;
-    const amount = c.amount || 1;
-    
-    if (c.type === 'x') {
-      return `<span class="cost-item cost-x" data-type="x"><img src="${iconPath}" alt="X" class="cost-icon" /><span class="cost-amount">X</span></span>`;
-    } else if (c.type === 'generic') {
-      return `<span class="cost-item cost-generic" data-type="generic"><img src="${iconPath}" alt="Any" class="cost-icon" /><span class="cost-amount">${amount}</span></span>`;
-    } else {
-      let icons = '';
-      for (let i = 0; i < amount; i++) {
-        icons += `<img src="${iconPath}" alt="${c.type}" class="cost-icon" title="${c.type}" />`;
-      }
-      return `<span class="cost-item" data-type="${c.type}">${icons}</span>`;
-    }
-  }).join('');
-}
-
-// Check if player can afford spell cost
-
-// Deduct spell cost from resources
-
-// Check if cost has variable components (X or generic)
-function hasVariableCost(cost) {
-  if (!cost || !Array.isArray(cost)) return { hasX: false, hasGeneric: false };
-  return {
-    hasX: cost.some(c => c.type === 'x'),
-    hasGeneric: cost.some(c => c.type === 'generic')
-  };
-}
-
 mindBtn.onclick = () => {
   if (!hasSoulboundAndIris()) {
     alert('Your mind cannot open without a Soulbound Artefact and Iris. Add them in your Inventory first.');
@@ -12031,538 +11895,637 @@ mindOverlay.addEventListener('click', (e) => {
   }
 });
 
-// Initialize spells based on Iris configuration
+// Initialize spells: legendary slots first, then regular slots
 function initializeSpells() {
   const config = getSpellSlotConfig();
   const legendaryCount = config.legendarySlots;
-  const totalSlots = getMaxSpellSlots();
   const artefact = getCurrentArtefact();
-  
-  // Ensure we have the minimum slots
-  while (spells.length < totalSlots) {
-    spells.push({});
-  }
-  
-  // Initialize legendary slots based on artefact type
-  const legendarySpellList = ARTEFACT_LEGENDARY_SPELLS[artefact] || [];
-  
-  // Special handling for "The Wand" - allows any non-legendary spell with coalesce cost
-  if (artefact === "The Wand") {
-    // The Wand doesn't auto-assign legendary spells
-    // Players can manually enter any non-legendary spell name
-    // The cost will be handled specially in saveSpell
-    for (let i = 0; i < legendaryCount; i++) {
-      if (!spells[i]?.name) {
-        spells[i] = {
-          name: "",
-          isLegendary: true,
-          isWandSlot: true // Special flag for Wand slots
-        };
-      }
-    }
-  }
-  // Special handling for "The Pair and a Half" - grants both legendary spells
-  else if (artefact === "The Pair and a Half" && legendarySpellList.length === 2) {
-    // Assign both spells to the two legendary slots
-    for (let i = 0; i < 2; i++) {
-      if (!spells[i]?.name && legendarySpellList[i]) {
-        const legendarySpell = legendarySpellList[i];
-        // Pull canonical data from spellDB via the pool→key bridge map
-        const spellData = findSpellByName(legendarySpell.name);
+  const pool = ARTEFACT_LEGENDARY_SPELLS[artefact] || [];
 
-        if (spellData) {
-          spells[i] = {
-            id: legendarySpell.id,
-            image: `cards/SPELL/fronts/${String(legendarySpell.id).padStart(3, "0")}.webp`,
-            ...spellData,
-            name: legendarySpell.name,
-            isLegendary: true
-          };
-        } else {
-          spells[i] = {
-            name: legendarySpell.name,
-            id: legendarySpell.id,
-            image: `cards/SPELL/fronts/${String(legendarySpell.id).padStart(3, "0")}.webp`,
-            primaryType: "Legendary Spell",
-            secondaryType: "",
-            description: "A legendary spell granted by your Soulbound Artefact.",
-            cost: [{ type: "coalesce", amount: 1 }],
-            isLegendary: true
-          };
-        }
-        
-        // Track the assigned spell
-        if (!assignedLegendarySpells[artefact]) {
-          assignedLegendarySpells[artefact] = [];
-        }
-        if (!assignedLegendarySpells[artefact].includes(legendarySpell.name)) {
-          assignedLegendarySpells[artefact].push(legendarySpell.name);
-        }
+  // Re-split the saved list so a new legendary slot never swallows a regular spell
+  const oldLegendary = spells.filter(s => s?.isLegendary && s.name &&
+    (artefact === 'The Wand' ? s.isWandSlot : pool.some(p => p.name === s.name)));
+  const regular = spells.filter(s => !s?.isLegendary);
+  while (regular.length > config.regularSlots && !regular[regular.length - 1]?.name) regular.pop();
+  while (regular.length < config.regularSlots) regular.push({});
+
+  const legendary = oldLegendary.slice(0, legendaryCount);
+  const assigned = assignedLegendarySpells[artefact] || [];
+  while (legendary.length < legendaryCount) {
+    const known = legendary.map(s => s.name);
+    let entry = null;
+    if (pool.length) {
+      // re-use an earlier assignment first, otherwise draw a new one at random
+      entry = pool.find(p => assigned.includes(p.name) && !known.includes(p.name));
+      if (!entry) {
+        const open = pool.filter(p => !known.includes(p.name));
+        entry = open[Math.floor(Math.random() * open.length)] || null;
       }
     }
-  }
-  // Normal artefacts - randomly assign one legendary spell from the pool
-  else if (legendarySpellList.length > 0) {
-    // Check if we've already assigned legendary spells for this artefact
-    if (!assignedLegendarySpells[artefact] || assignedLegendarySpells[artefact].length === 0) {
-      // First time - randomly select one spell from the pool
-      const randomIndex = Math.floor(Math.random() * legendarySpellList.length);
-      const selectedSpell = legendarySpellList[randomIndex];
-      
-      // Save this as the assigned spell for this artefact
-      assignedLegendarySpells[artefact] = [selectedSpell.name];
-      saveState('assignedLegendarySpells', assignedLegendarySpells);
-      
-      console.log(`Randomly assigned legendary spell for ${artefact}: ${selectedSpell.name}`);
+    if (!entry) {
+      legendary.push({ name: '', isLegendary: true, isWandSlot: artefact === 'The Wand' });
+      continue;
     }
-    
-    // Initialize legendary slots with assigned spells
-    for (let i = 0; i < legendaryCount; i++) {
-      if (!spells[i]?.name && assignedLegendarySpells[artefact] && assignedLegendarySpells[artefact][i]) {
-        const assignedSpellName = assignedLegendarySpells[artefact][i];
-        const legendarySpell = legendarySpellList.find(s => s.name === assignedSpellName);
-        
-        if (legendarySpell) {
-          // Pull canonical data from spellDB via the pool→key bridge map
-          const spellData = findSpellByName(legendarySpell.name);
-          if (spellData) {
-            spells[i] = {
-              id: legendarySpell.id,
-              image: `cards/SPELL/fronts/${String(legendarySpell.id).padStart(3, "0")}.webp`,
-              ...spellData,
-              name: legendarySpell.name,
-              isLegendary: true
-            };
-          } else {
-            spells[i] = {
-              name: legendarySpell.name,
-              id: legendarySpell.id,
-              image: `cards/SPELL/fronts/${String(legendarySpell.id).padStart(3, "0")}.webp`,
-              primaryType: "Legendary Spell",
-              secondaryType: "",
-              description: "A legendary spell granted by your Soulbound Artefact.",
-              cost: [{ type: "coalesce", amount: 1 }],
-              isLegendary: true
-            };
-          }
-        }
-      }
-    }
+    if (!assigned.includes(entry.name)) assigned.push(entry.name);
+    legendary.push({
+      ...(findSpellByName(entry.name) || { primaryType: 'Legendary Spell', cost: [{ type: 'coalesce', amount: 1 }] }),
+      id: entry.id,
+      name: entry.name,
+      isLegendary: true
+    });
   }
-  
-  // Initialize starter spells if empty
-  for (let i = 0; i < config.starterSpells.length; i++) {
-    const slotIndex = legendaryCount + i;
-    if (slotIndex < spells.length && !spells[slotIndex]?.name) {
-      const starterName = config.starterSpells[i];
-      const starterData = spellDB[starterName];
-      if (starterData) {
-        spells[slotIndex] = {
-          ...starterData,
-          prefilled: true // Prefilled but not locked - players can delete these
-        };
-      }
-    }
+  if (pool.length) {
+    assignedLegendarySpells[artefact] = assigned;
+    saveState('assignedLegendarySpells', assignedLegendarySpells);
   }
-  
+
+  // Starter spells fill empty regular slots
+  config.starterSpells.forEach((name, i) => {
+    if (i < regular.length && !regular[i]?.name && spellDB[name] && !regular.some(s => s?.name === name)) {
+      regular[i] = { ...spellDB[name], prefilled: true };
+    }
+  });
+
+  const next = [...legendary, ...regular];
+  if (channelState && next[+channelState.id.slice(2)]?.name !== channelState.name &&
+      channelState.id.startsWith('s:')) cancelChannel();
+  spells = next;
   saveState('spells', spells);
 }
 
 // ═══════════════════════════════════════════════════════════
-// PAY TOGGLE SYSTEM
+// COST + EFFECT ENGINE
+// costText / rules in cards.json are the single source of truth.
 // ═══════════════════════════════════════════════════════════
 
+const P986_RESOURCES = ['life', 'mana', 'stamina', 'energy', 'empower', 'coalesce'];
+const P986_RESOURCE_TOKEN = { life: 'life', mana: 'm', stamina: 'stamina', energy: 'e', empower: 'empower',
+  coalesce: 'crys', channel: 'channel', madness: 'madness', worm: 'worm' };
+const P986_TOKEN_RESOURCE = { life: 'life', m: 'mana', stamina: 'stamina', e: 'energy', energy: 'energy',
+  empower: 'empower', crys: 'coalesce', channel: 'channel', slow: 'channel', madness: 'madness',
+  mad2: 'madness', worm: 'worm' };
+const P986_X_MAX = 13;                       // 1 required X + up to 12 more
+const P986_CHANNEL_MS = { 1: 20000, 2: 35000, 3: 45000 };
+
+let payToggles = loadState('payToggles', {});     // "Spell_pay_0", "Spell_dim", "Spell_moon"
+let choiceToggles = loadState('choiceToggles', {});
+let costPicks = loadState('costPicks', {});       // { "Spell": { unitKey: resource } }
+
+const p986Cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** <img> for a {token}; unknown tokens stay as text. */
+function p986TokenImg(token, cls) {
+  const file = P986_ICON_FILE(token === 'worm' ? 'wormridden' : token);
+  if (!file) return '{' + token + '}';
+  const alt = P986_TOKEN_ALT[token] || token;
+  return `<img src="${file}" class="${cls || 'desc-icon'}" alt="${alt}" title="${alt}" />`;
+}
+const p986Icons = (text) => String(text || '').replace(/\{([a-z0-9]+)\}/gi, (m, t) => p986TokenImg(t.toLowerCase()));
+const p986Tokens = (text) => (String(text || '').match(/\{[a-z0-9]+\}/gi) || []).map(t => t.slice(1, -1).toLowerCase());
+
+// ── Player stats as the player actually has them (artefact bonuses included) ──
+function p986Stat(name) {
+  const art = inventory[0]?.name || '';
+  const n = p986Cap(String(name).toLowerCase());
+  if (n === 'Tinge') return calculateTinge() + (art === 'The Prismatic Glasses' ? 2 : 0);
+  if (n === 'Arcane') {
+    return calculateArcane() + (art === 'The Wand' ? calculateTinge() : 0) +
+      (art === "The Fisherman's Flask" ? 2 : 0);
+  }
+  let v = Number(loadState(n, 0)) || 0;
+  if (art === 'The Trickblade' && n === 'Strength') v += 1;
+  if (art === 'The Pair and a Half' && n === 'Skill') v += 1;
+  return v;
+}
+
+// ── Stat gates: "Tinge 10:", "{mastery} 4:", "Strength {strength} & Skill {skill} 4:" ──
+const P986_GATE_STAT = '(?:(?:Tinge|Arcane|Potency|Mastery|Strength|Skill|Endurance)(?:\\s*\\{[a-z]+\\})?|\\{(?:potency|mastery|strength|skill)\\})';
+const P986_GATE_RE = new RegExp('(^|\\.\\s+)((' + P986_GATE_STAT + ')(?:\\s*(and|&|or)\\s*(' + P986_GATE_STAT +
+  '))?\\s*(\\d+)\\s*(?::|(?=\\(requires)))', 'i');
+
+function p986GateMet(first, joiner, second, value) {
+  const stat = (s) => p986Stat(s.match(/[a-z]+/i)[0]);
+  const a = stat(first) >= value;
+  if (!second) return a;
+  const b = stat(second) >= value;
+  return String(joiner).toLowerCase() === 'or' ? (a || b) : (a && b);
+}
+
 /**
- * Replace every resource placeholder token in a string with its <img> tag
- * (e.g. "{R}" → "<img src='../icons/empower1.png' class='desc-icon' alt='empower' />").
- * Case-insensitive against RESOURCE_PLACEHOLDER_ICONS. Used to normalize spell
- * descriptions so the Pay-toggle machinery sees one consistent <img>-based
- * format regardless of whether the source data used {R} or <img>.
+ * Split rules text into lines with their gate state.
+ * { text, gated: bool, met: bool, gateStart } - a gate whose line ends with ":" also covers the next line.
  */
-function expandResourcePlaceholdersToIcons(text) {
-  if (!text) return text;
-  return text.replace(/\{[^{}]+\}/g, (token) => {
-    const icon = getResourceIcon(token);
-    if (!icon) return token;
-    const [iconPath, altText] = icon;
-    return `<img src="${iconPath}" class="desc-icon" alt="${altText}" title="${altText}" />`;
+function p986Lines(description) {
+  let carry = null;
+  return String(description || '').split('\n').map(text => {
+    if (text.startsWith('<em>')) { carry = null; return { text, gated: false, met: true, gateStart: -1 }; }
+    const m = text.match(P986_GATE_RE);
+    let line;
+    if (m) {
+      const met = p986GateMet(m[3], m[4], m[5], Number(m[6]));
+      line = { text, gated: true, met, gateStart: m.index + m[1].length, castGate: /\(requires/i.test(text) };
+      carry = /:\s*$/.test(text) ? { met } : null;
+    } else {
+      line = { text, gated: !!carry, met: carry ? carry.met : true, gateStart: carry ? 0 : -1 };
+      carry = null;
+    }
+    return line;
   });
 }
 
-/**
- * Parse a spell description and extract Pay-toggle entries.
- * Each entry has: { rawImg, iconSrc, iconAlt, toggleIndex }
- * A "Pay" line is: Pay <img ...>: ...  (after we expand {X} placeholders to <img>)
- */
-function parsePayToggleEntries(description) {
-  if (!description) return [];
-  const normalized = expandResourcePlaceholdersToIcons(description);
+// ── Card lookup ──
+function p986DbSpell(spell) {
+  if (!spell?.name) return null;
+  return spellDB[spell.name] || spellDB[LEGENDARY_POOL_TO_SPELLDB_KEY[spell.name]] || null;
+}
+function p986Description(spell) {
+  return p986DbSpell(spell)?.description ?? spell?.description ?? '—';
+}
+
+/** Optional "Pay {x}" costs written in a line (not "instead of" swaps or "using only" rules). */
+const P986_PAY_RE = /\bPay(\s+)((?:\{[a-z0-9]+\})+)(\s+or\s+(\{[a-z0-9]+\}))?(?![}\w])(?!\s+(?:instead|using))/gi;
+
+function p986PayEntries(description) {
   const entries = [];
-  let idx = 0;
-
-  // English: Pay <img>
-  const enRegex = /Pay\s*(<img[^>]+src=['"]([^'"]+)['"][^>]*alt=['"]([^'"]+)['"][^>]*\/?>)/gi;
-  let match;
-  while ((match = enRegex.exec(normalized)) !== null) {
-    if (!P986_PAY_COST_TYPES.has(String(match[3] || '').toLowerCase())) continue;
-    entries.push({ rawImg: match[1], iconSrc: match[2], iconAlt: match[3], toggleIndex: idx++ });
-  }
-
-  // Japanese: <img>(と<img>)*を支払う
-  const jaRegex = /((?:<img[^>]+src=['"]([^'"]+)['"][^>]*alt=['"]([^'"]+)['"][^>]*\/?>)(?:\s*[と、・]\s*<img[^>]+>)*)\s*を支払う/g;
-  while ((match = jaRegex.exec(normalized)) !== null) {
-    if (!P986_PAY_COST_TYPES.has(String(match[3] || '').toLowerCase())) continue;
-    entries.push({ rawImg: match[1], iconSrc: match[2], iconAlt: match[3], toggleIndex: idx++ });
-  }
-
+  p986Lines(description).forEach(line => {
+    for (const m of line.text.matchAll(P986_PAY_RE)) {
+      entries.push({
+        index: entries.length,
+        tokens: p986Tokens(m[2]),
+        or: m[4] ? p986Tokens(m[4])[0] : null,
+        enabled: line.met
+      });
+    }
+  });
   return entries;
 }
 
-/** Stable key for a spell's pay toggle slot */
-function getPayToggleKey(spellName, toggleIndex) {
-  return `${spellName}_pay_${toggleIndex}`;
-}
+const p986HasDim = (d) => /^Dim \(/m.test(d);
+const p986HasMoon = (d) => /^Moonbless:/m.test(d);
 
-// ─── SPELL CHOICE TOGGLE ───────────────────────────────────────────────
-//
-// Some spells (e.g. Regenerate) describe two or more mutually-exclusive
-// "regain X" options separated by "or". The player picks one; whichever
-// is selected at cast-time determines the effect. State is stored in
-// `choiceToggles` keyed by spell name → chosen resource type
-// (e.g. "life", "stamina", "energy"). Default = first option.
-//
-// The renderer below finds segments that match either of these shapes
-// (post-placeholder-expansion, so <img> tags are present):
-//   "Regain <icons>"
-//   "or regain <icons>"
-// and wraps each in a <span class="choice-toggle active|inactive" data-...>.
+// ── Build the cost of a spell/action as a list of one-icon units ──
+function p986CostUnits(spell) {
+  if (!spell?.name) return [];
+  const name = spell.name;
+  const desc = p986Description(spell);
+  const db = p986DbSpell(spell);
 
-let choiceToggles = loadState('choiceToggles', {});
-
-/** Stable key for a spell's choice toggle */
-function getChoiceKey(spellName) {
-  return `__choice_${spellName}`;
-}
-
-/**
- * Read the current chosen resource for a spell (or null if no choice has
- * been made yet). The renderer falls back to "first option" when this is
- * null, so existing data on first render is always sensible.
- */
-function getSpellChoice(spellName) {
-  return choiceToggles[spellName] || null;
-}
-
-/** Persist the chosen resource for a spell. */
-function setSpellChoice(spellName, resourceType) {
-  choiceToggles[spellName] = resourceType;
-  saveState('choiceToggles', choiceToggles);
-}
-
-/**
- * Find "Regain <imgs>" (or "or regain <imgs>") segments in a spell
- * description and wrap each in a clickable toggle span. Returns the
- * rewritten HTML. The first segment defaults to active; later ones
- * are inactive until the user clicks one.
- *
- * The pattern matches one or more <img> tags (each an icon) optionally
- * followed by punctuation / whitespace, all the way up to the next "or",
- * newline, period, or end of string. We deliberately over-match slightly
- * and let the segments be visually separated by the <br>-like display of
- * <span class="req-line"> in the parent .spell-description.
- */
-function renderChoiceToggles(html, spellName) {
-  if (!html) return html;
-  // Already wrapped (the action-card path used to render choice toggles twice).
-  // Wrapping a second time nests the spans, and a click then resolves to the
-  // inner span whose parent holds no siblings, so nothing appears to change.
-  if (html.indexOf('choice-toggle') !== -1) return html;
-  const matches = p986ChoiceSegments(html);
-  if (matches.length === 0) return html;
-
-  const chosenResource = getSpellChoice(spellName);
-  let activeIdx = 0;
-  if (chosenResource) {
-    const altNeedle = new RegExp('alt=["' + "'" + ']' + chosenResource.toLowerCase() + '["' + "'" + ']');
-    const found = matches.findIndex(seg => altNeedle.test(seg.imgs));
-    if (found >= 0) activeIdx = found;
+  let tokens;
+  if (spell.isWandSlot) tokens = ['crys'];
+  else if (db?.costText !== undefined) tokens = p986Tokens(db.costText);
+  else {
+    tokens = [];
+    (db?.cost || spell.cost || []).forEach(c => {
+      for (let i = 0; i < (c.amount || 1); i++) tokens.push(P986_RESOURCE_TOKEN[c.type] || c.type);
+    });
   }
 
+  // "Tinge 13: Cost is {empower}{m}{m}."
+  if (!spell.isWandSlot) {
+    p986Lines(desc).forEach(line => {
+      const m = line.gated && line.met && line.text.match(/Cost is ((?:\{[a-z0-9]+\})+)/i);
+      if (m) tokens = p986Tokens(m[1]);
+    });
+  }
+
+  const only = desc.match(/Pay \{nx\} using only \{([a-z0-9]+)\}/i);
+  const units = [];
+  const add = (token, key) => {
+    const n = token.match(/^n(\d)$/);
+    if (n) {
+      for (let i = 0; i < Number(n[1]); i++) units.push({ key: key + '_' + i, token: 'n1', pick: true, options: P986_RESOURCES });
+    } else if (token === 'nx') {
+      units.push({ key, token: 'nx', pick: true, x: true, options: only ? [P986_TOKEN_RESOURCE[only[1]]] : P986_RESOURCES });
+    } else {
+      units.push({ key, token, res: P986_TOKEN_RESOURCE[token] || token });
+    }
+  };
+  tokens.forEach((t, i) => add(t, 'b' + i));
+
+  // Moonbless: "Pay {n1} instead of {empower}."
+  if (payToggles[name + '_moon'] && p986HasMoon(desc)) {
+    const swap = desc.match(/Pay \{(n\d)\} instead of \{([a-z0-9]+)\}/i);
+    if (swap) {
+      const at = units.findIndex(u => u.token === swap[2]);
+      if (at >= 0) units[at] = { key: 'moon', token: 'n1', pick: true, options: P986_RESOURCES };
+    }
+  }
+
+  // enabled "Pay" extras
+  p986PayEntries(desc).forEach(e => {
+    if (!e.enabled || !payToggles[`${name}_pay_${e.index}`]) return;
+    e.tokens.forEach((t, i) => {
+      if (e.or && i === 0) {
+        units.push({ key: `p${e.index}`, token: t, pick: true, alt: true,
+          options: [P986_TOKEN_RESOURCE[t], P986_TOKEN_RESOURCE[e.or]] });
+      } else add(t, `p${e.index}_${i}`);
+    });
+  });
+
+  // Dim doubles the whole cost
+  if (payToggles[name + '_dim'] && p986HasDim(desc)) {
+    units.slice().forEach(u => units.push({ ...u, key: 'dim_' + u.key }));
+  }
+
+  // X: a new blank X appears after each one filled (at least one required)
+  const xAt = units.findIndex(u => u.x);
+  if (xAt >= 0) {
+    const proto = units[xAt];
+    const xs = units.filter(u => u.x);
+    const rest = units.filter(u => !u.x);
+    const picks = costPicks[name] || {};
+    const chain = [];
+    for (let i = 0; i < P986_X_MAX * xs.length; i++) {
+      const key = 'x' + i;
+      chain.push({ ...proto, key, optional: i >= xs.length });
+      if (!proto.options.includes(picks[key])) break;
+    }
+    units.length = 0;
+    units.push(...rest, ...chain);
+  }
+
+  p986ApplyIrisSwaps(units);
+
+  // resolve the player's selections
+  const picks = costPicks[name] || {};
+  units.forEach(u => {
+    if (!u.pick) return;
+    const chosen = picks[u.key];
+    u.res = u.options.includes(chosen) ? chosen : (u.alt ? u.options[0] : null);
+  });
+  return units;
+}
+
+/** Irises that let one resource be paid with another. */
+function p986ApplyIrisSwaps(units) {
+  const iris = inventory[1]?.name || '';
+  const swap = iris === 'Radiant Emerald Green' ? ['life', 'energy']
+    : iris === 'Feverspin Crimson' ? ['channel', 'empower'] : null;
+  if (!swap) return;
+  units.forEach(u => {
+    if (!u.pick && u.res === swap[0]) Object.assign(u, { pick: true, alt: true, options: swap });
+  });
+}
+
+/** { totals, channel, madness, unfilled, short:[text] } */
+function p986Summarise(units) {
+  const totals = {};
+  let channel = 0, madness = 0, unfilled = 0;
+  units.forEach(u => {
+    if (!u.res) { if (!u.optional) unfilled++; return; }
+    if (u.res === 'channel') channel++;
+    else if (u.res === 'madness') madness++;
+    else if (P986_RESOURCES.includes(u.res)) totals[u.res] = (totals[u.res] || 0) + 1;
+  });
+  const short = Object.entries(totals)
+    .filter(([res, n]) => !p986CanPay(res, n))
+    .map(([res, n]) => `${p986Cap(res)} ${Number(loadState(res, 0)) || 0}/${n}`);
+  return { totals, channel, madness, unfilled, short };
+}
+
+/**
+ * Bravely Bold Gold may overspend any pool that is above 0, going into debt.
+ * A pool at 0 or below pays for nothing. Life is excluded: below 0 means dead.
+ */
+function p986CanPay(res, n) {
+  const have = Number(loadState(res, 0)) || 0;
+  if (n <= have) return true;
+  return inventory[1]?.name === 'Bravely Bold Gold' && res !== 'life' && have > 0;
+}
+
+function p986Spend(totals) {
+  Object.entries(totals).forEach(([res, n]) => {
+    saveState(res, (Number(loadState(res, 0)) || 0) - n);
+  });
+  updateAllBars();
+  updateBottomStats();
+}
+
+function p986MaxFor(res) {
+  const limits = calculateLimits();
+  if (limits[res] !== undefined) return limits[res];
+  return barsConfig.find(b => b.key === res)?.max ?? 12;
+}
+
+function p986Regain(res, n) {
+  const cur = Number(loadState(res, 0)) || 0;
+  saveState(res, Math.max(cur, Math.min(cur + n, p986MaxFor(res))));
+}
+
+// ── Rendering ──
+function p986CostHtml(units) {
+  return units.map(u => {
+    if (!u.pick) return `<span class="cost-item">${p986TokenImg(u.token, 'cost-icon')}</span>`;
+    const icon = u.res ? P986_RESOURCE_TOKEN[u.res] : u.token;
+    const blank = u.alt ? '' : `<option value="">${u.x ? 'X' : '1'} - choose…</option>`;
+    const opts = u.options.map(r => `<option value="${r}" ${u.res === r ? 'selected' : ''}>${r === 'channel' ? 'Channel' : p986Cap(r)}</option>`).join('');
+    return `<span class="cost-pick ${u.res ? 'filled' : 'empty'}${u.optional ? ' optional' : ''}">` +
+      `${p986TokenImg(icon, 'cost-icon')}<select data-unit="${u.key}" aria-label="Choose resource">${blank}${opts}</select></span>`;
+  }).join('');
+}
+
+/** Regain choices only exist when the options are joined by "or" (Regenerate). */
+function p986IsChoice(segments) {
+  return segments.length > 1 && segments.some(s => s.orConnector);
+}
+
+function renderChoiceToggles(html, spellName) {
+  const matches = p986ChoiceSegments(html);
+  if (!p986IsChoice(matches)) return html;
+  const chosen = choiceToggles[spellName];
+  let active = matches.findIndex(s => s.imgs.includes(`alt="${chosen}"`));
+  if (active < 0) active = 0;
   let out = html;
   for (let i = matches.length - 1; i >= 0; i--) {
     const seg = matches[i];
-    const stateClass = i === activeIdx ? 'choice-active' : 'choice-inactive';
-    const altMatch = seg.imgs.match(/alt=['"]([^'"]+)['"]/i);
-    const resourceType = altMatch ? altMatch[1].toLowerCase() : 'unknown';
-    const inner = seg.order === 'ja'
-      ? seg.imgs.trim() + seg.keyword
-      : seg.keyword + seg.imgs.trim();
-    const replacement = seg.orConnector +
-      '<span class="choice-toggle ' + stateClass + '" data-spell="' + encodeURIComponent(spellName) +
-      '" data-segment-index="' + i + '" data-resource="' + resourceType + '">' + inner + '</span>';
-    out = out.slice(0, seg.start) + replacement + out.slice(seg.end);
+    const resource = (seg.imgs.match(/alt="([^"]+)"/) || [])[1] || 'unknown';
+    const inner = seg.order === 'ja' ? seg.imgs.trim() + seg.keyword : seg.keyword + ' ' + seg.imgs.trim();
+    out = out.slice(0, seg.start) + seg.orConnector +
+      `<span class="choice-toggle ${i === active ? 'choice-active' : 'choice-inactive'}" data-resource="${resource}">${inner}</span>` +
+      out.slice(seg.end);
   }
   return out;
 }
 
-/** Click handler for .choice-toggle elements (wired via event delegation). */
-function handleChoiceToggleClick(e) {
-  const toggle = e.target.closest('.choice-toggle');
-  if (!toggle) return;
-  e.stopPropagation();
-  const spellName = decodeURIComponent(toggle.dataset.spell);
-  const resource = toggle.dataset.resource;
-
-  setSpellChoice(spellName, resource);
-
-  // Update DOM siblings: this spell's choice toggles are siblings within the
-  // same .spell-description container.
-  const container = toggle.closest('.spell-description') || toggle.parentElement;
-  if (container) {
-    container.querySelectorAll(`.choice-toggle[data-spell="${encodeURIComponent(spellName)}"]`).forEach(el => {
-      el.classList.toggle('choice-active', el === toggle);
-      el.classList.toggle('choice-inactive', el !== toggle);
+function p986DescriptionHtml(spell) {
+  const name = spell.name;
+  const desc = p986Description(spell);
+  let payIndex = 0;
+  const html = p986Lines(desc).map(line => {
+    let text = line.text.replace(P986_PAY_RE, (m) => {
+      const i = payIndex++;
+      const on = line.met && payToggles[`${name}_pay_${i}`];
+      return `<span class="pay-toggle ${on ? 'pay-on' : 'pay-off'}${line.met ? '' : ' pay-locked'}" data-key="pay_${i}">${m}</span>`;
     });
-  }
-}
-
-/**
- * Apply the spell's choice effect on cast. The description is parsed to
- * count how many <img> icons belong to the active choice (so "Regain GG"
- * counts as 2 life). The player's chosen resource is read from
- * choiceToggles, or the first option as the default.
- *
- * For each icon in the active segment, the matching resource pool gets
- * +1 (clamped to that bar's max). The bars are refreshed afterwards.
- */
-function applyChoiceEffect(spell) {
-  if (!spell || !spell.name) {
-    console.debug('[applyChoiceEffect] no spell name, skipping');
-    return;
-  }
-  const canonical = findSpellByName(spell.name);
-  const description = (canonical && canonical.description) || spell.description || '';
-  const normalized = expandResourcePlaceholdersToIcons(description);
-  const segments = p986ChoiceSegments(normalized);
-  if (segments.length === 0) {
-    console.debug('[applyChoiceEffect] no choice segments in "' + spell.name + '"; nothing to do');
-    return;
-  }
-
-  const chosen = getSpellChoice(spell.name);
-  let active = segments[0];
-  if (chosen) {
-    const altNeedle = new RegExp('alt=["' + "'" + ']' + chosen.toLowerCase() + '["' + "'" + ']');
-    const found = segments.find(s => altNeedle.test(s.imgs));
-    if (found) active = found;
-  }
-  const activeAlt = active.imgs.match(/alt=['"]([^'"]+)['"]/i);
-  const activeResource = activeAlt ? activeAlt[1].toLowerCase() : '?';
-
-  const imgRegex = /<img[^>]+alt=['"]([^'"]+)['"]/gi;
-  let imgMatch;
-  const resourceMap = {
-    life: 'life', stamina: 'stamina', mana: 'mana', energy: 'energy',
-    empower: 'empower', madness: 'madness', coalesce: 'coalesce'
-  };
-  let applied = 0;
-  while ((imgMatch = imgRegex.exec(active.imgs)) !== null) {
-    const alt = imgMatch[1].toLowerCase();
-    const stateKey = resourceMap[alt];
-    if (!stateKey) continue;
-    const cur = Number(loadState(stateKey, 0)) || 0;
-    const cfg = (typeof barsConfig !== 'undefined' && barsConfig.find(b => b.key === stateKey)) || null;
-    const max = cfg ? cfg.max : (cur + 1);
-    saveState(stateKey, Math.min(cur + 1, max));
-    applied++;
-  }
-  console.debug('[applyChoiceEffect] ' + spell.name + ': +' + applied + ' to ' + activeResource + ' (chosen=' + (chosen || 'default') + ')');
-  if (typeof updateAllBars === 'function') updateAllBars();
-  if (typeof updateBottomStats === 'function') updateBottomStats();
-}
-
-/**
- * Rewrite a spell description so every "Pay <img>:" segment becomes a
- * clickable <span class="pay-toggle pay-on|pay-off"> wrapper.
- * The wrapper carries data attributes used by the click handler.
- */
-function renderDescriptionWithPayToggles(description, spellName) {
-  if (!description) return description;
-  const normalized = expandResourcePlaceholdersToIcons(description);
-  let toggleIndex = 0;
-
-  // English: wrap "Pay <img>"
-  let out = normalized.replace(
-    /Pay(\s*)(<img[^>]+src=['"]([^'"]+)['"][^>]*alt=['"]([^'"]+)['"][^>]*\/?>)/gi,
-    (fullMatch, whitespace, imgTag, iconSrc, iconAlt) => {
-      if (!P986_PAY_COST_TYPES.has(String(iconAlt).toLowerCase())) return fullMatch;
-      const key = getPayToggleKey(spellName, toggleIndex);
-      const stateClass = payToggles[key] ? 'pay-on' : 'pay-off';
-      const html = '<span class="pay-toggle ' + stateClass + '" data-spell="' + encodeURIComponent(spellName) +
-        '" data-toggle-index="' + toggleIndex + '" data-icon-src="' + iconSrc +
-        '" data-icon-alt="' + iconAlt.toLowerCase() + '">Pay' + whitespace + imgTag + '</span>';
-      toggleIndex++;
-      return html;
+    if (/^Dim \(/.test(text)) {
+      text = `<span class="pay-toggle ${payToggles[name + '_dim'] ? 'pay-on' : 'pay-off'}" data-key="dim">${text}</span>`;
     }
-  );
-
-  // Japanese: wrap "<img>(と<img>)*を支払う"
-  out = out.replace(
-    /((?:<img[^>]+src=['"]([^'"]+)['"][^>]*alt=['"]([^'"]+)['"][^>]*\/?>)(?:\s*[と、・]\s*<img[^>]+>)*)(\s*を支払う)/g,
-    (fullMatch, imgRun, iconSrc, iconAlt, tail) => {
-      if (!P986_PAY_COST_TYPES.has(String(iconAlt).toLowerCase())) return fullMatch;
-      const key = getPayToggleKey(spellName, toggleIndex);
-      const stateClass = payToggles[key] ? 'pay-on' : 'pay-off';
-      const html = '<span class="pay-toggle ' + stateClass + '" data-spell="' + encodeURIComponent(spellName) +
-        '" data-toggle-index="' + toggleIndex + '" data-icon-src="' + iconSrc +
-        '" data-icon-alt="' + iconAlt.toLowerCase() + '">' + imgRun + tail + '</span>';
-      toggleIndex++;
-      return html;
+    if (/^Moonbless:/.test(text)) {
+      text = `<span class="pay-toggle ${payToggles[name + '_moon'] ? 'pay-on' : 'pay-off'}" data-key="moon">Moonbless:</span>` + text.slice(10);
     }
-  );
-
-  return renderChoiceToggles(out, spellName);
+    if (line.gated) {
+      const cls = line.met ? 'gate-met' : 'gate-off';
+      // strike only from where the gate begins ("Dash... Tinge 12: Quick.")
+      const at = line.gateStart > 0 ? text.indexOf(line.text.slice(line.gateStart, line.gateStart + 6)) : 0;
+      text = text.slice(0, Math.max(0, at)) + `<span class="${cls}">${text.slice(Math.max(0, at))}</span>`;
+    }
+    return p986Icons(text);
+  }).join('\n');
+  return renderChoiceToggles(html, name);
 }
 
-/**
- * Build the combined cost array: base spell cost + any enabled Pay costs.
- * Each Pay cost contributes {type, amount:1} matching the icon's alt text
- * (which maps to COST_ICONS keys, e.g. "stamina", "empower", "mana").
- */
-function getEffectiveCost(spell) {
-  const baseCost = spell?.cost ?? [];
-  if (!spell?.name) return baseCost;
-
-  const canonical = findSpellByName(spell.name);
-  const description = canonical?.description ?? spell.description ?? '';
-  const entries = parsePayToggleEntries(description);
-  if (entries.length === 0) return baseCost;
-
-  const extraCosts = [];
-  entries.forEach(entry => {
-    const key = getPayToggleKey(spell.name, entry.toggleIndex);
-    if (payToggles[key]) {
-      // Map the alt text to a valid cost type; fall back to 'generic'
-      const costType = entry.iconAlt.toLowerCase();
-      extraCosts.push({ type: costType, amount: 1 });
+/** Regain effects applied on cast; gated lines only when their requirement is met. */
+function applyRegainEffects(spell) {
+  const lines = p986Lines(p986Description(spell));
+  const html = lines.filter(l => l.met).map(l => p986Icons(l.text)).join('\n');
+  let segments = p986ChoiceSegments(html);
+  if (!segments.length) return;
+  if (p986IsChoice(segments)) {
+    const chosen = choiceToggles[spell.name];
+    segments = [segments.find(s => s.imgs.includes(`alt="${chosen}"`)) || segments[0]];
+  }
+  segments.forEach(seg => {
+    for (const m of seg.imgs.matchAll(/alt="([^"]+)"/g)) {
+      if (P986_RESOURCES.includes(m[1])) p986Regain(m[1], 1);
     }
   });
-
-  return [...baseCost, ...extraCosts];
+  updateAllBars();
+  updateBottomStats();
 }
 
-/**
- * Render extra cost icons for the footer, one per enabled Pay toggle.
- * Returns HTML string (empty if none toggled on).
- */
-function renderPayExtraCostIcons(spell) {
-  if (!spell?.name) return '';
-  const canonical = findSpellByName(spell.name);
-  const description = canonical?.description ?? spell.description ?? '';
-  const entries = parsePayToggleEntries(description);
-  if (entries.length === 0) return '';
+// ── Channelling ── one at a time; any other action cancels it
+let channelState = null;   // { id, name, channel, start, total, ready, timer }
+const p986CardId = (card) => card.dataset.actionName ? 'a:' + card.dataset.actionName : 's:' + card.dataset.index;
+const p986CardById = (id) => Array.from(document.querySelectorAll('#spellList .spell-slot')).find(c => p986CardId(c) === id);
 
-  let html = '';
-  entries.forEach(entry => {
-    const key = getPayToggleKey(spell.name, entry.toggleIndex);
-    if (payToggles[key]) {
-      const iconPath = COST_ICONS[entry.iconAlt.toLowerCase()] || entry.iconSrc;
-      html += `<span class="pay-extra-cost"><img src="${iconPath}" alt="${entry.iconAlt}" class="cost-icon" title="Pay: ${entry.iconAlt}" /></span>`;
+function cancelChannel() {
+  if (!channelState) return;
+  clearInterval(channelState.timer);
+  const { refresh } = channelState;
+  channelState = null;
+  refresh();
+}
+
+function startChannel(id, name, channel, refresh) {
+  cancelChannel();
+  const total = P986_CHANNEL_MS[channel] || 45000 + (channel - 3) * 10000;
+  channelState = { id, name, channel, refresh, start: Date.now(), total, ready: false };
+  channelState.timer = setInterval(() => {
+    if (!channelState) return;
+    if (Date.now() - channelState.start >= channelState.total) {
+      channelState.ready = true;
+      clearInterval(channelState.timer);
     }
-  });
-  return html;
+    channelState.refresh();
+  }, 200);
+  refresh();
 }
 
-/** Click handler wired to .pay-toggle elements via event delegation */
-function handlePayToggleClick(e) {
-  const toggle = e.target.closest('.pay-toggle');
-  if (!toggle) return;
-  e.stopPropagation();
+/** Label, progress bar and enabled state of a cast/use button. No overrides: unmet means disabled. */
+function p986PaintButton(btn, id, name, summary, idleLabel, blocked) {
+  const mine = channelState && channelState.id === id && channelState.name === name;
+  const span = btn.querySelector('span');
+  btn.classList.remove('focusing', 'focus-ready', 'disabled');
+  btn.style.removeProperty('--focus-pct');
+  btn.disabled = false;
+  btn.title = '';
+  if (mine && !channelState.ready) {
+    const left = channelState.total - (Date.now() - channelState.start);
+    btn.classList.add('focusing');
+    btn.disabled = true;
+    btn.style.setProperty('--focus-pct', Math.min(100, 100 - left / channelState.total * 100).toFixed(1) + '%');
+    span.textContent = `Focusing… ${Math.max(0, Math.ceil(left / 1000))}s`;
+  } else {
+    span.textContent = mine ? 'Cast' : (summary.channel ? 'Focus' : idleLabel);
+    const why = blocked || (summary.unfilled ? 'Choose a resource for each blank cost'
+      : summary.short.length ? 'Not enough: ' + summary.short.join(', ') : '');
+    if (why) { btn.classList.add('disabled'); btn.disabled = true; btn.title = why; }
+    else if (mine) btn.classList.add('focus-ready');
+  }
+  fitCastBtn(btn);
+}
 
-  const spellName = decodeURIComponent(toggle.dataset.spell);
-  const toggleIndex = parseInt(toggle.dataset.toggleIndex, 10);
-  const key = getPayToggleKey(spellName, toggleIndex);
+// ── Buttons ──
+function p986CardSpell(card) {
+  const action = card.dataset.actionName;
+  if (action) return spellDB[action] || null;
+  return spells[+card.dataset.index] || null;
+}
 
-  // Flip the state
-  payToggles[key] = !payToggles[key];
-  saveState('payToggles', payToggles);
+const p986Unmet = (spell) => p986Lines(p986Description(spell)).some(l => l.castGate && !l.met)
+  ? 'You do not meet its requirement' : '';
 
-  const isOn = payToggles[key];
-  toggle.classList.toggle('pay-on', isOn);
-  toggle.classList.toggle('pay-off', !isOn);
+function p986RefreshButton(card) {
+  const btn = card.querySelector('.spell-cast-btn');
+  const spell = p986CardSpell(card);
+  if (!btn || !spell?.name) return;
+  p986PaintButton(btn, p986CardId(card), spell.name, p986Summarise(p986CostUnits(spell)),
+    card.dataset.actionName ? 'Use' : 'Cast', p986Unmet(spell));
+}
 
-  // Update the spell footer for this card (both spell-slot and action-slot)
-  const card = toggle.closest('.spell-slot, .action-slot');
+function p986Flash(id, label) {
+  const btn = p986CardById(id)?.querySelector('.spell-cast-btn');
+  if (!btn) return;
+  btn.querySelector('span').textContent = label;
+  btn.style.background = 'rgba(76, 175, 80, 0.6)';
+  fitCastBtn(btn);
+  setTimeout(() => {
+    btn.style.background = '';
+    const card = btn.closest('.spell-slot');
+    if (card) p986RefreshButton(card);
+  }, 1000);
+}
+
+function p986Cast(card) {
+  const spell = p986CardSpell(card);
+  if (!spell?.name) return;
+  const id = p986CardId(card);
+  const verb = card.dataset.actionName ? 'Use' : 'Cast';
+  const summary = p986Summarise(p986CostUnits(spell));
+  if (summary.unfilled || summary.short.length || p986Unmet(spell)) { p986RefreshButton(card); return; }
+
+  const ready = channelState && channelState.id === id && channelState.name === spell.name && channelState.ready;
+  if (summary.channel && !ready) {
+    startChannel(id, spell.name, summary.channel, () => {
+      const current = p986CardById(id);
+      if (current) p986RefreshButton(current);
+    });
+    return;
+  }
+  // any other action breaks a different channel
+  if (channelState && !ready) cancelChannel();
+
+  if (!summary.madness && !castWarningDisabled && !confirm(`${verb} "${spell.name}"?`)) return;
+
+  if (summary.madness) { p986CastMadness(spell, summary, id); return; }
+
+  cancelChannel();
+  p986Spend(summary.totals);
+  applyRegainEffects(spell);
+  p986RefreshAllCards();
+  p986Flash(id, verb === 'Use' ? 'Used!' : '✓ Cast!');
+}
+
+/** Madness is verified and deducted by the Host. */
+function p986CastMadness(spell, summary, id) {
+  if (!activeSessionCode || !activePlayerSlot) {
+    alert('You must be in a session for the Host to resolve Madness costs.\nJoin a session first.');
+    return;
+  }
+  if (!castWarningDisabled &&
+      !confirm(`Cast "${spell.name}"?\nThis costs ${summary.madness} Madness — the Host will verify and deduct it.`)) return;
+
+  cancelChannel();
+  p986Spend(summary.totals);
+
+  const path = `sessions/${activeSessionCode}/players/${activePlayerSlot}`;
+  db.ref(`${path}/madnessCastRequest`).set({ spellName: spell.name, madnessCost: summary.madness, consumeAll: false });
+  const resultRef = db.ref(`${path}/madnessCastResult`);
+  const timeout = setTimeout(() => {
+    resultRef.off('value', onResult);
+    alert(`No response from Host for "${spell.name}".\nThe Host may not be connected.`);
+  }, 8000);
+
+  function onResult(snap) {
+    const result = snap.val();
+    if (!result) return;
+    clearTimeout(timeout);
+    resultRef.off('value', onResult);
+    resultRef.remove();
+    if (result.success) {
+      applyRegainEffects(spell);
+      p986Flash(id, '✓ Cast!');
+    } else {
+      alert(`Cannot cast "${spell.name}" — insufficient Madness!\n(Host reports: ${result.remaining ?? '?'} Madness available, need ${result.needed ?? summary.madness})`);
+      Object.entries(summary.totals).forEach(([res, n]) => p986Regain(res, n));
+      updateAllBars();
+      updateBottomStats();
+    }
+  }
+  resultRef.on('value', onResult);
+}
+
+// ── Card events ──
+function p986RefreshCard(card) {
+  const spell = p986CardSpell(card);
+  if (!spell?.name) return;
+  const units = p986CostUnits(spell);
+  card.querySelector('.spell-description').innerHTML = p986DescriptionHtml(spell);
+  card.querySelector('.spell-cost').innerHTML = p986CostHtml(units);
+  // changing the cost mid-channel changes the wait, so the channel is lost
+  if (channelState && channelState.id === p986CardId(card) && p986Summarise(units).channel !== channelState.channel) {
+    cancelChannel();
+  }
+  p986RefreshButton(card);
+}
+
+function p986RefreshAllCards() {
+  document.querySelectorAll('#spellList .spell-slot').forEach(p986RefreshCard);
+}
+
+function p986OnCardClick(e) {
+  const card = e.target.closest('.spell-slot');
   if (!card) return;
-
-  // Rebuild the footer extra-cost icons
-  const footerDiv = card.querySelector('.spell-footer');
-  if (footerDiv) {
-    // Remove existing pay-extra-cost spans
-    footerDiv.querySelectorAll('.pay-extra-cost').forEach(el => el.remove());
-
-    // Find the spell object — works for both spell-slots (data-index) and action-slots (data-action-name)
-    const indexAttr = card.dataset.index;
-    const index = (indexAttr !== undefined && indexAttr !== '') ? +indexAttr : null;
-    const spell = (index !== null && !isNaN(index))
-      ? spells[index]
-      : (card.dataset.actionName ? (findSpellByName(card.dataset.actionName) || { name: card.dataset.actionName, cost: [] }) : null);
-
-    if (spell?.name) {
-      // Rebuild extra-cost icons (always, whether toggling on or off)
-      const extraHtml = renderPayExtraCostIcons(spell);
-      const temp = document.createElement('div');
-      temp.innerHTML = extraHtml;
-      while (temp.firstChild) footerDiv.appendChild(temp.firstChild);
-
-      // Update cast button disabled state based on effective cost (unconditional)
-      const castBtn = card.querySelector('.spell-cast-btn');
-      if (castBtn) {
-        const effectiveCost = getEffectiveCost(spell);
-        const canAfford = canAffordSpell(effectiveCost);
-        castBtn.classList.toggle('disabled', !canAfford);
-        castBtn.disabled = !canAfford;
-      }
-    }
+  const spell = p986CardSpell(card);
+  if (!spell?.name) return;
+  if (e.target.closest('.spell-cast-btn')) {
+    e.stopPropagation();
+    const btn = e.target.closest('.spell-cast-btn');
+    if (!btn.disabled) p986Cast(card);
+    return;
   }
+  const toggle = e.target.closest('.pay-toggle');
+  if (toggle) {
+    e.stopPropagation();
+    if (toggle.classList.contains('pay-locked')) return;
+    const key = `${spell.name}_${toggle.dataset.key}`;
+    payToggles[key] = !payToggles[key];
+    saveState('payToggles', payToggles);
+    p986RefreshCard(card);
+    return;
+  }
+  const choice = e.target.closest('.choice-toggle');
+  if (choice) {
+    e.stopPropagation();
+    choiceToggles[spell.name] = choice.dataset.resource;
+    saveState('choiceToggles', choiceToggles);
+    p986RefreshCard(card);
+  }
+}
+
+function p986OnCardChange(e) {
+  const select = e.target.closest('select[data-unit]');
+  const card = select?.closest('.spell-slot');
+  const spell = card && p986CardSpell(card);
+  if (!spell?.name) return;
+  const picks = costPicks[spell.name] || (costPicks[spell.name] = {});
+  if (select.value) picks[select.dataset.unit] = select.value;
+  else {
+    delete picks[select.dataset.unit];
+    // clearing an X also clears the ones that followed it
+    const n = select.dataset.unit.match(/^x(\d+)$/);
+    if (n) Object.keys(picks).forEach(k => { if (/^x\d+$/.test(k) && Number(k.slice(1)) > Number(n[1])) delete picks[k]; });
+  }
+  saveState('costPicks', costPicks);
+  p986RefreshCard(card);
 }
 
 function renderSpells() {
   const config = getSpellSlotConfig();
-  const maxSlots = getMaxSpellSlots();
   const legendaryCount = config.legendarySlots;
 
-  const currentCount = getCurrentSpellCount();
   const capacityEl = document.getElementById('mindCapacity');
   if (capacityEl) {
-    const isFull = currentCount >= maxSlots;
-    capacityEl.innerHTML = `Spells: <span class="${isFull ? 'capacity-full' : ''}">${currentCount} / ${maxSlots}</span>`;
+    const current = spells.slice(legendaryCount).filter(s => s?.name).length;
+    capacityEl.innerHTML = `Spells: <span class="${current >= config.regularSlots ? 'capacity-full' : ''}">${current} / ${config.regularSlots}</span>`;
   }
 
-  spellList.innerHTML = '';
+  let html = `<div class="spell-section-title">Mind${legendaryCount > 1 ? 's' : ''}</div>`;
+  for (let i = 0; i < legendaryCount; i++) html += createSpellCard(i, spells[i] || {}, true);
 
-  // Render legendary slots
-  spellList.innerHTML = `<div class="spell-section-title">Mind${legendaryCount > 1 ? 's' : ''}</div>`;
-  for (let i = 0; i < legendaryCount; i++) {
-    spellList.innerHTML += createSpellCard(i, spells[i] || {}, true);
-  }
-
-  // Define the basic actions that all players can perform (indellible)
-  const basicActions = [
-    "Sprint, Dash, Run",
-    "Throw, Climb, Steal, Hide",
-    "Jump, Attack, Dodge, Evade",
-    "Enhance",
-    "Regenerate"
-  ];
-
-  // Load saved toggle state (default to true/expanded)
+  const basicActions = ['Sprint, Dash, Run', 'Throw, Climb, Steal, Hide', 'Jump, Attack, Dodge, Evade', 'Enhance', 'Regenerate'];
   const actionsExpanded = loadState('actionsExpanded', true);
-
-  // Build the toggle and actions container HTML string first, then assign once
-  // The toggle is now INSIDE the Spells section, not a separate section
-  // When collapsed, actions are hidden but the toggle is still visible
-  let actionsHtml = `
+  html += `
     <div class="spells-actions-toggle ${actionsExpanded ? 'expanded' : ''}" id="spellsActionsToggle" onclick="toggleSpellsActions()">
       <span class="spells-label">Spells</span>
       <span class="actions-label">~ Actions</span>
@@ -12570,303 +12533,112 @@ function renderSpells() {
     </div>
     <div id="actionsContainer" class="actions-container ${actionsExpanded ? 'expanded' : ''}">
   `;
+  basicActions.forEach(name => {
+    html += createActionCard(spellDB[name] || { name, description: '', primaryType: 'Basic', secondaryType: '' });
+  });
+  html += '</div>';
 
-  // Append all action cards to the string
-  for (const actionName of basicActions) {
-    const actionData = spellDB[actionName] || { name: actionName, description: '', primaryType: 'Basic', secondaryType: '' };
-    actionsHtml += createActionCard(actionData);
-  }
+  // every filled slot stays visible, even if an attribute has since dropped
+  for (let i = legendaryCount; i < spells.length; i++) html += createSpellCard(i, spells[i] || {}, false);
 
-  // Close the actions container
-  actionsHtml += '</div>';
-
-  // Now append the entire block at once
-  spellList.innerHTML += actionsHtml;
-
-  // Render regular spell slots (merged into same "Spells" section as actions)
-  // The "Spells" section title is now combined with the actions toggle
-  for (let i = legendaryCount; i < spells.length && i < maxSlots; i++) {
-    spellList.innerHTML += createSpellCard(i, spells[i] || {}, false);
-  }
-
+  spellList.innerHTML = html;
   bindSpellEvents();
-  bindActionEvents();
   updateAddSpellButtonState();
 }
 
 function createSpellCard(index, data = {}, isLegendary = false) {
-  const hasImage = data.image ? 'has-image' : '';
-  const isLocked = data.locked ? 'locked' : '';
-  const isPrefilled = data.prefilled ? 'prefilled' : '';
-  const imgContent = data.image 
-    ? `<img src="${data.image}" alt="${data.name || 'Spell'}" />`
+  const card = p986DbSpell(data) || {};
+  const image = data.image || card.image;
+  const imgContent = image
+    ? `<img src="${image}" alt="${data.name || 'Spell'}" />`
     : `<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke-width="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>`;
-  
-  // Special placeholder for The Wand
-  const artefact = getCurrentArtefact();
   let placeholder = isLegendary ? 'NEW LEGENDARY SPELL' : 'NEW SPELL';
-  if (isLegendary && artefact === "The Wand") {
-    placeholder = 'ENTER ANY NON-LEGENDARY SPELL';
-  }
-  
-  const typeLabel = data.primaryType && data.secondaryType 
-    ? `${data.primaryType} — ${data.secondaryType}` 
-    : (data.type || (isLegendary ? 'Legendary Spell' : 'Regular Spell'));
-  
-  const costHtml = data.cost ? renderCostIcons(data.cost) : '';
-  const effectiveCost = getEffectiveCost(data);
-  const canCast = data.name && canAffordSpell(effectiveCost);
-  const showDelete = !data.locked;
-
-  // Render description with Pay-toggle wrappers (only if spell has a name)
-  const canonical = data.name ? (findSpellByName(data.name) || data) : data;
-  const descRaw = canonical?.description ?? data.description ?? '—';
-  const descHtml = data.name
-    ? renderDescriptionWithPayToggles(descRaw, data.name)
-    : (descRaw || '—');
-
-  // Extra cost icons for any already-toggled Pay options
-  const payExtraHtml = data.name ? renderPayExtraCostIcons(data) : '';
+  if (isLegendary && getCurrentArtefact() === 'The Wand') placeholder = 'ENTER ANY NON-LEGENDARY SPELL';
+  const primary = card.primaryType || data.primaryType;
+  const secondary = card.secondaryType || data.secondaryType;
+  const typeLabel = primary && secondary ? `${primary} — ${secondary}` : (data.type || (isLegendary ? 'Legendary Spell' : 'Regular Spell'));
 
   return `
   <div class="spell-slot${isLegendary ? ' legendary' : ''}" data-index="${index}" data-spell-name="${data.name || ''}">
     <div class="spell-left-column">
-      <div class="spell-image ${hasImage}">${imgContent}</div>
-      ${data.name ? `<button class="spell-cast-btn ${canCast ? '' : 'disabled'}" ${canCast ? '' : 'disabled'}><span>${getChannelAmount(data) > 0 ? 'Focus' : 'Cast'}</span></button>` : ''}
+      <div class="spell-image ${image ? 'has-image' : ''}">${imgContent}</div>
+      ${data.name ? '<button class="spell-cast-btn"><span>Cast</span></button>' : ''}
     </div>
     <div class="spell-info">
-      <input class="spell-name ${isLocked}" placeholder="${placeholder}" value="${data.name || ''}" ${isLocked ? 'readonly' : ''} />
+      <input class="spell-name ${data.locked ? 'locked' : ''}" placeholder="${placeholder}" value="${data.name || ''}" ${data.locked ? 'readonly' : ''} />
       <div class="spell-type">${typeLabel}</div>
       <div class="spell-subtitle">${data.subtitle || ''}</div>
-      <div class="spell-description">${descHtml}</div>
-      <div class="spell-footer">
-        <div class="spell-cost">${costHtml}</div>
-        ${payExtraHtml}
-      </div>
+      <div class="spell-description">${data.name ? p986DescriptionHtml(data) : '—'}</div>
+      <div class="spell-footer"><div class="spell-cost">${p986CostHtml(p986CostUnits(data))}</div></div>
     </div>
     <button class="spell-confirm-btn"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></button>
-    <button class="spell-delete-btn" style="${showDelete ? '' : 'display:none'}"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <button class="spell-delete-btn" style="${data.locked ? 'display:none' : ''}"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
   </div>`;
 }
 
-/**
- * Create a card for basic actions (indellible, no delete button)
- * These are always available to all players
- */
+/** Basic actions: always available, no delete button. */
 function createActionCard(data = {}) {
-  const hasImage = data.image ? 'has-image' : '';
   const imgContent = data.image
     ? `<img src="${data.image}" alt="${data.name || 'Action'}" />`
     : `<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" stroke-width="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>`;
-
-  const typeLabel = data.primaryType && data.secondaryType
-    ? `${data.primaryType} — ${data.secondaryType}`
-    : (data.type || 'Basic Action');
-
-  const costHtml = data.cost ? renderCostIcons(data.cost) : '';
-  const effectiveCost = getEffectiveCost(data);
-  const canCast = data.name && canAffordSpell(effectiveCost);
-
-  // Render description with Pay-toggle wrappers, then layer choice
-  // toggles on top so action cards (Regenerate, etc.) also get the
-  // "Regain … or regain … or regain …" interactive segments. Without
-  // this, the action card would show the placeholder text as inert
-  // prose and the player would have no way to pick life vs stamina vs
-  // energy for an action-based Regenerate.
-  const descRaw = data.description || '—';
-  let descHtml = data.name
-    ? renderDescriptionWithPayToggles(descRaw, data.name)
-    : descRaw;
-  // Choice toggles are already applied by renderDescriptionWithPayToggles.
-  const payExtraHtml = data.name ? renderPayExtraCostIcons(data) : '';
-
+  const typeLabel = data.primaryType && data.secondaryType ? `${data.primaryType} — ${data.secondaryType}` : (data.type || 'Basic Action');
   return `
   <div class="spell-slot action-slot" data-action-name="${data.name || ''}">
     <div class="spell-left-column">
-      <div class="spell-image ${hasImage}">${imgContent}</div>
-      ${data.name ? `<button class="spell-cast-btn ${canCast ? '' : 'disabled'}" ${canCast ? '' : 'disabled'}>Use</button>` : ''}
+      <div class="spell-image ${data.image ? 'has-image' : ''}">${imgContent}</div>
+      <button class="spell-cast-btn"><span>Use</span></button>
     </div>
     <div class="spell-info">
       <div class="spell-name-display">${data.name || ''}</div>
       <div class="spell-type">${typeLabel}</div>
-      <div class="spell-description">${descHtml}</div>
-      <div class="spell-footer">
-        <div class="spell-cost">${costHtml}</div>
-        ${payExtraHtml}
-      </div>
+      <div class="spell-description">${p986DescriptionHtml(data)}</div>
+      <div class="spell-footer"><div class="spell-cost">${p986CostHtml(p986CostUnits(data))}</div></div>
     </div>
-    <!-- No delete button for basic actions - they are indellible -->
   </div>`;
 }
 
-/**
- * Toggle the visibility of the basic actions container
- * "Spells" stays visible, "~ Actions" becomes bold yellow when expanded
- */
-let toggleLocked = false; // Prevent double-fire from onclick + addEventListener
+/** Toggle the basic actions container. */
+let toggleLocked = false;
 function toggleSpellsActions() {
-  // Prevent rapid double-firing
-  if (toggleLocked) {
-    console.log('toggleSpellsActions: blocked (locked)');
-    return;
-  }
+  if (toggleLocked) return;
   toggleLocked = true;
   setTimeout(() => { toggleLocked = false; }, 100);
-
   const container = document.getElementById('actionsContainer');
   const toggle = document.getElementById('spellsActionsToggle');
-
-  // Debug: check if elements exist
-  if (!container) {
-    console.log('toggleSpellsActions: actionsContainer NOT FOUND');
-    console.log('Available IDs:', ['spellsActionsToggle', 'spellList', 'mindOverlay'].map(id => `${id}: ${document.getElementById(id) ? 'exists' : 'null'}`));
-    // Try finding by partial match
-    const allIds = document.querySelectorAll('[id]');
-    console.log('All element IDs containing "action":',
-      Array.from(allIds).filter(el => el.id.includes('action') || el.id.includes('Action')).map(el => el.id));
-  }
-  if (!toggle) {
-    console.log('toggleSpellsActions: spellsActionsToggle NOT FOUND');
-  }
-
-  if (!container || !toggle) {
-    console.log('toggleSpellsActions: elements not found', { container, toggle });
-    return;
-  }
-
-  const isCollapsed = !container.classList.contains('expanded');
-
-  if (isCollapsed) {
-    container.classList.add('expanded');
-    toggle.classList.add('expanded');
-    saveState('actionsExpanded', true); // Persist state
-  } else {
-    container.classList.remove('expanded');
-    toggle.classList.remove('expanded');
-    saveState('actionsExpanded', false); // Persist state
-  }
-}
-
-/**
- * Bind click events for basic action cards (NOT the toggle - it's handled by onclick attribute)
- */
-function bindActionEvents() {
-  // Note: The "Spells ~ Actions" toggle already has onclick="toggleSpellsActions()" in HTML
-  // DO NOT add another event listener here to avoid double-firing
-
-  document.querySelectorAll('.action-slot').forEach(card => {
-    const castBtn = card.querySelector('.spell-cast-btn');
-    const imageDiv = card.querySelector('.spell-image');
-    const actionName = card.dataset.actionName;
-
-    // Cast/use button click
-    if (castBtn) {
-      castBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        if (castBtn.classList.contains('disabled')) return;
-
-        const actionData = spellDB[actionName];
-        if (actionData && actionData.cost) {
-          // Handle action use - check and deduct costs
-          handleActionUse(actionName, actionData);
-        }
-      });
-    }
-
-    // Image click for zoom
-    if (imageDiv) {
-      imageDiv.addEventListener('click', () => {
-        const actionData = spellDB[actionName];
-        if (!actionData?.name) return;
-        const imgEl = imageDiv.querySelector('img');
-        if (imgEl?.src) openZoom(imgEl.src, actionData.name);
-      });
-    }
-  });
-}
-
-/**
- * Handle using a basic action - check costs and deduct resources
- */
-function handleActionUse(actionName, actionData) {
-  if (!actionData.cost) return;
-
-  // Build effective cost including any toggled Pay options
-  const effectiveCost = getEffectiveCost(actionData);
-
-  // Check if player can afford the action
-  if (!canAffordSpell(effectiveCost)) {
-    alert('Not enough resources to use this action!');
-    return;
-  }
-
-  // Show confirmation
-  if (!castWarningDisabled) {
-    if (!confirm(`Use "${actionName}"?`)) return;
-  }
-
-  // Deduct costs
-  deductSpellCost(effectiveCost);
-
-  // Apply any spell-choice effect (e.g. Regenerate's "regain 2 of chosen
-  // resource"). Action cards go through the same description-rendering
-  // pipeline as spell cards, so a Regenerate action has the same
-  // "Regain … or regain … or regain …" segments and the player's most
-  // recent click on one of those toggles drives which resource gets the
-  // +N bump. This mirrors the spell-slot cast flow above.
-  applyChoiceEffect(actionData);
-
-  // Visual feedback
-  const actionSlot = document.querySelector(`.action-slot[data-action-name="${actionName}"]`);
-  if (actionSlot) {
-    const castBtn = actionSlot.querySelector('.spell-cast-btn');
-    if (castBtn) {
-      const originalText = castBtn.textContent;
-      castBtn.textContent = "Used!";
-      castBtn.style.background = "rgba(76, 175, 80, 0.6)";
-      setTimeout(() => {
-        castBtn.textContent = originalText;
-        castBtn.style.background = "";
-      }, 1000);
-    }
-  }
-
-  console.log(`Used action: ${actionName}`);
+  if (!container || !toggle) return;
+  const open = !container.classList.contains('expanded');
+  container.classList.toggle('expanded', open);
+  toggle.classList.toggle('expanded', open);
+  saveState('actionsExpanded', open);
 }
 
 function bindSpellEvents() {
-  // Wire pay-toggle clicks via delegation on the whole spell list (once per render)
-  if (spellList._payToggleListener) {
-    spellList.removeEventListener('click', spellList._payToggleListener);
+  if (!spellList._p986Bound) {
+    spellList.addEventListener('click', p986OnCardClick);
+    spellList.addEventListener('change', p986OnCardChange);
+    spellList._p986Bound = true;
   }
-  spellList._payToggleListener = handlePayToggleClick;
-  spellList.addEventListener('click', spellList._payToggleListener);
 
-  // Wire choice-toggle clicks via delegation on the whole spell list
-  // (one listener covers all spells, just like pay-toggle).
-  if (spellList._choiceToggleListener) {
-    spellList.removeEventListener('click', spellList._choiceToggleListener);
-  }
-  spellList._choiceToggleListener = handleChoiceToggleClick;
-  spellList.addEventListener('click', spellList._choiceToggleListener);
-
-  document.querySelectorAll('.spell-slot').forEach(card => {
-    // Action-slots share .spell-slot but have no name input — handled by bindActionEvents()
+  spellList.querySelectorAll('.spell-slot').forEach(card => {
+    const imageDiv = card.querySelector('.spell-image');
+    imageDiv.addEventListener('click', () => {
+      const spell = p986CardSpell(card);
+      const imgEl = imageDiv.querySelector('img');
+      if (spell?.name && imgEl?.src) openZoom(imgEl.src, spell.name);
+    });
+    p986RefreshButton(card);
+    requestAnimationFrame(() => { const b = card.querySelector('.spell-cast-btn'); if (b) fitCastBtn(b); });
     if (card.classList.contains('action-slot')) return;
 
     const index = +card.dataset.index;
     const nameInput = card.querySelector('.spell-name');
     const confirmBtn = card.querySelector('.spell-confirm-btn');
     const deleteBtn = card.querySelector('.spell-delete-btn');
-    const castBtn = card.querySelector('.spell-cast-btn');
-    const imageDiv = card.querySelector('.spell-image');
-    
-    // Name input for learning new spells
+
     nameInput.addEventListener('input', () => {
       const hasChange = nameInput.value.trim() !== (spells[index]?.name || '');
       confirmBtn.classList.toggle('visible', hasChange && nameInput.value.trim().length > 0);
     });
-    
     nameInput.addEventListener('keydown', e => {
       if (e.key === 'Enter') {
         e.preventDefault();
@@ -12874,546 +12646,158 @@ function bindSpellEvents() {
         nameInput.blur();
       }
     });
-    
-    // Spell image: zoom if has image
-    if (imageDiv) {
-      imageDiv.addEventListener('click', () => {
-        const spell = spells[index];
-        if (!spell?.name) return;
-        const imgEl = imageDiv.querySelector('img');
-        if (imgEl?.src) openZoom(imgEl.src, spell.name);
-      });
-    }
-
     confirmBtn.onclick = () => saveSpell(index, nameInput.value.trim());
-    
-    // Delete (forget) spell
     if (deleteBtn) {
       deleteBtn.onclick = () => {
         const spell = spells[index];
         if (spell?.locked) return;
-        const spellName = spell?.name || 'this spell';
-        if (confirm(`Forget ${spellName}?`)) {
-          spells[index] = {};
-          saveState('spells', spells);
-          renderSpells();
-        }
+        if (!confirm(`Forget ${spell?.name || 'this spell'}?`)) return;
+        cancelChannel();
+        spells[index] = index < getLegendarySlotCount() ? { name: '', isLegendary: true } : {};
+        saveState('spells', spells);
+        renderSpells();
       };
-    }
-    
-    // Cast spell
-    if (castBtn) {
-      castBtn.onclick = () => handleCastSpell(index);
-      // Fit the label text to the fixed button size
-      requestAnimationFrame(() => fitCastBtn(castBtn));
-    }
-
-    // Restore any active focus state for this slot (survives re-renders)
-    const focusState = focusingSpells.get(index);
-    if (focusState && castBtn) {
-      const spanEl = castBtn.querySelector('span') || castBtn;
-      if (focusState.ready) {
-        castBtn.classList.remove('focusing', 'disabled');
-        castBtn.classList.add('focus-ready');
-        spanEl.textContent = 'Cast';
-        castBtn.disabled = false;
-      } else {
-        castBtn.classList.add('focusing');
-        castBtn.disabled = true;
-        // tick() will update text/bar on next interval
-      }
     }
   });
 }
 
-/* ========= CASTING LOGIC ========= */
+/** Scathe's Memo hook wraps this name. */
 function castSpell(index) {
-  const spell = spells[index];
-  if (!spell || !spell.cost) return;
-
-  // 1. Check stamina cost
-  const staminaCostObj = spell.cost.find(c => c.type === 'stamina');
-  const staminaCost = staminaCostObj ? staminaCostObj.amount : 0;
-  
-  if (stamina < staminaCost) {
-    alert("Not enough Stamina!");
-    return;
-  }
-
-  // 2. Check Heart costs
-  const heartsToRemove = [];
-  let success = true;
-
-  for (const c of spell.cost) {
-    if (c.type === 'stamina') continue;
-
-    if (c.type === 'generic') {
-      let found = 0;
-      for (let i = hearts.length - 1; i >= 0; i--) {
-        if (!heartsToRemove.includes(i)) {
-          heartsToRemove.push(i);
-          found++;
-          if (found >= c.amount) break;
-        }
-      }
-      if (found < c.amount) { success = false; break; }
-    } 
-    else if (c.type === 'choice') {
-      let found = 0;
-      // Look for any heart that matches the allowed options
-      for (let i = hearts.length - 1; i >= 0; i--) {
-        if (c.options.includes(hearts[i].type) && !heartsToRemove.includes(i)) {
-          heartsToRemove.push(i);
-          found++;
-          if (found >= c.amount) break;
-        }
-      }
-      if (found < c.amount) { success = false; break; }
-    }
-    else if (c.type === 'x') {
-      for (let i = 0; i < hearts.length; i++) {
-        if (!heartsToRemove.includes(i)) heartsToRemove.push(i);
-      }
-    } 
-    else {
-      // Specific color
-      let found = 0;
-      for (let i = hearts.length - 1; i >= 0; i--) {
-        if (hearts[i].type === c.type && !heartsToRemove.includes(i)) {
-          heartsToRemove.push(i);
-          found++;
-          if (found >= c.amount) break;
-        }
-      }
-      if (found < c.amount) { success = false; break; }
-    }
-  }
-
-  if (!success) {
-    alert("Not enough Hearts of the required types!");
-    return;
-  }
-  
-  // 3. Deduct resources
-  stamina -= staminaCost;
-  
-  // Remove hearts (highest index first to maintain array order)
-  heartsToRemove.sort((a, b) => b - a);
-  heartsToRemove.forEach(idx => hearts.splice(idx, 1));
-
-  // 4. Save and Update UI
-  saveState('stamina', stamina);
-  saveState('hearts', hearts);
-  renderStats();
-  renderHearts();
-  
-  const spellCard = document.querySelectorAll('.spell-card')[index];
-  if (spellCard) {
-    spellCard.classList.add('cast-flash');
-    setTimeout(() => spellCard.classList.remove('cast-flash'), 500);
-  }
+  const card = document.querySelector(`#spellList .spell-slot[data-index="${index}"]`);
+  if (card) p986Cast(card);
 }
 
-// Check if player has enough resources
-function canAffordSpell(cost, xValue = 0, genericChoice = null) {
-  if (!cost || !Array.isArray(cost)) return true;
-  
-  // Mapping spell cost types (DB) to localStorage keys (System)
-  const resourceMap = {
-    'life': 'life',
-    'stamina': 'stamina',
-    'empower': 'empower',
-    'mana': 'mana',
-    'energy': 'energy',
-    'coalesce': 'coalesce', // coalesce in cards = Coalesce in code
-    'coalesce': 'coalesce',
-    'crys': 'coalesce' // Crys also maps to coalesce
-  };
-
-  for (const c of cost) {
-    // Skip costs that aren't player resources (display but don't deduct)
-    const nonPlayerResources = [
-      'tap', 'untap', 'channel', 'ready', 'swap', 'arrow', 'action',
-      'potency', 'mastery', 'tinge', 'arcane', 'worm', 'skill', 
-      'strength', 'madness', 'armour', 'shield'
-    ];
-    if (nonPlayerResources.includes(c.type.toLowerCase())) {
-      continue;
-    }
-
-    let typeToCheck = c.type.toLowerCase();
-    let amount = c.amount || 1;
-    
-    // Handle X costs
-    if (typeToCheck === 'x') {
-      amount = xValue;
-      typeToCheck = (genericChoice || 'mana').toLowerCase();
-    } 
-    // Handle Generic costs
-    else if (typeToCheck === 'generic') {
-      typeToCheck = (genericChoice || 'mana').toLowerCase();
-    }
-
-    const storageKey = resourceMap[typeToCheck];
-    
-    // If it's a valid resource, check amount
-    if (storageKey) {
-      const current = Number(loadState(storageKey, 0)) || 0;
-      if (current < amount) return false;
-    }
-  }
-  return true;
-}
-
-// Deduct resources and update UI
-function deductSpellCost(cost, xValue = 0, genericChoice = null) {
-  if (!cost || !Array.isArray(cost)) return;
-
-  const resourceMap = {
-    'life': 'life',
-    'stamina': 'stamina',
-    'empower': 'empower',
-    'mana': 'mana',
-    'energy': 'energy',
-    'coalesce': 'coalesce',
-    'coalesce': 'coalesce',
-    'crys': 'coalesce'
-  };
-  
-  for (const c of cost) {
-    // Skip costs that aren't player resources (display but don't deduct)
-    const nonPlayerResources = [
-      'tap', 'untap', 'channel', 'ready', 'swap', 'arrow', 'action',
-      'potency', 'mastery', 'tinge', 'arcane', 'worm', 'skill', 
-      'strength', 'madness', 'armour', 'shield'
-    ];
-    if (nonPlayerResources.includes(c.type.toLowerCase())) {
-      continue;
-    }
-
-    let typeToCheck = c.type.toLowerCase();
-    let amount = c.amount || 1;
-    
-    if (typeToCheck === 'x') {
-      amount = xValue;
-      typeToCheck = (genericChoice || 'mana').toLowerCase();
-    } else if (typeToCheck === 'generic') {
-      typeToCheck = (genericChoice || 'mana').toLowerCase();
-    }
-
-    const storageKey = resourceMap[typeToCheck];
-    
-    if (storageKey) {
-      const current = Number(loadState(storageKey, 0)) || 0;
-      const newValue = Math.max(0, current - amount);
-      saveState(storageKey, newValue);
-      console.log(`Paid ${amount} ${storageKey}. New value: ${newValue}`);
-    }
-  }
-  
-  // Force UI update for all bars
-  updateAllBars();
-  updateBottomStats();
-}
-
-// Handle the button click
-// ── Cast button text fitting ──────────────────────────────────────────────────
-// Keeps the button a fixed size. Starts at the normal font size and steps down
-// until the text fits, or hits the minimum. Quick enough to run on every label change.
-const CAST_BTN_MAX_FS = 14;  // px — matches 0.9rem at 16px base
-const CAST_BTN_MIN_FS = 8;   // px — minimum readable size
-
+// Keeps the cast button a fixed size; shrinks the label until it fits.
 function fitCastBtn(btn) {
   const span = btn.querySelector('span');
   if (!span) return;
-  // Reset to max so we measure from the top
-  span.style.fontSize = CAST_BTN_MAX_FS + 'px';
-  // Available width = button inner width minus horizontal padding
-  const available = btn.clientWidth - 8; // 4px each side
-  if (span.scrollWidth <= available) return; // already fits — done
-  // Binary search between min and max
-  let lo = CAST_BTN_MIN_FS, hi = CAST_BTN_MAX_FS;
-  for (let i = 0; i < 10; i++) {
-    const mid = (lo + hi) / 2;
-    span.style.fontSize = mid + 'px';
-    if (span.scrollWidth <= available) lo = mid; else hi = mid;
+  let size = 14;
+  span.style.fontSize = size + 'px';
+  const available = btn.clientWidth - 8;
+  while (available > 0 && span.scrollWidth > available && size > 8) {
+    span.style.fontSize = --size + 'px';
   }
-  span.style.fontSize = lo + 'px';
 }
 
-// ── Focus / Channel mechanic ──────────────────────────────────────────────────
-// focusingSpells: Map of spellIndex -> { intervalId, timeoutId, totalMs, startTime }
-const focusingSpells = new Map();
+// ── Item activations ──
+const P986_ITEM_COST_RE = /^(?:(?:Pay|Channel)\s+)?((?:\{(?:stamina|life|m|mana|e|energy|empower|crys|slow|channel|madness|n\d)\}\s*&?\s*)+):/i;
 
-// Duration by channel cost amount
-const CHANNEL_WAIT_MS = { 1: 20000, 2: 35000, 3: 45000 };
-
-function getChannelAmount(spell) {
-  const cost = getEffectiveCost(spell);
-  const entry = cost.find(c => c.type === 'channel');
-  return entry ? (entry.amount || 1) : 0;
+function p986ReloadInfo(description) {
+  const reload = String(description || '').match(/Pay \{n(\d)\}[^\n]*\{ready\}/i);
+  if (!reload || !/\{exhaust\}/i.test(description)) return null;
+  const use = String(description).match(/^((?:\{[a-z0-9]+\})+):/im);
+  return { picks: Number(reload[1]), useTokens: use ? p986Tokens(use[1]) : [] };
 }
 
-function startFocus(index, btn) {
-  const spell = spells[index];
-  const channelAmt = getChannelAmount(spell);
-  const totalMs = CHANNEL_WAIT_MS[channelAmt] || 20000;
-
-  // Cancel any other ready focus spells (player can only focus one at a time)
-  interruptAllFocusExcept(index);
-
-  const startTime = Date.now();
-  focusingSpells.set(index, { startTime, totalMs });
-
-  btn.classList.remove('focus-ready', 'disabled');
-  btn.classList.add('focusing');
-  btn.disabled = true;
-
-  function tick() {
-    const state = focusingSpells.get(index);
-    if (!state) return;
-    const elapsed = Date.now() - state.startTime;
-    const pct = Math.min(100, (elapsed / state.totalMs) * 100);
-    btn.style.setProperty('--focus-pct', pct.toFixed(1) + '%');
-    const remaining = Math.ceil((state.totalMs - elapsed) / 1000);
-    (btn.querySelector('span') || btn).textContent = `Focusing… ${remaining}s`;
-    fitCastBtn(btn);
-
-    if (elapsed >= state.totalMs) {
-      clearInterval(state.intervalId);
-      focusingSpells.set(index, { ...state, ready: true });
-      btn.classList.remove('focusing');
-      btn.classList.add('focus-ready');
-      btn.style.removeProperty('--focus-pct');
-      (btn.querySelector('span') || btn).textContent = 'Cast';
-      fitCastBtn(btn);
-      btn.disabled = false;
-    }
-  }
-
-  const intervalId = setInterval(tick, 100);
-  focusingSpells.set(index, { startTime, totalMs, intervalId });
-  tick();
-}
-
-function interruptAllFocusExcept(keepIndex) {
-  focusingSpells.forEach((state, idx) => {
-    if (idx === keepIndex) return;
-    clearInterval(state.intervalId);
-    focusingSpells.delete(idx);
-    // Reset that button back to Focus state
-    const card = document.querySelector(`.spell-slot[data-index="${idx}"]`);
-    const btn = card?.querySelector('.spell-cast-btn');
-    if (btn) {
-      btn.classList.remove('focusing', 'focus-ready');
-      btn.style.removeProperty('--focus-pct');
-      (btn.querySelector('span') || btn).textContent = 'Focus';
-      fitCastBtn(btn);
-      btn.disabled = false;
-    }
+function p986ItemUnits(tokens, picks) {
+  const units = [];
+  tokens.forEach((t, i) => {
+    const n = t.match(/^n(\d)$/);
+    if (!n) { units.push({ key: 'b' + i, token: t, res: P986_TOKEN_RESOURCE[t] }); return; }
+    for (let j = 0; j < Number(n[1]); j++) units.push({ key: `b${i}_${j}`, token: 'n1', pick: true, options: P986_RESOURCES });
   });
+  p986ApplyIrisSwaps(units);
+  units.forEach(u => {
+    if (u.pick) u.res = u.options.includes(picks[u.key]) ? picks[u.key] : (u.alt ? u.options[0] : null);
+  });
+  return units;
 }
 
-function isFocusReady(index) {
-  return focusingSpells.get(index)?.ready === true;
-}
+const p986ItemCard = (index) => document.querySelector(`.inventory-item[data-index="${index}"]`);
+const p986EquipUnmet = (card) =>
+  card.querySelector('.inv-description .requirement-unmet')?.textContent.match(/^\s*(Equip|装備)/)
+    ? 'You do not meet its equip requirement' : '';
 
-function clearFocusState(index) {
-  const state = focusingSpells.get(index);
-  if (state) {
-    clearInterval(state.intervalId);
-    focusingSpells.delete(index);
-  }
-}
-
-function handleCastSpell(index) {
-  const spell = spells[index];
-  if (!spell?.name) return;
-  // Ensure we always use canonical spellDB data
-  const canonical = findSpellByName(spell.name);
-  const cost = canonical?.cost ?? spell.cost ?? [];
-
-  // Build the effective cost: base cost + any enabled Pay-toggle costs
-  const effectiveCost = getEffectiveCost(spell);
-
-  // ── Channel / Focus mechanic ─────────────────────────────────────────────
-  const channelAmt = getChannelAmount(spell);
-  if (channelAmt > 0) {
-    const btn = document.querySelector(`.spell-slot[data-index="${index}"] .spell-cast-btn`);
-    if (!isFocusReady(index)) {
-      // Not yet focused — start the countdown
-      startFocus(index, btn);
+/** One row of cost + button inside an item card. opts: {id, tokens, picks, label, blocked, onPick, onPaid} */
+function p986ItemRow(host, index, opts) {
+  const item = inventory[index];
+  const units = p986ItemUnits(opts.tokens, opts.picks);
+  const summary = p986Summarise(units);
+  const id = opts.id;
+  host.innerHTML = `<div class="item-action"><div class="spell-cost">${p986CostHtml(units)}</div>` +
+    '<button type="button" class="item-use-btn"><span></span></button></div>';
+  const btn = host.querySelector('.item-use-btn');
+  p986PaintButton(btn, id, item.name, summary, opts.label, opts.blocked);
+  host.querySelectorAll('select').forEach(select => {
+    select.onchange = () => opts.onPick(select.dataset.unit, select.value);
+  });
+  btn.onclick = () => {
+    const now = p986Summarise(p986ItemUnits(opts.tokens, opts.picks));
+    if (opts.blocked || now.unfilled || now.short.length) { p986ItemRow(host, index, opts); return; }
+    const ready = channelState && channelState.id === id && channelState.name === item.name && channelState.ready;
+    if (now.channel && !ready) {
+      startChannel(id, item.name, now.channel, () => {
+        const card = p986ItemCard(index);
+        if (card) p986BindItemAction(card, index);
+      });
       return;
     }
-    // Focus is ready — clear it and fall through to pay remaining costs
-    clearFocusState(index);
-    if (btn) {
-      btn.classList.remove('focus-ready');
-      (btn.querySelector('span') || btn).textContent = 'Cast';
-      fitCastBtn(btn);
+    if (now.madness) { alert('Madness costs on items must be resolved with the Host.'); return; }
+    if (!castWarningDisabled && !confirm(`${opts.label} "${item.name}"?`)) return;
+    cancelChannel();
+    p986Spend(now.totals);
+    opts.onPaid();
+    saveState('inventory', inventory);
+    p986ItemsChanged();
+  };
+}
+
+function p986ItemsChanged() {
+  document.querySelectorAll('.inventory-item').forEach(card => p986BindItemAction(card, +card.dataset.index));
+}
+
+function p986BindItemAction(card, index) {
+  const item = inventory[index];
+  const data = item?.name ? findItemInDB(item.name) : null;
+  const host = card.querySelector('.item-action-host');
+  if (!data) { if (host) host.innerHTML = ''; return; }
+  const description = data.description || '';
+  const lines = p986Lines(description);
+  const reload = p986ReloadInfo(description);
+
+  // every line with a cost gets its own button
+  card.querySelectorAll('.item-use-row').forEach(row => {
+    const n = +row.dataset.line;
+    const tokens = p986Tokens(description.split('\n')[n].trim().match(P986_ITEM_COST_RE)[1]);
+    item.linePicks = item.linePicks || {};
+    const picks = item.linePicks[n] || (item.linePicks[n] = {});
+    // "Pay X:" followed only by gated options, none of them met: nothing to pay for
+    const options = [];
+    if (/:\s*$/.test(lines[n].text)) {
+      for (let i = n + 1; lines[i] && lines[i].gated; i++) options.push(lines[i]);
     }
-    // Interrupt any other focusing spells (casting breaks their focus)
-    interruptAllFocusExcept(-1);
-  } else {
-    // Non-channel spell cast — interrupt any in-progress focus spells
-    if (focusingSpells.size > 0) interruptAllFocusExcept(-1);
-  }
-
-  // Strip channel from cost before affordability check (it was paid via focus wait)
-  const nonChannelCost = effectiveCost.filter(c => c.type !== 'channel');
-
-  // ── Detect cost types ────────────────────────────────────────────────────
-  const hasMadnessCost = nonChannelCost.some(c => c.type === 'madness');
-  const { hasX, hasGeneric } = hasVariableCost(nonChannelCost);
-
-  let xValue = 0;
-  let genericChoice = 'mana';
-
-  // ── 1. Madness cost — routed through host via Firebase ───────────────────
-  if (hasMadnessCost) {
-    const madnessEntry = nonChannelCost.find(c => c.type === 'madness');
-    const madnessCost  = madnessEntry ? madnessEntry.amount : 0;
-    const isConsumeAll = madnessCost === 0; // amount 0 = consume ALL madness
-
-    if (!activeSessionCode || !activePlayerSlot) {
-      alert('You must be in a session for the Host to resolve Madness costs.\nJoin a session first.');
-      return;
-    }
-
-    if (!castWarningDisabled) {
-      const costLabel = isConsumeAll
-        ? 'ALL your Madness'
-        : `${madnessCost} Madness`;
-      if (!confirm(`Cast "${spell.name}"?\nThis costs ${costLabel} — the Host will verify and deduct it.`)) return;
-    }
-
-    // Check and deduct any non-madness costs locally first
-    const nonMadnessCost = nonChannelCost.filter(c => c.type !== 'madness');
-    if (nonMadnessCost.length > 0) {
-      if (!canAffordSpell(nonMadnessCost, 0, genericChoice)) {
-        alert('Not enough resources for the non-Madness costs of this spell!');
-        return;
-      }
-      deductSpellCost(nonMadnessCost, 0, genericChoice);
-    }
-
-    // Send request to host
-    db.ref(`sessions/${activeSessionCode}/players/${activePlayerSlot}/madnessCastRequest`).set({
-      spellName:   spell.name,
-      madnessCost: madnessCost,
-      consumeAll:  isConsumeAll
+    const blocked = p986EquipUnmet(card) || (row.dataset.ok !== '1' ? 'You do not meet its requirement' : '') ||
+      (options.length && !options.some(o => o.met) ? 'You meet none of its options' : '');
+    p986ItemRow(row, index, {
+      id: `i:${index}:${n}`, tokens, picks, label: 'Use', blocked,
+      onPick: (key, value) => {
+        picks[key] = value || undefined;
+        saveState('inventory', inventory);
+        p986BindItemAction(card, index);
+      },
+      onPaid: () => {}
     });
+  });
 
-    // Listen for result (one-time)
-    const resultRef = db.ref(`sessions/${activeSessionCode}/players/${activePlayerSlot}/madnessCastResult`);
-    const resultTimeout = setTimeout(() => {
-      resultRef.off('value', onResult);
-      alert(`No response from Host for "${spell.name}".\nThe Host may not be connected.`);
-    }, 8000);
-
-    function onResult(snap) {
-      const result = snap.val();
-      if (!result) return; // Waiting for host to write
-      clearTimeout(resultTimeout);
-      resultRef.off('value', onResult);
-      resultRef.remove();
-
-      if (result.success) {
-        // Visual success flash
-        const btn = document.querySelector(`.spell-slot[data-index="${index}"] .spell-cast-btn`);
-        if (btn) {
-          const orig = (btn.querySelector('span') || btn).textContent;
-          (btn.querySelector('span') || btn).textContent = '✓ Cast!';
-          fitCastBtn(btn);
-          btn.style.background = 'rgba(76, 175, 80, 0.6)';
-          setTimeout(() => { (btn.querySelector('span') || btn).textContent = orig; btn.style.background = ''; }, 1200);
-          fitCastBtn(btn);
-        }
-      } else {
-        alert(`Cannot cast "${spell.name}" — insufficient Madness!\n(Host reports: ${result.remaining ?? '?'} Madness available, need ${result.needed ?? madnessCost})`);
-        // Refund non-madness costs if we already deducted them
-        if (nonMadnessCost.length > 0) {
-          nonMadnessCost.forEach(c => {
-            const resourceMap = { life:'life', stamina:'stamina', empower:'empower', mana:'mana', energy:'energy', coalesce:'coalesce' };
-            const key = resourceMap[c.type?.toLowerCase()];
-            if (key) {
-              const cur = Number(loadState(key, 0)) || 0;
-              saveState(key, cur + (c.amount || 1));
-            }
-          });
-          updateAllBars();
-          updateBottomStats();
-        }
-      }
-    }
-    resultRef.on('value', onResult);
-    return; // Rest of cast handled by Firebase round-trip
-  }
-
-  // ── 2. X cost — ask for resource type and amount ─────────────────────────
-  if (hasX) {
-    const resourceInput = prompt(
-      `"${spell.name}" has an X cost.\nPay X with which resource?\n(Life, Stamina, Mana, Energy, Empower, Coalesce)`,
-      'Mana'
-    );
-    if (resourceInput === null) return;
-    genericChoice = resourceInput.trim().toLowerCase();
-    const validChoices = ['life', 'stamina', 'mana', 'energy', 'empower', 'coalesce'];
-    if (!validChoices.includes(genericChoice)) {
-      alert('Invalid resource. Choose: Life, Stamina, Mana, Energy, Empower, or Coalesce.');
-      return;
-    }
-    const input = prompt(`How much ${genericChoice} to spend for X?`, '1');
-    if (input === null) return;
-    xValue = parseInt(input) || 0;
-    if (xValue <= 0) { alert('X must be at least 1.'); return; }
-  }
-
-  // ── 3. Generic (grey crystal) cost — ask for resource type ───────────────
-  if (hasGeneric && !hasX) {
-    const genericCount = effectiveCost.filter(c => c.type === 'generic').reduce((s, c) => s + (c.amount || 1), 0);
-    const rawChoice = prompt(
-      `"${spell.name}" has a Generic {${genericCount}} cost.\nPay with which resource?\n(Life, Stamina, Mana, Energy, Empower, Coalesce)`,
-      'Mana'
-    );
-    if (rawChoice === null) return;
-    genericChoice = rawChoice.trim().toLowerCase();
-    const validChoices = ['life', 'stamina', 'mana', 'energy', 'empower', 'coalesce'];
-    if (!validChoices.includes(genericChoice)) {
-      alert('Invalid resource. Choose: Life, Stamina, Mana, Energy, Empower, or Coalesce.');
-      return;
-    }
-  }
-
-  // ── 4. Affordability check ────────────────────────────────────────────────
-  if (!canAffordSpell(nonChannelCost, xValue, genericChoice)) {
-    alert('Not enough resources to cast this spell!');
-    return;
-  }
-
-  // ── 5. Confirmation ───────────────────────────────────────────────────────
-  if (!castWarningDisabled) {
-    if (!confirm(`Cast "${spell.name}"?`)) return;
-  }
-
-  // ── 6. Deduct and finish ──────────────────────────────────────────────────
-  deductSpellCost(nonChannelCost, xValue, genericChoice);
-
-  // Apply any spell-choice effect (e.g. Regenerate's "regain 2 of chosen resource").
-  // The chosen resource is whatever the player last selected in the description's
-  // choice-toggle; if no choice has been made we skip the effect (the spell
-  // description will still highlight the first option as the default UI hint).
-  applyChoiceEffect(spell);
-
-  const btn = document.querySelector(`.spell-slot[data-index="${index}"] .spell-cast-btn`);
-  if (btn) {
-    const orig = (btn.querySelector('span') || btn).textContent;
-    (btn.querySelector('span') || btn).textContent = '✓ Cast!';
-    fitCastBtn(btn);
-    btn.style.background = 'rgba(76, 175, 80, 0.6)';
-    setTimeout(() => { (btn.querySelector('span') || btn).textContent = orig; btn.style.background = ''; }, 1000);
-    fitCastBtn(btn);
-  }
+  // exhaust-and-reload items (Arcanite Revolver)
+  if (!host) return;
+  host.innerHTML = '';
+  if (!reload) return;
+  const preparing = !!item.exhausted;
+  item.picks = item.picks || {};
+  p986ItemRow(host, index, {
+    id: `i:${index}:reload`,
+    tokens: preparing ? [`n${reload.picks}`] : reload.useTokens,
+    picks: item.picks,
+    label: preparing ? 'Prepare' : 'Use',
+    blocked: p986EquipUnmet(card),
+    onPick: (key, value) => {
+      item.picks[key] = value || undefined;
+      saveState('inventory', inventory);
+      p986BindItemAction(card, index);
+    },
+    onPaid: () => { item.exhausted = !preparing; item.picks = {}; }
+  });
 }
 
 function saveSpell(index, name) {
@@ -13424,9 +12808,10 @@ function saveSpell(index, name) {
   if (!name) {
     // Don't clear locked/prefilled spells
     if (!spells[index]?.locked && !spells[index]?.prefilled) {
-      spells[index] = {};
+      spells[index] = isLegendarySlot ? { name: '', isLegendary: true } : {};
     }
   } else {
+    cancelChannel();
     // Fuzzy lookup
     const foundSpell = findSpellByName(name);
     
@@ -13559,7 +12944,9 @@ addSpellBtn.onclick = () => {
   const regularCurrent = spells.slice(legendaryCount).filter(s => s?.name).length;
   
   if (regularCurrent >= regularMax) {
-    alert('Please improve Mastery or Potency to expand spell slots!');
+    alert(getSpellSlotConfig().fixedTotal
+      ? 'All your spell slots are full. Forget a spell to learn another.'
+      : 'Please improve Mastery or Potency to expand spell slots!');
     return;
   }
   
@@ -13633,6 +13020,7 @@ addSpellBtn.onclick = () => {
   const randomIndex = Math.floor(Math.random() * learnableSpells.length);
   const randomSpell = learnableSpells[randomIndex];
   
+  cancelChannel();
   spells[emptySlotIndex] = {
     ...randomSpell,
     isLegendary: false
@@ -14209,6 +13597,7 @@ function startPlayerSync(code, slotKey) {
     if (snap.val() === null) return;
     const newLevel = snap.val();
     saveState('playerLevel', newLevel);
+    if (mindOpen) { initializeSpells(); renderSpells(); }
     updateAbilityPoints();
     updateBottomStats();
   });
