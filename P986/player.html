@@ -4884,6 +4884,7 @@ barsConfig.forEach(cfg => {
 });
 
 function updateAllBars() {
+  setTimeout(p986OpalNote);
   // This iterates over every registered update function and runs it
   Object.values(barUpdateFunctions).forEach(updateFn => updateFn());
 }
@@ -5375,19 +5376,19 @@ const traitsDescriptions = {
   // Hate
   authority: {
     name: 'Authority',
-    desc: (name) => `${name} despises authority, and feels compelled to resist any form of structured power. (During relevent situations, resolve to prevent self from outbursts or madness.)`
+    desc: (name) => `${name} despises authority, and feels compelled to resist any form of structured power. (During relevant situations, resolve to prevent self from outbursts or madness.)`
   },
   aggression: {
     name: 'Aggression',
-    desc: (name) => `${name} cannot cope with any form of aggression, becoming enraged or shutting down completely. (During relevent situations, resolve to prevent self from outbursts or madness.)`
+    desc: (name) => `${name} cannot cope with any form of aggression, becoming enraged or shutting down completely. (During relevant situations, resolve to prevent self from outbursts or madness.)`
   },
   sickness: {
     name: 'Sickness',
-    desc: (name) => `${name} has an intense aversion to sickness and disease, always maintaining meticulous hygiene no matter the situation. (During relevent situations, lose stamina at the start of your turn.)`
+    desc: (name) => `${name} has an intense aversion to sickness and disease, always maintaining meticulous hygiene no matter the situation. (During relevant situations, lose stamina at the start of your turn.)`
   },
   religion: {
     name: 'Religion',
-    desc: (name) => `${name} despises religion, and feels compelled to act out when encountering religious things. (During relevent situations, gain madness or lose stamina to prevent self from outbursts.)`
+    desc: (name) => `${name} despises religion, and feels compelled to act out when encountering religious things. (During relevant situations, gain madness or lose stamina to prevent self from outbursts.)`
   },
   // Love
   people: {
@@ -5409,7 +5410,7 @@ const traitsDescriptions = {
   // Source
   ambition: {
     name: 'Ambition',
-    desc: (name) => `Strength dreived from a clear vision, an inevitable achievement in ${name}'s grasp.`
+    desc: (name) => `Strength derived from a clear vision, an inevitable achievement in ${name}'s grasp.`
   },
   trust: {
     name: 'Trust',
@@ -5722,7 +5723,7 @@ const ConstellationConfig = {
       dominance: 'CONSTELLATION',
       // CONSTELLATION_003: Studious / Animalist / Passion
       title: 'Constellation of the Singing Finch',
-      desc: '[A scatter of stars that appears to hop when the air is warm. It is said a scholar once wept over a caged bird. Your care for small or lesser beasts moves the hearts those around you.]'
+      desc: '[A scatter of stars that appears to hop when the air is warm. It is said a scholar once wept over a caged bird. Your care for small or lesser beasts moves the hearts of those around you.]'
     },
     {
       conditions: { innate: ["studious"], interest: ["animalist"], source: ["chaos"] },
@@ -5736,7 +5737,7 @@ const ConstellationConfig = {
       dominance: 'CONSTELLATION',
       // CONSTELLATION_005: Studious / Naturalist / Ambition
       title: 'Constellation of the Iron Seed',
-      desc: '[A tight shell of stars low in the spring sky, sought by farmers and scholars alike. What is promised grows slowly and enduring. You can easily discern the viability or toxicity of soils and their yields.]'
+      desc: '[A tight shell of stars low in the spring sky, sought by farmers and scholars alike. What is promised grows slowly and endures. You can easily discern the viability or toxicity of soils and their yields.]'
     },
     {
       conditions: { innate: ["studious"], interest: ["naturalist"], source: ["trust"] },
@@ -5757,14 +5758,14 @@ const ConstellationConfig = {
       dominance: 'CONSTELLATION',
       // CONSTELLATION_008: Studious / Naturalist / Chaos
       title: 'Constellation of the Wildlines',
-      desc: '[Stars scribbled along the edge of the known charts. Learning sometimes leads one into thickets and weeds. Rarely, luck may be okuck from the overgrowth.]'
+      desc: '[Stars scribbled along the edge of the known charts. Learning sometimes leads one into thickets and weeds. Rarely, luck may be plucked from the overgrowth.]'
     },
     {
       conditions: { innate: ["studious"], interest: ["chemist"], source: ["ambition"] },
       dominance: 'CONSTELLATION',
       // CONSTELLATION_009: Studious / Chemist / Ambition
       title: 'Constellation of the Brass Alembic',
-      desc: '[A rounded belly and a long spout of stars, hung above the academy rooftops where night experiments are kept. It smiles on those certain the next atempt will succeed. You often notice when mixtures are unbalanced or unsafe.]'
+      desc: '[A rounded belly and a long spout of stars, hung above the academy rooftops where night experiments are kept. It smiles on those certain the next attempt will succeed. You often notice when mixtures are unbalanced or unsafe.]'
     },
     {
       conditions: { innate: ["studious"], interest: ["chemist"], source: ["trust"] },
@@ -5806,7 +5807,7 @@ const ConstellationConfig = {
       dominance: 'CONSTELLATION',
       // CONSTELLATION_015: Studious / Avarist / Passion
       title: 'Constellation of the Burning Coin',
-      desc: '[A ring of lights gleam, edged in red starlight. They say it rose the night a scholar sold her collection, all for one solemn book. Your pulse tells you when something truly rare is near.]'
+      desc: '[A ring of lights gleams, edged in red starlight. They say it rose the night a scholar sold her collection, all for one solemn book. Your pulse tells you when something truly rare is near.]'
     },
     {
       conditions: { innate: ["studious"], interest: ["avarist"], source: ["chaos"] },
@@ -5827,7 +5828,7 @@ const ConstellationConfig = {
       dominance: 'CONSTELLATION',
       // CONSTELLATION_018: Insight / Animalist / Trust
       title: 'Constellation of the Quiet Hound',
-      desc: '[A crouching shape with one star for an ever-raised ear. Animals often read the truth in others, as we ought do. A buddy at your side often senses what you sense, and plans accordingly.]'
+      desc: '[A crouching shape with one star for an ever-raised ear. Animals often read the truth in others, as we ought to. A buddy at your side often senses what you sense, and plans accordingly.]'
     },
     {
       conditions: { innate: ["insight"], interest: ["animalist"], source: ["passion"] },
@@ -5841,7 +5842,7 @@ const ConstellationConfig = {
       dominance: 'CONSTELLATION',
       // CONSTELLATION_020: Insight / Animalist / Chaos
       title: 'Constellation of the Many-Tailed Fox',
-      desc: '[Its tails are counted differently every night, and elders warn against trusting any count other than oneself. It blesses the sharp-eyed and unpredictable. Tricksters, furred or otherwise, seem to regard you as kin.]'
+      desc: '[Its tails are counted differently every night, and elders warn against trusting any count other than one\'s own. It blesses the sharp-eyed and unpredictable. Tricksters, furred or otherwise, seem to regard you as kin.]'
     },
     {
       conditions: { innate: ["insight"], interest: ["naturalist"], source: ["ambition"] },
@@ -8309,6 +8310,7 @@ function findItemInDB(itemName) {
 }
 
 function bindInventoryEvents() {
+  setTimeout(p986OpalNote);
   document.querySelectorAll('.inventory-item').forEach(card => {
     const index = +card.dataset.index;
     const slot = card.dataset.slot;
@@ -8472,6 +8474,7 @@ function renderStatusEffects(effects) {
   if (!section || !list) return;
 
   const active = (effects || []).filter(e => e && e.duration > 0);
+  saveState('activeEffects', active.map(e => e.name));
 
   if (active.length === 0) {
     section.style.display = 'none';
@@ -8657,6 +8660,11 @@ function drawRandomBlessing() {
   const randomBlessing = availableBlessings[Math.floor(Math.random() * availableBlessings.length)];
   playerBlessings.push(randomBlessing);
   saveState('playerBlessings', playerBlessings);
+  if (randomBlessing === 'Blessing of Purity' && playerCurses.length) {
+    playerCurses.length = 0;
+    saveState('playerCurses', playerCurses);
+    renderCurses();
+  }
   renderBlessings();
 }
 
@@ -8748,6 +8756,11 @@ function createCurseCard(curseName, index) {
 
 // Draw a random curse
 function drawRandomCurse() {
+  if (playerBlessings.includes('Blessing of Purity')) {
+    alert('Blessing of Purity negates the curse, then fades.');
+    sacrificeBlessing(playerBlessings.indexOf('Blessing of Purity'));
+    return;
+  }
   // Get curse names not already owned
   const availableCurses = Object.keys(cursesDB).filter(name =>
     !playerCurses.includes(name)
@@ -9385,12 +9398,28 @@ function p986Summarise(units) {
 function p986CanPay(res, n) {
   const have = Number(loadState(res, 0)) || 0;
   if (n <= have) return true;
-  return inventory[1]?.name === 'Bravely Bold Gold' && res !== 'life' && have > 0;
+  const debt = inventory[1]?.name === 'Bravely Bold Gold' || p986Holds('Cosmic Pearl');
+  return debt && res !== 'life' && have > 0;
+}
+
+const p986Holds = (name) => inventory.some(item => item?.name === name);
+
+/** Recovery from actions and consumables (not refunds) is doubled while Murky Elixir is active. */
+function p986Heal(res, n) {
+  const doubled = ['life', 'stamina', 'mana', 'energy'].includes(res) &&
+    loadState('activeEffects', []).includes('Murky Elixir');
+  p986Regain(res, doubled ? n * 2 : n);
+}
+
+/** Tells the Host an action was taken, so active effect durations drop by 1. */
+function p986Action(source) {
+  if (activeSessionCode && activePlayerSlot) p986Madness({ action: source, source });
 }
 
 function p986Spend(totals) {
   Object.entries(totals).forEach(([res, n]) => {
-    saveState(res, (Number(loadState(res, 0)) || 0) - n);
+    const have = Number(loadState(res, 0)) || 0;
+    saveState(res, have - n);
   });
   updateAllBars();
   updateBottomStats();
@@ -9403,6 +9432,7 @@ function p986MaxFor(res) {
 }
 
 function p986Regain(res, n) {
+  if (res === 'life' && playerCurses.includes('Curse of Undeath')) return;
   const cur = Number(loadState(res, 0)) || 0;
   saveState(res, Math.max(cur, Math.min(cur + n, p986MaxFor(res))));
 }
@@ -9498,10 +9528,12 @@ function applyRegainEffects(spell, ctx = {}) {
   }
   segments.forEach(seg => {
     for (const m of seg.imgs.matchAll(/alt="([^"]+)"/g)) {
-      if (P986_RESOURCES.includes(m[1])) p986Regain(m[1], 1);
+      if (P986_RESOURCES.includes(m[1])) p986Heal(m[1], 1);
     }
     const first = seg.imgs.match(/alt="([^"]+)"/);
-    if (ctx.spellsurge && first && P986_RESOURCES.includes(first[1])) p986Regain(first[1], 1);
+    if (ctx.spellsurge && first && P986_RESOURCES.includes(first[1])) {
+      p986Heal(first[1], 1);
+    }
   });
   updateAllBars();
   updateBottomStats();
@@ -9609,6 +9641,7 @@ function p986Cast(card) {
     cancelChannel();
     spellMods.chiral = false;
     saveState('spellMods', spellMods);
+    p986Action(spell.name);
     p986RefreshAllCards();
     return;
   }
@@ -9722,11 +9755,13 @@ async function p986CastMadness(spell, summary, id, ctx) {
   if (!castWarningDisabled && !confirm(`Cast "${spell.name}"?`)) return;
 
   cancelChannel();
+  const before = Object.fromEntries(Object.keys(summary.totals).map(res => [res, Number(loadState(res, 0)) || 0]));
   p986Spend(summary.totals);
+  const spent = Object.fromEntries(Object.keys(before).map(res => [res, before[res] - (Number(loadState(res, 0)) || 0)]));
   const ok = await p986Madness({ delta: -summary.madness, cost: true, source: spell.name });
   if (ok) { p986AfterCast(spell, id, ctx, '✓ Cast!'); return; }
 
-  Object.entries(summary.totals).forEach(([res, n]) => p986Regain(res, n));
+  Object.entries(spent).forEach(([res, n]) => saveState(res, (Number(loadState(res, 0)) || 0) + n));
   updateAllBars();
   updateBottomStats();
   alert(ok === null ? `No response from Host for "${spell.name}".` : `You cannot cast "${spell.name}" right now.`);
@@ -9827,6 +9862,13 @@ function p986AfterCast(spell, id, ctx, label) {
   applyRegainEffects(spell, ctx);
 
   const source = spell.name;
+  p986Action(source);
+  if (source === 'Scribe' && inventory[0]?.name === "Scathe's Memo Book") openScatheMemo();
+  if (source === 'Bestow Life') {
+    const life = Number(loadState('life', 0)) || 0;
+    if (life > 0) saveState('life', Math.floor(life / 2));
+  }
+  if (source === 'Mountain') p986Heal('stamina', p986Stat('Strength') + p986Stat('Endurance'));
   if (source === 'Regenerate') p986Madness({ delta: -1, source });
   if (source === 'Nightmare Expansion') p986Madness({ all: true, source });
   if (source === 'Wormiousness' && payToggles[source + '_moon']) p986Madness({ half: true, source });
@@ -9879,26 +9921,28 @@ function p986ItemLine(html, line, name) {
 
 // each returns false if the player backs out
 const P986_CONSUMABLES = {
-  'Potion of Healing': () => p986Regain('life', 3),
-  'Potion of Refreshment': () => p986Regain('stamina', 2),
+  'Potion of Healing': () => p986Heal('life', 3),
+  'Murky Elixir': () => { p986Madness({ effect: { name: 'Murky Elixir', duration: 7,
+    description: 'Healing is doubled. Poison and similar last 1. Easily surprised, startled or intimidated.' }, source: 'Murky Elixir' }); },
+  'Potion of Refreshment': () => p986Heal('stamina', 2),
   'Potion of Potency': () => p986Regain('empower', 1),
-  'Potion of Sunshine': () => p986Regain('mana', p986Stat('Tinge') >= 5 ? 2 : 1),
-  'Potion of Sparkling Water': () => { if (p986Stat('Arcane') >= 3) p986Regain('energy', 3); },
+  'Potion of Sunshine': () => p986Heal('mana', p986Stat('Tinge') >= 5 ? 2 : 1),
+  'Potion of Sparkling Water': () => { if (p986Stat('Arcane') >= 3) p986Heal('energy', 3); },
   'Potion of Dreaming': () => {
     if (p986ItemChoice('Potion of Dreaming') === 'calm') {
       p986Madness({ delta: -3, source: 'Potion of Dreaming' });
       return;
     }
     const limits = calculateLimits();
-    p986Regain('life', Math.ceil(limits.life / 2));
-    p986Regain('stamina', Math.ceil(limits.stamina / 2));
-    p986Regain('mana', 1);
-    p986Regain('energy', 1);
+    p986Heal('life', Math.ceil(limits.life / 2));
+    p986Heal('stamina', Math.ceil(limits.stamina / 2));
+    p986Heal('mana', 1);
+    p986Heal('energy', 1);
   },
   'Vial of Volpe': () => {
     const choice = p986ItemChoice('Vial of Volpe');
     if (choice === 'madness') p986Madness({ delta: 1, source: 'Vial of Volpe' });
-    else p986Regain(choice, 1);
+    else p986Heal(choice, 1);
   }
 };
 
@@ -9908,7 +9952,9 @@ function p986Consume(index) {
   const effect = P986_CONSUMABLES[item.name];
   if (!confirm(`Consume "${item.name}"?`)) return;
   cancelChannel();
+  p986Action(item.name);   // before the effect, so a new buff is not ticked by its own drink
   if (effect) effect();
+  if (p986HasBlessing('Blessing of Sips')) p986Madness({ delta: -1, source: 'Blessing of Sips' });
   if (inventory[0]?.name === "The Fisherman's Flask") p986Regain('coalesce', 1);
   if (index < 2) inventory[index] = {}; else inventory.splice(index, 1);
   saveState('inventory', inventory);
@@ -10219,13 +10265,31 @@ function p986ItemRow(host, index, opts) {
     cancelChannel();
     p986Spend(now.totals);
     p986Entropy();
+    p986Action(item.name);
     opts.onPaid();
     saveState('inventory', inventory);
     p986ItemsChanged();
   };
 }
 
+/** Mercurial Opal: +1 to any resolve for each resource pool at maximum. */
+function p986OpalNote() {
+  document.querySelectorAll('.inventory-item').forEach(card => {
+    card.querySelector('.opal-note')?.remove();
+    if (inventory[+card.dataset.index]?.name !== 'Mercurial Opal') return;
+    const full = P986_RESOURCES.filter(res => {
+      const max = p986MaxFor(res);
+      return max > 0 && (Number(loadState(res, 0)) || 0) >= max;
+    }).length;
+    const note = document.createElement('span');
+    note.className = 'opal-note';
+    note.textContent = ` (Current bonus is +${full})`;
+    card.querySelector('.inv-description')?.append(note);
+  });
+}
+
 function p986ItemsChanged() {
+  p986OpalNote();
   document.querySelectorAll('.inventory-item').forEach(card => p986BindItemAction(card, +card.dataset.index));
 }
 
@@ -11639,17 +11703,6 @@ function luckCostCheck() {
   return false;
 }
 
-// Wrap activateLuck with gate
-const _origActivateLuckGated = activateLuck;
-activateLuck = function() {
-  if (!luckCostCheck()) {
-    const luckCard = document.querySelector('.attr.luck');
-    if (luckCard) { luckCard.style.opacity='0.4'; setTimeout(()=>luckCard.style.opacity='',600); }
-    return;
-  }
-  _origActivateLuckGated();
-};
-
 // Push luck to Firebase when it changes (host notebook)
 function pushLuckToFirebase(val) {
   if (!activeSessionCode || !activePlayerSlot) return;
@@ -11697,17 +11750,6 @@ function scatheMemoWrite() {
     db.ref(`sessions/${activeSessionCode}/players/${activePlayerSlot}/scatheMemo`).push(`[${stamp}] ${text}`);
   }
 }
-
-// Hook Scribe spell cast
-const _origCastSpellScathe = castSpell;
-castSpell = function(index) {
-  const spell = spells[index];
-  if (spell?.name === 'Scribe' && getArtefactName() === "Scathe's Memo Book") {
-    openScatheMemo();
-    return;
-  }
-  _origCastSpellScathe(index);
-};
 
 async function restorePlayerSession() {
   // Restore dead visual state if life was -1

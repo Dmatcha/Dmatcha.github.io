@@ -4125,6 +4125,26 @@ function removeStatusEffectFromPlayer(playerIndex, effectId) {
   }
 }
 
+// One player's active effects lose 1 and expired ones drop off. Returns false if there were none.
+function tickPlayerEffects(player, slotIndex, reason) {
+  if (!player?.statusEffects?.length) return false;
+  player.statusEffects = player.statusEffects.filter(effect => {
+    effect.duration -= 1;
+    appendPlayerLog(slotIndex, effect.duration > 0
+      ? `${effect.name}: ${effect.duration} duration left (${reason}).`
+      : `${effect.name} has ended (${reason}).`);
+    return effect.duration > 0;
+  });
+  return true;
+}
+
+function syncPlayerEffects(slotIndex) {
+  if (!activeSessionCode) return;
+  db.ref(`sessions/${activeSessionCode}/players/player${slotIndex}`).update({
+    statusEffects: gameState.players[slotIndex].statusEffects || []
+  });
+}
+
 // Call this when turns progress - decrements all effects on all players by 1
 function decrementAllPlayerEffects() {
   if (gameState.players.length === 0) return;
@@ -6499,6 +6519,7 @@ function removeEffectFromFullscreen(index) {
   if (!player.statusEffects || !player.statusEffects[index]) return;
 
   player.statusEffects.splice(index, 1);
+  syncPlayerEffects(currentPlayerIndex);
   updateFullscreenStatusList();
   saveState();
 
@@ -6511,6 +6532,7 @@ function clearAllPlayerEffects() {
   if (currentPlayerIndex < 0 || !gameState.players[currentPlayerIndex]) return;
 
   gameState.players[currentPlayerIndex].statusEffects = [];
+  syncPlayerEffects(currentPlayerIndex);
   updateFullscreenStatusList();
   saveState();
 
@@ -6525,11 +6547,8 @@ function decrementAllPlayerEffects() {
   const player = gameState.players[currentPlayerIndex];
   if (!player.statusEffects) return;
 
-  // Decrement all effects and remove expired ones
-  player.statusEffects = player.statusEffects.filter(effect => {
-    effect.duration -= 1;
-    return effect.duration > 0;
-  });
+  tickPlayerEffects(player, currentPlayerIndex, 'host');
+  syncPlayerEffects(currentPlayerIndex);
 
   updateFullscreenStatusList();
   saveState();
@@ -7147,6 +7166,11 @@ async function pushTurn(type, fromSlot) {
   if (!activeSessionCode) return;
   const slot = turnOrder[currentTurnIndex];
   turnSeq += 1;
+  const turnIndex = slotIndexOf(slot);
+  if ((type !== 'set' || slot !== fromSlot) && tickPlayerEffects(gameState.players[turnIndex], turnIndex, 'turn start')) {
+    syncPlayerEffects(turnIndex);
+    saveState();
+  }
   await db.ref(`sessions/${activeSessionCode}/game`).update({
     active: true,
     turnOrder,
@@ -7442,6 +7466,22 @@ function listenForPlayerStatUpdates(code) {
     if (data.madnessEvents) {
       const updates = {};
       Object.entries(data.madnessEvents).forEach(([id, ev]) => {
+        // timed effects from consumables, e.g. Murky Elixir
+        if (ev.effect) {
+          p.statusEffects = (p.statusEffects || []).filter(e => e.name !== ev.effect.name);
+          p.statusEffects.push({ id: Date.now() + Math.random(), name: ev.effect.name, type: 'Elixir',
+            duration: ev.effect.duration, description: ev.effect.description, appliedAt: new Date().toISOString() });
+          updates.statusEffects = p.statusEffects;
+          updates[`madnessEvents/${id}`] = null;
+          appendPlayerLog(slotIndex, `${ev.effect.name}: ${ev.effect.duration} duration.`);
+          return;
+        }
+        // the player acted: active effects lose 1
+        if (ev.action) {
+          updates[`madnessEvents/${id}`] = null;
+          if (tickPlayerEffects(p, slotIndex, ev.action)) updates.statusEffects = p.statusEffects;
+          return;
+        }
         const have = p.madness || 0;
         let delta = Number(ev.delta) || 0;
         if (ev.all)  delta = -have;
