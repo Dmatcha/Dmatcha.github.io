@@ -14,18 +14,20 @@ The site is published as a static website through GitHub Pages. Most pages are b
 - [x] Intro story tutorial.
 - [x] Gameplay mat/board.
 - [x] Send cards to print shop.
-- [ ] Receive cards.
+- [x] Receive cards.
 - [ ] Run ALPHA test.
 - [ ] Feedback forms, what physical cards are favourite/needed.
 - [ ] One hundred revisions.
 - [ ] Three villians complete.
+- [ ] What cards can be strictly digital VS physical.
+
 
 ### BETA
 - [ ] Migrate site to server, show icon in corner for github or site version.
 - [ ] Migrate from firebase to PocketBase.
 - [ ] Hire 3 artists.
 - [ ] Revise all cards once.
-- [ ] Website interactive World Map.
+- [x] Website interactive World Map.
 - [ ] Website interactive lorebook.
 - [ ] Story up to first arc complete.
 - [ ] Gameplay mat/board revision.
